@@ -1,0 +1,47 @@
+<!--mockup {"judul": "USL-03 Detail Pembangunan · isi", "w": 1440, "h": 1300, "kerangka": "aplikasi", "judul_halaman": "Kelengkapan Dokumen", "aktif": "dokumen"} -->
+<div class="col g3" style="align-items: flex-start">
+  <a class="btn btn-g" href="@USL-02a-kelengkapan-dokumen"><i-kon n="panah-kiri" s="16"></i-kon>Kembali ke Dokumen</a>
+  <div class="col g1">
+    <h2 class="h1">Detail Pembangunan</h2>
+    <p class="mut">Kelola dokumen pendukung dan jenis pembangunan untuk paket ini.</p>
+  </div>
+</div>
+
+<section class="sub row g6 wrap">
+  <div class="col grow" style="flex-basis: 320px"><span class="sm mut">Menu Pembangunan</span><span class="h3">Pembangunan ruang UKS beserta perabotnya</span></div>
+  <div class="col grow" style="flex-basis: 320px"><span class="sm mut">Jenis Pembangunan</span><span class="h3">Pembangunan di bangunan berlantai, sudah tersedia dak/plat lantai</span></div>
+</section>
+
+<section class="panel col g5">
+  <h2 class="h2">Jenis Pembangunan</h2>
+  <fieldset class="segf col g3">
+    <legend class="h3">Pilih Jenis Pembangunan *</legend>
+    <label class="opsi"><input type="radio" name="jenis"><span class="col"><span>Pembangunan di tanah/Lahan kosong</span><span class="sm mut">Pembangunan baru di lokasi yang belum ada bangunan</span></span></label>
+    <label class="opsi"><input type="radio" name="jenis" checked="checked"><span class="col"><span class="h3">Pembangunan di bangunan berlantai, sudah tersedia dak/plat lantai</span><span class="sm mut">Pembangunan tambahan pada bangunan yang sudah memiliki dak</span></span></label>
+    <label class="opsi"><input type="radio" name="jenis"><span class="col"><span>Pembangunan di bangunan berlantai, belum tersedia dak/plat lantai</span><span class="sm mut">Pembangunan tambahan dengan penambahan struktur dak/plat</span></span></label>
+  </fieldset>
+</section>
+
+<section class="panel col g5">
+  <h2 class="h2">Mapping Tanah/Lahan</h2>
+  <div class="fld">
+    <label class="lbl" for="tanah">Pilih Data Tanah *</label>
+    <select class="inp" id="tanah"><option>Tanah/Lahan 1 · Milik · 2.000 m²</option><option>Pilih data tanah yang sudah dilengkapi sertifikat</option></select>
+    <div class="sub row g6 wrap">
+      <div class="col"><span class="sm mut">Status Tanah</span><span>Milik</span></div>
+      <div class="col"><span class="sm mut">Luas Tanah</span><span>2.000 m²</span></div>
+      <div class="col"><span class="sm mut">Nomor Sertifikat</span><span class="mono">13.05.07.02.1.00417</span></div>
+      <div class="col"><span class="sm mut">Berkas</span><a class="st" href="#"><i-kon n="dokumen" s="16"></i-kon>Sertifikat Tanah</a></div>
+    </div>
+    <p class="sm mut">Data tanah diambil dari informasi yang sudah diisi di halaman Dokumen.</p>
+  </div>
+  <div class="fld">
+    <label class="lbl" for="bangunan">Bangunan Dapodik *</label>
+    <select class="inp" id="bangunan"><option>Gedung A · 2 lantai</option><option>Pilih bangunan...</option></select>
+  </div>
+</section>
+
+<div class="row end g4 wrap">
+  <a class="btn btn-s" href="@USL-02a-kelengkapan-dokumen">Batal</a>
+  <button class="btn btn-p" type="button">Simpan</button>
+</div>

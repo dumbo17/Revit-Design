@@ -1,0 +1,36 @@
+<!--mockup {"judul": "AUTH-01 Masuk · Dinas & Pusat · kredensial salah", "w": 1440, "h": 980, "kerangka": "masuk"} -->
+<section class="auth-id col g5">
+  <div class="col g1"><p class="h2">Revit</p><p class="mut">Revitalisasi Satuan Pendidikan</p></div>
+  <p class="mut">Dipakai untuk seleksi, pelaksanaan, dan pertanggungjawaban bantuan revitalisasi sarana prasarana.</p>
+  <div class="col g1"><p class="h3">Butuh bantuan?</p><p><a href="#">Panduan masuk</a> · <a href="#">Helpdesk</a></p></div>
+</section>
+<section class="auth-form panel col g5" style="padding: 32px">
+  <h1 class="h1">Masuk ke Revit</h1>
+  <div class="bn bn-e" role="alert">
+    <i-kon n="silang-lingkar" s="20"></i-kon>
+    <p>Email atau password tidak cocok. Periksa lagi, atau <a href="@AUTH-07-lupa-password">atur ulang password</a>.</p>
+  </div>
+  <fieldset class="segf">
+    <legend class="h3">Masuk sebagai</legend>
+    <div class="seg">
+      <label><input type="radio" name="jalur">Sekolah</label>
+      <label><input type="radio" name="jalur" checked="checked">Dinas &amp; Pusat</label>
+    </div>
+  </fieldset>
+  <div class="fld">
+    <label class="lbl" for="email">Email</label>
+    <input class="inp" id="email" type="email" autocomplete="username" value="suharto@disdik.gunungkidulkab.go.id">
+  </div>
+  <div class="fld">
+    <div class="row between"><label class="lbl" for="sandi">Password</label><button class="btn btn-g sm" type="button" aria-pressed="false" style="min-height: 32px"><i-kon n="mata" s="16"></i-kon>Tampilkan</button></div>
+    <input class="inp" id="sandi" type="password" autocomplete="current-password" value="atapsekolah">
+    <p class="sm" style="text-align: right"><a href="@AUTH-07-lupa-password">Lupa password?</a></p>
+  </div>
+  <button class="btn btn-p" type="button">Masuk</button>
+  <hr class="hr">
+  <div class="col g1">
+    <p class="h3">Dinas pendidikan belum punya akun?</p>
+    <p><a href="@AUTH-05d-registrasi-bidang">Ajukan akun dinas</a></p>
+  </div>
+  <p class="sm mut">Akun direktorat, fasilitator, dan keuangan dibuat oleh admin direktorat. Hubungi admin Anda.</p>
+</section>

@@ -61,6 +61,16 @@ Status · Fondasi · Rujukan PRD
 
 Skrip menyambung `00-fondasi.md` lalu semua `fitur-*.md` sesuai urutan nomor, dan menurunkan tingkat judul file fitur satu level.
 
+## Mockup
+
+Mockup semua fitur ada di satu kanvas, satu baris per fitur. Sumbernya di [`mockup/src/`](mockup/src/); menambah fitur cukup menambah folder `fitur-NN-nama/` lalu menjalankan skrip.
+
+```bash
+python3 scripts/mockup.py      # hasil: mockup/project/ dan build/mockup.html
+```
+
+Cara menulis layar dan mengunggah ke kanvas ada di [`mockup/README.md`](mockup/README.md).
+
 ## Catatan perubahan
 
 Lihat [`docs/changes/`](docs/changes/README.md).
