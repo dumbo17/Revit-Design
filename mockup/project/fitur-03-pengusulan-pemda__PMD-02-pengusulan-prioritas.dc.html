@@ -194,10 +194,13 @@ a:hover{color:#01426a}
 .pilihan:hover{background:var(--bg-hover)}
 .pilihan[aria-current=true]{border-left-color:var(--action-primary);background:var(--status-info-bg);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sk{display:block;max-width:100%;border-radius:2px;background:#e4e8ec}
+.putar{display:inline-flex;animation:putar 1s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
 </style>
 </helmet>
 <div class="rv">
-<div class="shell" style="min-height: 1240px">
+<div class="shell" style="min-height: 1300px">
   <nav class="side" aria-label="Menu utama">
     <div class="row g3" style="padding: 20px 16px">
       <span class="logo">LOGO</span>
@@ -271,7 +274,7 @@ a:hover{color:#01426a}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
 class Component extends DCLogic {
 renderVals() {
 return {};

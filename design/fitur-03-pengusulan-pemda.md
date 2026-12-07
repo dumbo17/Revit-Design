@@ -175,8 +175,6 @@ Sama dengan fitur 02 §6.1, dengan menu peran dinas:
 | Bilah atas | tanpa judul: halaman dinas tidak mengirim judul ke `Layout`, judulnya ada di isi halaman | Tetap tanpa judul; judul halaman di isi memakai `type/h1` |
 | Lainnya | — | Sama dengan fitur 02 §6.1 |
 
-Kerangka fitur 02 §6.1 tidak menggambar butir **FAQ**, padahal ada di sidebar semua peran; itu kekurangan di fitur 02, dicatat di catatan perubahan.
-
 ### 6.2 PMD-01 Beranda
 
 ```
@@ -616,6 +614,6 @@ Alur tidak berubah, jadi yang diuji keterbacaan. 5 pegawai dinas pendidikan kabu
 | Token dan komponen dari fondasi | ✔ |
 | Tanpa gradien, bayangan kartu, lencana pil, emoji ikon | ✔ |
 | Pengguna dan Pengaturan | Belum: di luar cakupan (§9 butir 2) |
-| Tampilan ponsel | Belum digambar; tabel digulir mendatar seperti sekarang |
+| Tampilan ponsel | ✔ satu layar (PMD-02): menu menjadi laci, kartu dan filter bertumpuk, tabel digulir mendatar seperti sekarang |
 | Mode gelap | Belum: menunggu fondasi |
-| Mockup high-fi | ✔ sembilan layar di `mockup/src/fitur-03-pengusulan-pemda/` |
+| Mockup high-fi | ✔ 21 layar di `mockup/src/fitur-03-pengusulan-pemda/`, termasuk state memuat, gagal, kosong, dan lima dialog |

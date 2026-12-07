@@ -65,7 +65,7 @@ Aturan yang menentukan apa yang tampil:
 
 | Hal | Aturan | Asal di kode |
 |---|---|---|
-| Menu samping | Dua butir: **Beranda**, **Kelengkapan Dokumen**; lalu Sign Out | `use-role-navigation.ts` |
+| Menu samping | Dua butir: **Beranda**, **Kelengkapan Dokumen**; lalu FAQ dan Sign Out | `use-role-navigation.ts` |
 | Status sekolah | `flagSekolah`: `BelumTerpilih`, `SudahTerpilih`, `SudahPengurutan`, `SudahApproved`. Isian bisa diubah hanya saat `SudahTerpilih`, atau saat ada revisi. | `informasiFlagSekolah.ts`, `Dokumen.tsx` |
 | Tahap usulan | Config `tahap` dibandingkan dengan `SekolahData.tahap`. Bila berbeda: banner "Data Terkunci, Sekolah sudah pernah masuk dalam usulan sebelumnya" dan bagian Submit tidak tampil. | `use-tahap-match.ts` |
 | Sudah dikirim | Tahap cocok, `urutan > 0`, dan tidak ada revisi. | `Dokumen.tsx` |
@@ -152,6 +152,7 @@ Wireframe di bawah menggambar **susunan yang sudah ada**. Yang baru hanya gayany
 │  Kelengkapan  │                                                              │
 │  Dokumen      │                                                              │
 │               │                                                              │
+│  FAQ          │                                                              │
 │  Sign Out     │                                                              │
 └───────────────┴──────────────────────────────────────────────────────────────┘
 Ponsel: sidebar menjadi laci yang dibuka tombol [≡]. Sidebar desktop bisa diciutkan menjadi ikon.
@@ -160,6 +161,7 @@ Ponsel: sidebar menjadi laci yang dibuka tombol [≡]. Sidebar desktop bisa dici
 | Bagian | Sekarang | Tampilan baru |
 |---|---|---|
 | Sidebar | Lebar 256 px (ciut 64 px), latar tema, butir aktif berlatar warna | Lebar tetap. Latar `bg/surface`, garis kanan `border/subtle`. Butir aktif: garis kiri 4 px `action/primary` + teks 700 + `aria-current="page"`; hover `bg/hover`. |
+| FAQ, Sign Out | di kaki sidebar; FAQ membuka panduan | Tetap, dipisah garis `border/subtle` dari menu; tinggi 48 px, ikon 20 px |
 | Judul halaman di bilah atas | teks tebal | `type/h1` (24/31, bobot 300) |
 | Bilah atas | latar tema, bayangan | Latar `bg/surface`, garis bawah `border/subtle`, tanpa bayangan |
 | Menu avatar (Edit Profil, Sign out) | dropdown shadcn | `auro-dropdown` + `auro-menu`; isi tetap |

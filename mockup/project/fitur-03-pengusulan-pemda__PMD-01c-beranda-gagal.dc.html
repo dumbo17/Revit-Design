@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PMD-01 Beranda · gagal memuat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Plus+Jakarta+Sans:wght@200..800&display=swap">
+<style>
+/* Gaya bersama semua mockup Revit. Nilai mengikuti design/00-fondasi.md §9.
+   Berkas ini disisipkan ke tiap artboard oleh scripts/mockup.py. */
+*{box-sizing:border-box}
+body{margin:0}
+a{color:#2875b5}
+a:hover{color:#01426a}
+.rv{
+  --bg-surface:#ffffff;--bg-subtle:#f7f7f7;--bg-hover:#f2f2f2;--bg-inverse:#00274a;
+  --text-primary:#2a2a2a;--text-secondary:#676767;--text-link:#2875b5;
+  --action-primary:#01426a;--action-primary-hover:#00274a;--action-disabled:#acc9e2;
+  --action-danger:#e31f26;--action-danger-hover:#b1161c;
+  --border-subtle:#dddddd;--border-strong:#585e67;
+  --status-success:#447a1f;--status-success-bg:#d6eac7;--status-warning-bg:#fff0b2;
+  --status-danger-bg:#fbc6c6;--status-info-bg:#ebf3f9;--scrim:rgba(0,0,0,.5);
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  font-size:16px;line-height:26px;font-weight:450;color:var(--text-primary);background:var(--bg-surface)
+}
+.rv h1,.rv h2,.rv h3,.rv p,.rv ol,.rv ul{margin:0}
+.rv :focus-visible{outline:3px solid var(--action-primary);outline-offset:2px}
+.rv input[type=checkbox],.rv input[type=radio]{width:20px;height:20px;margin:3px 0 0;accent-color:var(--action-primary);flex:none}
+
+/* Tipe */
+.h1{font-size:24px;line-height:31px;font-weight:300}
+.h2{font-size:20px;line-height:26px;font-weight:300}
+.h3{font-size:16px;line-height:24px;font-weight:700}
+.sm{font-size:14px;line-height:20px}
+.mut{color:var(--text-secondary)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:14px;line-height:20px;font-weight:500}
+.disp{font-size:32px;line-height:42px;font-weight:300;font-variant-numeric:tabular-nums}
+
+/* Susunan */
+.col{display:flex;flex-direction:column}
+.row{display:flex;align-items:center}
+.top-a{align-items:flex-start}
+.wrap{flex-wrap:wrap}
+.between{justify-content:space-between}
+.end{justify-content:flex-end}
+.grow{flex:1 1 0;min-width:0}
+.g1{gap:4px}.g2{gap:8px}.g3{gap:12px}.g4{gap:16px}.g5{gap:24px}.g6{gap:32px}
+.hr{border:0;border-top:1px solid var(--border-subtle);margin:0;width:100%}
+.panel{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:4px;padding:24px}
+.sub{background:var(--bg-subtle);border-radius:4px;padding:16px}
+.kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px 24px}
+.scroll{overflow-x:auto}
+
+/* Tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:4px;font:inherit;font-weight:700;line-height:24px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn-p,.btn-p:hover{background:var(--action-primary);color:#ffffff}
+.btn-p:hover{background:var(--action-primary-hover)}
+.btn-s,.btn-s:hover{background:#ffffff;border-color:var(--action-primary);color:var(--action-primary)}
+.btn-s:hover{background:var(--bg-hover)}
+.btn-g,.btn-g:hover{background:transparent;color:var(--action-primary);padding:0 12px}
+.btn-g:hover{background:var(--bg-hover)}
+.btn-d,.btn-d:hover{background:var(--action-danger);color:#ffffff}
+.btn-d:hover{background:var(--action-danger-hover)}
+.btn-p[aria-disabled=true],.btn-p[aria-disabled=true]:hover{background:var(--action-disabled);cursor:not-allowed}
+.btn-s[aria-disabled=true],.btn-s[aria-disabled=true]:hover{background:#ffffff;border-color:#d0d0d0;color:#d0d0d0;cursor:not-allowed}
+.icb{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--text-primary);cursor:pointer;flex:none}
+.icb:hover{background:var(--bg-hover)}
+.thb{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+
+/* Isian */
+.fld{display:flex;flex-direction:column;gap:8px}
+.lbl{font-weight:700;line-height:24px}
+.inp{width:100%;height:48px;padding:0 12px;border:1px solid var(--border-strong);border-radius:4px;background:#ffffff;font:inherit;color:var(--text-primary)}
+.inp:hover{border-color:var(--text-secondary)}
+.inp.ro{background:var(--bg-subtle);border-color:var(--border-subtle)}
+.inp.galat{border:2px solid var(--action-danger)}
+.cek{display:flex;gap:12px;align-items:flex-start}
+.opsi{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--border-subtle);border-left:4px solid var(--border-subtle);border-radius:4px}
+.opsi:has(input:checked){border-left-color:var(--action-primary)}
+.segf{border:0;padding:0;margin:0;min-width:0}
+.segf legend{padding:0;margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--border-subtle);border-radius:4px;overflow:hidden}
+.seg label{flex:1;display:flex;align-items:center;min-height:48px;padding:0 16px;border-left:4px solid transparent;background:var(--bg-subtle);color:var(--text-secondary);cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:#ffffff;border-left-color:var(--action-primary);color:var(--text-primary);font-weight:700}
+.seg label:has(input:focus-visible){outline:3px solid var(--action-primary);outline-offset:-3px}
+.unggah{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:24px;border:1.5px dashed var(--border-strong);border-radius:4px;background:var(--bg-subtle);font:inherit;color:var(--text-primary);cursor:pointer}
+
+/* Banner, cap, batang */
+.bn{display:flex;gap:12px;align-items:flex-start;padding:16px;border-left:4px solid var(--action-primary);border-radius:4px;background:var(--status-info-bg)}
+.bn>svg{flex:none;margin-top:3px}
+.bn a{color:var(--action-primary);text-decoration:underline}
+.bn-w{background:var(--status-warning-bg);border-left-color:var(--border-strong)}
+.bn-e{background:var(--status-danger-bg);border-left-color:var(--action-danger)}
+.cap{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1.5px solid var(--border-strong);border-radius:2px;background:var(--bg-subtle);font-size:12px;line-height:16px;font-weight:450;letter-spacing:.05em;text-transform:uppercase;color:var(--text-primary);white-space:nowrap}
+.cap-i{background:var(--status-info-bg);border-color:var(--action-primary)}
+.cap-ok{background:var(--status-success-bg);border-color:var(--status-success)}
+.cap-w{background:var(--status-warning-bg)}
+.cap-e{background:var(--status-danger-bg);border-color:var(--action-danger)}
+.bar{height:8px;border-radius:2px;background:var(--bg-hover);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--status-success)}
+.bar.siap>span{background:var(--text-link)}
+.bar.tipis{height:4px}
+.st{display:inline-flex;align-items:center;gap:6px}
+.st svg{color:var(--border-strong)}
+.st.ok svg{color:var(--status-success)}
+
+/* Tabel */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.tbl th{padding:12px 16px;border-bottom:1px solid var(--border-subtle);background:var(--bg-subtle);font-size:16px;line-height:24px;font-weight:700;text-align:left;vertical-align:bottom}
+.tbl td{height:48px;padding:4px 16px;border-bottom:1px solid var(--border-subtle)}
+.tbl tbody tr:hover td{background:var(--bg-hover)}
+.tbl tr.grup td,.tbl tbody tr.grup:hover td{padding:12px 16px;background:var(--bg-subtle)}
+.tbl tr.revisi td,.tbl tbody tr.revisi:hover td{background:var(--status-info-bg)}
+.tbl tr.revisi td:first-child{box-shadow:inset 4px 0 0 var(--action-primary)}
+.tbl .angka{text-align:center;font-variant-numeric:tabular-nums}
+
+/* Kerangka aplikasi */
+.shell{display:flex;flex-wrap:wrap;align-items:stretch}
+.side{flex:1 1 256px;max-width:256px;border-right:1px solid var(--border-subtle);background:var(--bg-surface)}
+.main{flex:999 1 560px;min-width:0}
+.nav a,.nav a:hover{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-left:4px solid transparent;color:var(--text-primary);text-decoration:none}
+.nav a:hover{background:var(--bg-hover)}
+.nav a[aria-current=page]{border-left-color:var(--action-primary);font-weight:700}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 32px;border-bottom:1px solid var(--border-subtle)}
+.isi{display:flex;flex-direction:column;gap:24px;padding:32px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--border-strong);border-radius:4px;font-size:12px;line-height:16px;font-weight:700}
+
+/* Kerangka halaman masuk */
+.auth{flex:1;display:flex;flex-wrap:wrap;align-items:flex-start;gap:48px 140px;width:100%;max-width:1184px;margin:0 auto;padding:64px 32px}
+.auth-id{flex:1 1 280px;max-width:360px}
+.auth-form{flex:1 1 320px;max-width:480px}
+.sempit{width:100%;max-width:600px}
+
+/* Pengganti sementara */
+.logo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px dashed var(--border-strong);font-size:10px;line-height:12px;color:var(--text-secondary);flex:none}
+.ph{display:flex;align-items:center;justify-content:center;border:1px solid var(--border-subtle);border-radius:4px;background:var(--bg-hover);font-size:14px;line-height:20px;color:var(--text-secondary);text-align:center}
+.foto{display:flex;flex-direction:column;border:1px solid var(--border-subtle);border-radius:4px;overflow:hidden}
+.foto:hover{border-color:var(--action-primary)}
+.foto .ph{height:120px;border:0;border-radius:0}
+.kisi-foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.tirai{display:flex;align-items:center;justify-content:center;padding:32px;background:var(--scrim)}
+.dialog{width:100%;max-width:640px;padding:32px;border-radius:4px;background:#ffffff;box-shadow:0 8px 32px rgba(0,0,0,.24)}
+
+@media (max-width:640px){
+  .side{max-width:none;border-right:0;border-bottom:1px solid var(--border-subtle)}
+  .top,.isi{padding-left:16px;padding-right:16px}
+  .panel{padding:16px}
+  .auth{padding:32px 16px}
+}
+@media (prefers-reduced-motion:reduce){.rv *{transition:none!important;animation:none!important}}
+
+/* Fitur 03: tab jenjang, paginasi, menu bertingkat, baris bertanda, kartu angka */
+.tab{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border-subtle)}
+.tab button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;background:transparent;font:inherit;color:var(--text-secondary);cursor:pointer}
+.tab button:hover{background:var(--bg-hover);color:var(--text-primary)}
+.tab button[aria-selected=true]{border-bottom-color:var(--action-primary);color:var(--text-primary);font-weight:700}
+.hal{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.hal a,.hal a:hover,.hal span{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 8px;border:1px solid transparent;border-radius:4px;color:var(--action-primary);text-decoration:none}
+.hal a:hover{background:var(--bg-hover)}
+.hal a[aria-current=page]{border-color:var(--action-primary);font-weight:700}
+.hal [aria-disabled=true],.hal [aria-disabled=true]:hover{background:transparent;color:#d0d0d0;cursor:not-allowed}
+.hal span{color:var(--text-secondary)}
+.nav .induk{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px 0 20px;border:0;background:transparent;font:inherit;color:var(--text-primary);text-align:left;cursor:pointer}
+.nav .induk:hover{background:var(--bg-hover)}
+.nav .grup .anak{display:none;flex-direction:column}
+.nav .grup:has(a[aria-current=page]) .anak{display:flex}
+.nav .grup .induk svg:last-child{margin-left:auto;transform:rotate(-90deg)}
+.nav .grup:has(a[aria-current=page]) .induk svg:last-child{transform:none}
+.nav .anak a,.nav .anak a:hover{padding-left:48px}
+.tbl tr.pilih td,.tbl tbody tr.pilih:hover td{background:var(--status-info-bg)}
+.tbl tr.pilih td:first-child{box-shadow:inset 4px 0 0 var(--action-primary)}
+.tbl tr.kunci td,.tbl tbody tr.kunci:hover td{background:var(--bg-subtle)}
+.tbl tr.perlu td,.tbl tbody tr.perlu:hover td{background:var(--status-warning-bg)}
+.tbl tr.perlu td:first-child{box-shadow:inset 4px 0 0 var(--border-strong)}
+.tbl tr.galat td,.tbl tbody tr.galat:hover td{background:var(--status-danger-bg)}
+.tbl tr.galat td:first-child{box-shadow:inset 4px 0 0 var(--action-danger)}
+.tbl .kanan{text-align:right;font-variant-numeric:tabular-nums}
+.tbl.rapat th{font-size:14px;line-height:20px;padding:12px}
+.tbl.rapat td{padding:4px 12px}
+.bar.biru>span{background:var(--text-link)}
+.bar.abu>span{background:var(--border-strong)}
+.angka-k{border-left:4px solid var(--action-primary)}
+.angka-k.info{border-left-color:var(--text-link)}
+.angka-k.belum{border-left-color:var(--border-strong)}
+.buka,.buka:hover{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.buka:hover{border-color:var(--action-primary)}
+.buka[aria-expanded=true]{border:2px solid var(--action-primary);padding:23px}
+.pilihan{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 16px;border:1px solid var(--border-subtle);border-left:4px solid var(--border-subtle);border-radius:4px;background:#ffffff;font:inherit;color:var(--text-primary);text-align:left;cursor:pointer}
+.pilihan:hover{background:var(--bg-hover)}
+.pilihan[aria-current=true]{border-left-color:var(--action-primary);background:var(--status-info-bg);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sk{display:block;max-width:100%;border-radius:2px;background:#e4e8ec}
+.putar{display:inline-flex;animation:putar 1s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div class="rv">
+<div class="shell" style="min-height: 760px">
+  <nav class="side" aria-label="Menu utama">
+    <div class="row g3" style="padding: 20px 16px">
+      <span class="logo">LOGO</span>
+      <div class="col"><span class="h3">Revitalisasi Sekolah</span><span class="sm mut">Kemendikdasmen</span></div>
+    </div>
+    <div class="nav col">
+      <a href="fitur-03-pengusulan-pemda__PMD-01-beranda.dc.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"></path></svg>Beranda</a>
+      <div class="grup col">
+        <button class="induk" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>Perencanaan Thp 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <div class="anak">
+          <a href="fitur-03-pengusulan-pemda__PMD-02-pengusulan-prioritas.dc.html">Pengusulan Prioritas</a>
+          <a href="fitur-03-pengusulan-pemda__PMD-04a-pemeringkatan-sekolah.dc.html">Pemeringkatan Sekolah</a>
+        </div>
+      </div>
+      <div class="grup col">
+        <button class="induk" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>Perencanaan Thp 2<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <div class="anak">
+          <a href="fitur-03-pengusulan-pemda__PMD-05-daftar-sekolah.dc.html">Daftar Sekolah</a>
+        </div>
+      </div>
+      <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg>Pengguna</a>
+      <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>Pengaturan</a>
+      <hr class="hr" style="margin: 16px 0">
+      <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"></path></svg>FAQ</a>
+      <a href="fitur-01-login__AUTH-01b-masuk-dinas-pusat.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"></path></svg>Sign Out</a>
+    </div>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <button class="icb" type="button" aria-label="Ciutkan menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+      <span class="grow"></span>
+      <button class="icb" type="button" aria-label="Ganti tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg></button>
+      <button class="btn btn-g" type="button" aria-haspopup="menu"><span class="avatar">BS</span>Bambang Sutrisno<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    </header>
+    <main class="isi">
+<section class="bn bn-e" role="alert">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>
+  <p>Error: Failed to load dashboard data</p>
+</section>
+
+    </main>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!--mockup {"judul": "PMD-02 Pengusulan Prioritas Awal · filter tanpa hasil", "w": 1440, "h": 900, "kerangka": "dinas", "aktif": "pengusulan"} -->
+<div class="col g1">
+  <h1 class="h1">Pengusulan Prioritas Awal</h1>
+  <p class="mut">Kelola sasaran revitalisasi sekolah • Terakhir diperbarui: 09.14.22</p>
+</div>
+
+<div class="tab" role="tablist" aria-label="Jenjang"><button type="button" role="tab" aria-selected="false">PAUD<span class="mono">4/4</span></button><button type="button" role="tab" aria-selected="true">SD<span class="mono">9/12</span></button><button type="button" role="tab" aria-selected="false">SMP<span class="mono">6/6</span></button></div>
+
+<section class="row g5 wrap" style="align-items: stretch"><div class="panel col g1 grow" style="flex-basis: 240px"><span class="sm mut">Total Sekolah yang Membutuhkan Revit SD</span><span class="disp">38</span><span class="sm mut">Tersedia untuk jenjang ini</span></div><div class="panel col g1 grow" style="flex-basis: 240px"><span class="sm mut">Sekolah Dipilih SD</span><span class="disp">9 / 12</span><span class="sm mut">Sisa 3 kuota</span></div><div class="panel col g1 grow" style="flex-basis: 240px"><span class="sm mut">Total Dipilih Semua</span><span class="disp">19</span><span class="sm mut">PAUD: 4 | SD: 9 | SMP: 6</span></div></section>
+
+<section class="panel col g5">
+  <div class="row between g4 wrap">
+    <h2 class="h2">Pilih sekolah yang akan diajukan Revitalisasi</h2>
+    <div class="row g3"><button class="icb" type="button" aria-label="Refresh data"><i-kon n="muat-ulang" s="20"></i-kon></button><button class="btn btn-s" type="button"><i-kon n="unduh" s="16"></i-kon>Export Data</button></div>
+  </div>
+  <div class="row top-a g4 wrap">
+    <div class="fld" style="flex: 0 1 240px"><label class="lbl" for="kec">Kecamatan</label><select class="inp" id="kec"><option>Ponjong (3)</option></select></div>
+    <div class="fld" style="flex: 0 1 240px"><label class="lbl" for="stat">Status Pilihan</label><select class="inp" id="stat"><option>Terpilih</option></select></div>
+    <div class="fld grow" style="flex-basis: 320px"><label class="lbl" for="cari">Nama Sekolah/NPSN</label><input class="inp" id="cari" type="search" value="wonosari"></div>
+  </div>
+  <div class="row between g4 wrap">
+    <div class="row g3 wrap"><span class="sm mut">Menampilkan 0-0 dari 0 data</span><select class="inp" style="width: 120px" aria-label="Jumlah baris per halaman"><option>10 / hal</option></select></div>
+    <nav aria-label="Halaman"><ul class="hal"><li><a href="#" aria-disabled="true"><i-kon n="panah-kiri" s="16"></i-kon>Previous</a></li><li><a href="#" aria-disabled="true">Next<i-kon n="panah-kanan" s="16"></i-kon></a></li></ul></nav>
+  </div>
+  <div class="scroll">
+    <table class="tbl rapat" style="min-width: 1000px">
+      <thead><tr><th scope="col"><span class="sr">Kunci</span></th><th scope="col">No</th><th scope="col">Nama Sekolah</th><th scope="col">NPSN</th><th scope="col">Alamat</th><th scope="col">Kecamatan</th><th scope="col">Kabupaten/Kota</th><th scope="col" class="kanan">Jml. Pembangunan</th><th scope="col" class="kanan">Jml. Rehab</th><th scope="col">Persentase Ruang Rusak</th><th scope="col">Aksi</th></tr></thead>
+      <tbody><tr><td colspan="11" class="mut" style="height: 96px; text-align: center">Tidak ada sekolah yang cocok dengan filter.</td></tr></tbody>
+    </table>
+  </div>
+</section>
