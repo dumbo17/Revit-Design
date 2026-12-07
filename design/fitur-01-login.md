@@ -1,6 +1,6 @@
 # Fitur 01: Masuk, Registrasi Dinas, Lupa Password, SSO Dapodik
 
-> **Status:** draf desain v0.1 (2026-12-07) · **Fondasi:** `00-fondasi.md` (token, komponen, aturan teks) · **Rujukan PRD:** §6 (SSO kepala sekolah), §10.1 butir 5–7, §15 Keamanan/Sesi/Data pribadi, §16.2
+> **Status:** draf desain v0.2 (2026-12-07; §8 disesuaikan dengan fondasi v0.2 berbasis Auro) · **Fondasi:** `00-fondasi.md` (token, komponen, aturan teks) · **Rujukan PRD:** §6 (SSO kepala sekolah), §10.1 butir 5–7, §15 Keamanan/Sesi/Data pribadi, §16.2
 >
 > **Tanda:** **(≈)** = asumsi desain, perlu konfirmasi. ID layar memakai prefiks `AUTH-`.
 
@@ -134,7 +134,7 @@ flowchart TD
 
 ### 6.1 AUTH-01 Masuk, desktop 1440 px
 
-Tata letak dua kolom yang tidak simetris: kolom kiri sempit berisi identitas dan penjelasan singkat (bukan hero promosi), kolom kanan berisi formulir. Latar `bg/page` (kertas), formulir di `bg/surface` dengan border, tanpa bayangan.
+Tata letak dua kolom yang tidak simetris: kolom kiri sempit berisi identitas dan penjelasan singkat (bukan hero promosi), kolom kanan berisi formulir. Latar `bg/page` (putih), formulir di `bg/surface` dengan border, tanpa bayangan.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -376,65 +376,68 @@ Sapaan "Anda", kalimat pendek, menyebut langkah berikutnya. Hindari istilah tekn
 
 ## 8. Design system yang dipakai
 
-Nilai di bawah sama dengan `00-fondasi.md` §9. Ditulis ulang di sini supaya file ini bisa dibaca dan dibangun tanpa membuka fondasi. **Bila ada perbedaan, fondasi yang berlaku.** Warna masih usulan sementara sampai kode warna resmi Kepmendikdasmen 225/M/2025 diterima (asumsi A2 di fondasi).
+Nilai di bawah sama dengan `00-fondasi.md` §9 (v0.2). Ditulis ulang di sini supaya file ini bisa dibaca dan dibangun tanpa membuka fondasi. **Bila ada perbedaan, fondasi yang berlaku.** Dasarnya Auro Design System tema Alaska (`data-aag-theme="aag-theme-as"`); token Revit menunjuk ke token `--ds-*` milik Auro. Nilai bisa diganti lewat `revit-theme.css` bila warna resmi Kepmendikdasmen 225/M/2025 diwajibkan (asumsi A2 di fondasi).
 
 ### 8.1 Warna
 
-| Token | Terang | Gelap | Dipakai di layar login |
+Hanya mode terang. Mode gelap ditunda di fondasi §9.1, sehingga nilai gelap dari draf sebelumnya dicabut.
+
+| Token Revit | Token Auro | Nilai | Dipakai di layar login |
 |---|---|---|---|
-| `bg/page` | `#F7F5F0` (kertas) | `#15181C` | Latar seluruh halaman |
-| `bg/surface` | `#FFFFFF` | `#1E2227` | Panel formulir, input |
-| `bg/subtle` *(baru)* | `#EFEDE7` | `#262B31` | Opsi "Masuk sebagai" yang tidak aktif |
-| `text/primary` | `#1F2328` | `#E8E6E1` | Judul, label, isian |
-| `text/secondary` | `#545C66` | `#A8AFB8` | Teks bantuan, penjelasan di kolom kiri, footer |
-| `text/link` | `#12508F` | `#8DBBEA` | Lupa password, Ajukan akun dinas, Panduan |
-| `action/primary` | `#12508F` | `#7FB2E5` | Tombol SSO, Masuk, Lanjut, Ajukan akun |
-| `action/primary-hover` *(baru)* | `#0E3F72` | `#A9CBEE` | Hover tombol utama |
-| `action/primary-pressed` *(baru)* | `#0B3260` | `#C4DCF4` (≈) | Tombol ditekan |
-| `action/on-primary` | `#FFFFFF` | `#0E1A26` | Teks di tombol utama |
-| `border/subtle` | `#E2E0DA` | `#2C3137` | Garis tepi panel formulir, pemisah |
-| `border/strong` | `#8A929C` | `#6B737D` | Garis tepi input |
-| `focus/ring` | `#9A6700`, 3 px, offset putih 2 px | `#F2B705`, 3 px | Semua elemen yang bisa difokus |
-| `status/danger` teks / latar | `#A12622` / `#FBE9E8` | `#F2B8B5` / `#3A1F1E` (≈) | Banner galat, border & teks galat input |
-| `status/warning` teks / latar | `#7A4B00` / `#FDF1D8` | (≈ dihitung saat implementasi) | Banner gangguan SSO, pemeliharaan |
-| `status/info` teks / latar | `#12508F` / `#E6EEF7` | (≈) | Banner sesi habis, keluar, menunggu verifikasi; kotak info kepala sekolah |
+| `bg/page`, `bg/surface` | `page-background-default`, `surface-default` | `#ffffff` | Latar halaman, panel formulir, input |
+| `bg/subtle` | `surface-neutral-subtle` | `#f7f7f7` | Opsi "Masuk sebagai" yang tidak aktif, input terkunci |
+| `text/primary` | `texticon-default` | `#2a2a2a` | Judul, label, isian, isi banner |
+| `text/secondary` | `texticon-muted` | `#676767` | Teks bantuan, penjelasan di kolom kiri, footer |
+| `text/link` / hover | `hyperlink-text` / `-hover` | `#2875b5` / `#01426a` | Lupa password, Ajukan akun dinas, Panduan |
+| `action/primary` | `button-primary-background` | `#01426a` | Tombol SSO, Masuk, Lanjut, Ajukan akun |
+| `action/primary-hover` | `button-primary-background-hover` | `#00274a` | Hover dan tekan tombol utama |
+| `action/on-primary` | `button-primary-text` | `#ffffff` | Teks di tombol utama |
+| `border/subtle` | `border-subtle` | `#dddddd` | Garis tepi panel formulir, pemisah |
+| `border/strong` | `border-bold` | `#585e67` | Garis tepi input |
+| `focus/ring` | `state-focused` | `#01426a`, 3 px, jarak putih 2 px | Semua elemen yang bisa difokus |
+| `status/danger` garis / latar | `status-error` / `-subtle` | `#e31f26` / `#fbc6c6` | Banner galat, garis dan pesan galat input |
+| `status/warning` isi / latar | `status-warning` / `-subtle` | `#fac200` / `#fff0b2` | Banner gangguan SSO, pemeliharaan |
+| `status/info` garis / latar | `status-info` / `-subtle` | `#01426a` / `#ebf3f9` | Banner sesi habis, keluar, menunggu verifikasi; kotak info kepala sekolah |
 
 Alasan pilihan warna:
-- **Biru tua `#12508F`** diambil dari biru logo Tut Wuri Handayani, dibuat lebih gelap supaya teks putih di atasnya mudah dibaca. Biru dipakai untuk satu-satunya aksi utama di layar.
-- **Latar kertas `#F7F5F0`** dipilih dari metafora berkas dinas, dan lebih nyaman di layar laptop kantor daripada putih penuh.
-- **Kuning emas (`#9A6700` / `#F2B705`)** juga dari logo, dan hanya dipakai untuk cincin fokus. Warna ini tidak pernah dipakai untuk teks di latar terang.
+- **Biru `#01426a`** adalah `brand-primary` tema Alaska. Biru dipakai untuk satu-satunya aksi utama di layar, bukan untuk teks bacaan.
+- **Latar putih** mengikuti `page-background-default`. Panel formulir dibedakan dengan garis tepi, bukan dengan warna latar.
+- **Teks bacaan `#2a2a2a` dan `#676767`** mengikuti aturan Auro: warna merek tidak dipakai untuk kalimat.
+- Token `action/primary-pressed` dari draf sebelumnya dihapus. Berkas tema tidak punya nilai tekan, jadi keadaan tekan memakai nilai hover.
 
 Rasio kontras yang dipakai di layar login (dihitung dengan rumus WCAG, bukan dikira-kira):
 
 | Pasangan | Rasio | Syarat AA | Hasil |
 |---|---|---|---|
-| Putih di tombol `#12508F` / hover `#0E3F72` / ditekan `#0B3260` | 8.17 / 10.65 / 12.81 | 4.5 | Lolos |
-| Teks utama `#1F2328` di `#F7F5F0` / `#FFFFFF` | 14.50 / 15.80 | 4.5 | Lolos |
-| Teks bantuan `#545C66` di putih | 6.77 | 4.5 | Lolos |
-| Opsi tidak aktif `#545C66` di `#EFEDE7` | 5.79 | 4.5 | Lolos |
-| Tautan `#12508F` di `#F7F5F0` | 7.50 | 4.5 | Lolos |
-| Border input `#8A929C` di putih | 3.15 | 3.0 (komponen UI) | Lolos |
-| Teks & border galat `#A12622` di putih | 7.46 | 4.5 | Lolos |
-| Banner galat / peringatan / info | 6.37 / 6.62 / 6.98 | 4.5 | Lolos |
-| Cincin fokus `#9A6700` di putih | 4.87 | 3.0 | Lolos |
-| Gelap: teks di tombol `#7FB2E5` / hover `#A9CBEE` | 7.87 / 10.44 | 4.5 | Lolos |
-| Gelap: border input `#6B737D` di `#1E2227` | 3.33 | 3.0 | Lolos |
-| Gelap: teks galat `#F2B8B5` di `#1E2227` | 9.36 | 4.5 | Lolos |
+| Putih di tombol `#01426a` / hover `#00274a` | 10.56 / 15.12 | 4.5 | Lolos |
+| Teks utama `#2a2a2a` di putih / `#f7f7f7` | 14.35 / 13.40 | 4.5 | Lolos |
+| Teks bantuan `#676767` di putih | 5.66 | 4.5 | Lolos |
+| Opsi tidak aktif `#676767` di `#f7f7f7` | 5.28 | 4.5 | Lolos |
+| Tautan `#2875b5` di putih | 4.88 | 4.5 | Lolos, tipis |
+| Tautan `#2875b5` di latar info `#ebf3f9` | 4.35 | 4.5 | **Gagal**: tautan di dalam banner info memakai `#01426a` bergaris bawah (9.41) |
+| Garis tepi input `#585e67` di putih | 6.54 | 3.0 (komponen UI) | Lolos |
+| Pesan dan garis galat `#e31f26` di putih | 4.68 | 4.5 | Lolos, tipis |
+| Teks `#2a2a2a` di banner galat / peringatan / info | 9.57 / 12.55 / 12.80 | 4.5 | Lolos |
+| Garis kiri banner galat `#e31f26` di `#fbc6c6` | 3.12 | 3.0 | Lolos |
+| Cincin fokus `#01426a` di putih | 10.56 | 3.0 | Lolos |
+
+Kuning `#fac200` hanya 1.64 terhadap putih, jadi di banner peringatan ia hanya menjadi garis kiri di atas latar `#fff0b2`; yang membawa arti adalah ikon `#2a2a2a` dan teksnya.
 
 Warna tidak pernah menjadi satu-satunya penanda. Galat selalu disertai ikon dan teks, dan opsi "Masuk sebagai" yang aktif juga ditandai garis dan teks tebal.
 
 ### 8.2 Tipografi
 
-- **Huruf: Plus Jakarta Sans** (lisensi OFL, dirancang di Indonesia). Bobot yang dimuat untuk halaman login hanya 400, 600, dan 700, supaya halaman cepat terbuka di jaringan lambat. `font-display: swap`; cadangan `system-ui, "Segoe UI", Roboto, sans-serif`.
+- **Huruf: Plus Jakarta Sans** (lisensi OFL, dirancang di Indonesia), menggantikan AS Circular bawaan tema yang tidak tersedia. Dimuat sebagai satu berkas variabel dengan subset Latin, supaya bobot 300, 450, dan 700 tersedia tanpa memuat tiga berkas. `font-display: swap`; cadangan memakai tumpukan Auro `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`.
 - **IBM Plex Mono** hanya untuk kolom NIP dan kode rujukan helpdesk.
+- Bobot dan tinggi baris mengikuti token tipe Auro: heading 300 dengan tinggi baris 1.3, body 450, body tebal 700.
 
 | Elemen | Token | Ukuran / tinggi baris | Bobot |
 |---|---|---|---|
-| "Masuk ke Revit", judul langkah registrasi | `type/h1` | 24 / 32 | 700 |
-| "Revit" di kolom identitas | `type/h2` | 20 / 28 | 600 |
-| Label kolom, label opsi "Masuk sebagai" | `type/body` | 16 / 24 | 600 |
-| Isian, teks tombol, isi banner | `type/body` | 16 / 24 | 400 (tombol 600) |
-| Teks bantuan, footer, "Langkah 2 dari 5" | `type/body-sm` | 14 / 20 | 400 |
+| "Masuk ke Revit", judul langkah registrasi | `type/h1` | 24 / 31 | 300 |
+| "Revit" di kolom identitas | `type/h2` | 20 / 26 | 300 |
+| Label kolom, label opsi "Masuk sebagai" yang aktif, teks tombol | `type/h3` | 16 / 24 | 700 |
+| Isian, isi banner | `type/body` | 16 / 26 | 450 |
+| Teks bantuan, footer, "Langkah 2 dari 5" | `type/body-sm` | 14 / 20 | 450 |
 | NIP, kode rujukan | `type/mono` | 14 / 20 | 500 |
 
 Isian di ponsel tidak pernah di bawah 16 px, supaya browser ponsel tidak memperbesar halaman otomatis saat kolom diketuk.
@@ -452,7 +455,7 @@ Isian di ponsel tidak pernah di bawah 16 px, supaya browser ponsel tidak memperb
 | Elemen | Radius | Border | Bayangan |
 |---|---|---|---|
 | Panel formulir | `radius/md` 4 px | 1 px `border/subtle` | tidak ada |
-| Input, tombol | 4 px | input 1 px `border/strong`; tombol tidak ada | tidak ada |
+| Input, tombol | bawaan `auro-input` dan `auro-button` (tidak ditimpa) | input 1 px `border/strong`; tombol tidak ada | tidak ada |
 | Opsi "Masuk sebagai" | 4 px (luar) | 1 px `border/subtle` | tidak ada |
 | Banner | 4 px | garis kiri 4 px warna status | tidak ada |
 
@@ -464,34 +467,34 @@ Sudut kecil dan tanpa bayangan dipilih sesuai kepribadian *tertib*: formulir res
 
 | State | Latar | Teks | Lainnya |
 |---|---|---|---|
-| Default | `action/primary` | `action/on-primary`, 16/600 | tinggi 48 px, padding 0 24 px, lebar penuh kolom formulir |
+| Default | `action/primary` | `action/on-primary`, 16/700 | tinggi 48 px, padding 0 24 px, lebar penuh kolom formulir |
 | Hover | `action/primary-hover` | sama | kursor pointer |
-| Ditekan | `action/primary-pressed` | sama | — |
+| Ditekan | `action/primary-hover` | sama | — |
 | Fokus | sama dengan default | sama | `focus/ring` |
-| Memuat | `action/primary` | label berubah ("Memeriksa…", "Mengalihkan ke SSO…") + spinner 16 px di kiri | lebar tetap, `aria-busy="true"`, klik ganda diabaikan |
+| Memuat | `action/primary` | label berubah ("Memeriksa…", "Mengalihkan ke SSO…") + `auro-loader` 16 px di kiri | lebar tetap, `aria-busy="true"`, klik ganda diabaikan |
 | Nonaktif | tidak dipakai | — | Tombol login tidak dinonaktifkan; galat ditampilkan saat dikirim |
 
-**Tombol sekunder** (Kembali, Kirim ulang): latar transparan, border 1 px `action/primary`, teks `action/primary`. **Tombol tersier** (Ajukan akun dinas →, Ubah): teks tautan bergaris bawah.
+Tombol utama adalah `auro-button` varian primary. **Tombol sekunder** (Kembali, Kirim ulang): varian secondary, latar putih, border 1 px `action/primary`, teks `action/primary`. **Tombol tersier** (Ajukan akun dinas →, Ubah): `auro-hyperlink`, teks tautan bergaris bawah.
 
-**Input**
+**Input** (`auro-input`: label di slot `label`, teks bantuan di slot `helpText`, validasi saat blur)
 
 | State | Border | Lainnya |
 |---|---|---|
 | Default | 1 px `border/strong` | tinggi 48 px, padding 0 12 px, latar `bg/surface` |
 | Hover | 1 px `text/secondary` | — |
 | Fokus | 2 px `action/primary` | ditambah `focus/ring` |
-| Galat | 2 px `status/danger` | ikon galat + pesan `type/body-sm` warna `status/danger` di bawah input, `aria-invalid="true"` |
+| Galat | 2 px `#e31f26` | ikon galat + pesan `type/body-sm` warna `#e31f26` di bawah input (latar putih), `aria-invalid="true"` |
 | Nonaktif | 1 px `border/subtle`, latar `bg/subtle` | dipakai hanya untuk email yang terkunci di AUTH-06 |
 
-**Opsi "Masuk sebagai"** (`SegmentedChoice`): tinggi 48 px. Opsi aktif: latar `bg/surface`, garis kiri 4 px `action/primary`, teks `text/primary` 600. Opsi tidak aktif: latar `bg/subtle`, teks `text/secondary` 400.
+**Opsi "Masuk sebagai"** (`SegmentedChoice`): tinggi 48 px. Opsi aktif: latar `bg/surface`, garis kiri 4 px `action/primary`, teks `text/primary` 700. Opsi tidak aktif: latar `bg/subtle`, teks `text/secondary` 450.
 
-**Banner**: latar & teks sesuai `status/*`, garis kiri 4 px warna teks status, ikon 20 px di kiri, padding 16 px. Banner galat memakai `role="alert"`; banner info dan peringatan memakai `role="status"`.
+**Banner**: latar `status/*` subtle, teks selalu `text/primary`, garis kiri 4 px warna status, ikon 20 px di kiri, padding 16 px. Banner galat memakai `role="alert"`; banner info dan peringatan memakai `role="status"`.
 
 **Ringkasan galat** (formulir registrasi): banner galat di atas formulir berjudul "Ada yang perlu diperbaiki", berisi daftar tautan ke tiap kolom bermasalah. Fokus pindah ke banner ini saat formulir dikirim.
 
 ### 8.6 Ikon
 
-Satu set ikon garis (Lucide atau Phosphor Regular, pilih satu di fondasi), stroke 1.5 px, ukuran 20 px di banner dan 16 px di tombol. Ikon yang dipakai: kunci (tombol SSO), mata/mata-coret (Tampilkan password), lingkar-silang (galat), segitiga-peringatan, lingkar-info, cek-lingkar (berhasil), surat (cek email), unggah (surat tugas). Tidak memakai emoji. Logo pihak lain tidak dipakai tanpa izin.
+Satu set ikon: `auro-icon` dengan pustaka `@alaskaairux/icons` (fondasi §9.7), ukuran 20 px di banner dan 16 px di tombol. Ketersediaan tiap ikon di pustaka itu dicek saat mockup (≈); yang tidak ada digambar sendiri dengan gaya yang sama. Ikon yang dipakai: kunci (tombol SSO), mata/mata-coret (Tampilkan password), lingkar-silang (galat), segitiga-peringatan, lingkar-info, cek-lingkar (berhasil), surat (cek email), unggah (surat tugas). Tidak memakai emoji. Logo pihak lain tidak dipakai tanpa izin.
 
 ### 8.7 Gerak
 
@@ -503,17 +506,17 @@ Gradien, latar ilustrasi atau foto gedung sekolah, glassmorphism, kartu melayang
 
 ### 8.9 Komponen
 
-Dari `00-fondasi.md` §9.6: Button, TextField, Banner, FileUpload, Combobox, Checkbox, Radio, ringkasan galat. Usulan komponen baru (dipindah ke fondasi bila disetujui):
+Dari `00-fondasi.md` §9.6: Button (`auro-button`), TextField (`auro-input`), Banner (`auro-alert` ≈), FileUpload (Revit), Combobox (`auro-combobox`), Checkbox dan Radio (`auro-checkbox`, `auro-radio`), ringkasan galat (Revit). Usulan komponen baru (dipindah ke fondasi bila disetujui):
 
 | Komponen | Anatomi | Catatan |
 |---|---|---|
 | `SegmentedChoice` ("Masuk sebagai") | 2 opsi, label teks, penanda aktif = garis kiri tebal + teks tebal | Dibangun sebagai `radiogroup` (panah kiri/kanan berpindah), bukan tab, karena isinya mengganti formulir. |
-| `PasswordField` | label, input, tombol Tampilkan, teks bantuan, galat | `aria-pressed` pada tombol; tombol tidak mengambil fokus pertama. |
+| `PasswordField` | `auro-input` + label, tombol Tampilkan, teks bantuan, galat | `aria-pressed` pada tombol; tombol tidak mengambil fokus pertama. |
 | `StepHeader` | "Langkah n dari m · Judul" + tautan Kembali | Dipakai juga di formulir panjang lain. |
 | `CheckAnswers` | baris label–nilai–tautan Ubah | Dipakai juga di RAB/laporan sebelum kirim. |
 | `SsoButton` | ikon kunci (set ikon fondasi) + "Masuk dengan SSO Dapodik" | Tidak memakai logo pihak lain kecuali ada izin pemakaian logo resmi. |
 
-Token baru yang muncul di fitur ini (`bg/subtle`, `action/primary-hover`, `action/primary-pressed`) diusulkan masuk ke `00-fondasi.md` §9.1.
+`bg/subtle` dan `action/primary-hover` yang dulu diusulkan di fitur ini sudah masuk ke `00-fondasi.md` §9.1 (v0.2).
 
 ## 9. Pertanyaan terbuka
 

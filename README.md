@@ -6,8 +6,9 @@ Dokumen desain UX/UI **Revit** (Revitalisasi Satuan Pendidikan, Kemendikdasmen).
 
 | File | Isi | Status |
 |---|---|---|
-| [`design/00-fondasi.md`](design/00-fondasi.md) | Asumsi, design brief, referensi, prinsip, arsitektur informasi, alur besar, pola UX, design system (warna, tipografi, spasi, komponen), aksesibilitas | Draf v0.1 |
-| [`design/fitur-01-login.md`](design/fitur-01-login.md) | Masuk, SSO Dapodik kepala sekolah, registrasi dinas, lupa password | Draf v0.1 |
+| [`design/00-fondasi.md`](design/00-fondasi.md) | Asumsi, design brief, referensi, prinsip, arsitektur informasi, alur besar, pola UX, design system berbasis Auro tema Alaska (warna, tipografi, spasi, komponen), aksesibilitas | Draf v0.2 |
+| [`design/fitur-01-login.md`](design/fitur-01-login.md) | Masuk, SSO Dapodik kepala sekolah, registrasi dinas, lupa password | Draf v0.2 |
+| [`design/referensi/auro-alaska.md`](design/referensi/auro-alaska.md) | Rujukan Auro Design System tema Alaska: token, aturan tema, tipografi, contoh kode. Bahan sumber untuk §9 fondasi, tidak ikut digabung oleh `gabung.sh` | Rujukan |
 
 Rencana file fitur berikutnya (mengikuti fase PRD):
 
@@ -26,9 +27,10 @@ Rencana file fitur berikutnya (mengikuti fase PRD):
 ## Aturan
 
 1. **Fondasi adalah sumber utama.** Token, komponen, dan pola ditetapkan di `00-fondasi.md`. File fitur menulis ulang nilai yang dipakainya supaya bisa dibaca sendiri, tetapi bila berbeda, fondasi yang berlaku.
-2. **Token atau komponen baru** di file fitur ditandai *usulan*, lalu dipindah ke fondasi setelah disepakati.
-3. **ID layar unik** dengan prefiks per fitur, mis. `AUTH-01`, `RAB-03`. Nama frame Figma: `Modul / ID Layar / State`.
-4. **Tanda:** `(≈)` asumsi desain yang perlu konfirmasi; `[PRD §x]` rujukan ke PRD.
+2. **Dasar design system adalah Auro tema Alaska** (`aag-theme-as`). File fitur memakai token semantik Revit (`action/primary`, `text/secondary`, …) yang menunjuk ke token `--ds-*` Auro, dan menyebut komponen Auro yang dipakai. Aturannya di fondasi §9.0.
+3. **Token atau komponen baru** di file fitur ditandai *usulan*, lalu dipindah ke fondasi setelah disepakati.
+4. **ID layar unik** dengan prefiks per fitur, mis. `AUTH-01`, `RAB-03`. Nama frame Figma: `Modul / ID Layar / State`.
+5. **Tanda:** `(≈)` asumsi desain yang perlu konfirmasi; `[PRD §x]` rujukan ke PRD.
 
 ## Template file fitur
 
@@ -55,3 +57,7 @@ Status · Fondasi · Rujukan PRD
 ```
 
 Skrip menyambung `00-fondasi.md` lalu semua `fitur-*.md` sesuai urutan nomor, dan menurunkan tingkat judul file fitur satu level.
+
+## Catatan perubahan
+
+Lihat [`docs/changes/`](docs/changes/README.md).

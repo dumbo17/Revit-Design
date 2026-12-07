@@ -1,6 +1,6 @@
 # DESIGN Revit: UX/UI Pelaksanaan Revitalisasi Satuan Pendidikan
 
-> **Status:** draf desain v0.1 (2026-12-07), turunan dari `PRD-revit-ID.md` v0.3 (2026-12-04). Belum direviu tim.
+> **Status:** draf desain v0.2 (2026-12-07), turunan dari `PRD-revit-ID.md` v0.3 (2026-12-04). Belum direviu tim. v0.2 menetapkan Auro Design System tema Alaska sebagai dasar design system (§9).
 >
 > **Cakupan:** desain untuk fase B–F (persiapan → kesepakatan & PKS → penyaluran & pelaksanaan → pertanggungjawaban → adendum) di `revit-fe-react`, untuk semua jenjang, ditambah penyesuaian yang dibutuhkan fase A (filter tahun & jenjang, pengesahan SK Penetapan Sasaran).
 >
@@ -35,10 +35,10 @@ Diambil karena PRD tidak menyebutnya. Ganti bila tim punya keputusan lain.
 | # | Asumsi | Dampak bila salah |
 |---|---|---|
 | A1 | Platform: **web responsif** (satu aplikasi `revit-fe-react`). Tidak ada aplikasi native. Pengisian lapangan lewat browser ponsel [PRD §15 Lapangan]. | Bila perlu app native, bagian §13 dan target sentuh perlu ditinjau ulang. |
-| A2 | Identitas visual mengikuti **Kepmendikdasmen No. 225/M/2025 tentang Identitas Visual**. Nilai warna di §9.1 adalah **usulan sementara** sampai kode warna resmi dari pedoman itu dimasukkan. | Token primitif berubah; token semantik tetap. |
+| A2 | Logo dan aturan penempatannya mengikuti **Kepmendikdasmen No. 225/M/2025 tentang Identitas Visual**. Warna di §9.1 memakai nilai **tema Alaska dari Auro** apa adanya. Bila pedoman resmi mewajibkan warna tertentu, nilai `--ds-*` diganti di `revit-theme.css` (§9.0 butir 3). | Nilai token berubah; nama token dan komponen tetap. Kontras §9.1 dihitung ulang. |
 | A3 | Pengguna kantor (pusat, keuangan, PPK/KPA, dinas) memakai laptop 1366–1920 px. Kepala sekolah dan fasilitator memakai ponsel Android kelas menengah dengan jaringan tidak stabil. | Prioritas breakpoint berubah. |
 | A4 | Bahasa UI hanya Bahasa Indonesia. | Perlu i18n. |
-| A5 | Belum ada design system resmi di `revit-fe-react`; dokumen ini menjadi dasarnya. Bila sudah ada pustaka komponen, token di §9 dipetakan ke sana. | Perlu tabel pemetaan. |
+| A5 | Design system Revit dibangun di atas **Auro Design System, tema Alaska** (§9). `revit-fe-react` dianggap belum memakai pustaka UI lain dan bisa memuat web component Auro. | Bila sudah ada pustaka lain, perlu keputusan: pindah ke Auro atau memetakan token Auro ke pustaka itu. |
 | A6 | Tanda tangan kepala sekolah = OTP + gambar tanda tangan (≈ PRD §20 butir 5). PPK/KPA/Bendahara = BSrE (passphrase). | Alur tanda tangan kepsek berubah ke BSrE. |
 
 ## 2. Design brief
@@ -47,7 +47,7 @@ Diambil karena PRD tidak menyebutnya. Ganti bila tim punya keputusan lain.
 - **Kepribadian:** *tertib, tepercaya, membumi.* Tertib karena setiap langkah punya syarat; tepercaya karena menyangkut uang negara dan dokumen sah; membumi karena penggunanya kepala sekolah di seluruh Indonesia, bukan pengguna teknologi mahir.
 - **Aset brand:** logo Tut Wuri Handayani dan identitas visual Kemendikdasmen (Kepmen 225/M/2025). Logo tidak dimodifikasi.
 - **Pembeda dari revitsd-pro:** satu beranda yang menjawab "apa yang harus saya kerjakan sekarang", bukan menu panjang; status terlihat sama di semua peran; tindakan terkunci selalu menjelaskan alasannya.
-- **Metafora material:** map berkas dan stempel. Dokumen tampil seperti kertas (latar hangat, garis tegas), status seperti cap/stempel, bukan kartu mengambang.
+- **Metafora material:** map berkas dan stempel. Dokumen tampil seperti kertas (latar putih, garis tegas), status seperti cap/stempel, bukan kartu mengambang.
 
 ## 3. Referensi & versi
 
@@ -58,6 +58,7 @@ Diverifikasi 2026-12-07.
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | W3C Recommendation, revisi 12 Des 2024 | Standar aksesibilitas level AA. W3C menganjurkan WCAG 2.2 dan kini juga tersedia sebagai ISO/IEC 40500:2025. WCAG 3 masih Working Draft (Mar 2026), tidak dipakai. |
 | [WCAG 2 Overview](https://www.w3.org/WAI/standards-guidelines/wcag/) | changelog 16 Mei 2026 | Konfirmasi status versi. |
 | Kepmendikdasmen No. 225/M/2025 tentang Identitas Visual Kemendikdasmen | 2025 | Sumber warna, logo, dan aturan penempatan logo (A2). Perlu diunduh dari JDIH Kemendikdasmen untuk mengambil kode warna resmi. |
+| [Auro Design System](https://auro.alaskaair.com/), tema Alaska ([berkas tema](https://raw.githubusercontent.com/AlaskaAirlines/AuroDesignTokens/master/dist/themes/alaska/CSSCustomProperties--alaska.css)) | `design-tokens` 9.4.3, `webcorestylesheets` 13.0.0, `auro-formkit` 6.2.3; lisensi Apache-2.0; dicek 7 Des 2026 | **Dasar design system** (§9): token warna dan tipe, kelas tipografi, komponen. Nilai token dicocokkan langsung dengan berkas tema. Ringkasan dan contoh pemakaian ada di [`referensi/auro-alaska.md`](referensi/auro-alaska.md). |
 | [GOV.UK Design System: Task list](https://design-system.service.gov.uk/components/task-list) & pola *Complete multiple tasks* | GOV.UK Frontend v5+ | **Pola:** daftar tugas berstatus untuk transaksi panjang yang diselesaikan dalam banyak sesi. Dipakai di beranda sekolah (§8.1). |
 | [HMRC: Status tags in task list](https://design.tax.service.gov.uk/hmrc-design-patterns/status-tags-in-task-list-pages) | diarsipkan, tetap relevan | **Pola:** status lebih dari dua (belum mulai, sedang, ditolak, selesai) dengan teks, bukan hanya warna. |
 | INA Digital (GovTech Indonesia, Perpres 82/2023) | diresmikan 27 Mei 2024 | Konteks: layanan pemerintah diarahkan terpadu. Desain Revit tidak meniru tampilan INA Digital, tetapi menjaga kesederhanaan bahasa dan alur agar mudah diintegrasikan kelak. |
@@ -101,7 +102,7 @@ Mobile (< 768 px): sidebar → bottom navigation maks. 5 item; tahun & jenjang d
 ```
 
 - **Pemilih Tahun program dan Jenjang** ada di top bar dan berlaku global [PRD §13: semua dashboard menerima filter tahun & jenjang]. Peran yang hanya punya satu jenjang/tahun melihatnya sebagai teks, bukan dropdown.
-- Ikon 🔔 di atas hanya ilustrasi posisi; di UI memakai ikon garis dari set ikon (§9.7), bukan emoji.
+- Ikon 🔔 di atas hanya ilustrasi posisi; di UI memakai ikon dari set ikon (§9.7), bukan emoji.
 
 ### 5.2 Navigasi per peran
 
@@ -291,6 +292,7 @@ Diadaptasi dari pola task list GOV.UK, diperluas untuk status lebih dari dua (po
 
 - Kolom: sekolah, jenis pekerjaan, tahap, **umur** (hari sejak masuk antrean, dengan pita 0–7 / 8–30 / >30 sesuai PRD §13), tenggat.
 - Urutan bawaan: umur terlama dulu. Filter tersimpan per pengguna (localStorage, dibungkus try/catch).
+- Pilihan baris disimpan aplikasi, bukan komponen tabel. Mengganti filter mengosongkan pilihan, supaya tidak ada item tersembunyi yang ikut diproses (§9.0 butir 8).
 - Keyboard (desktop): `J/K` pindah item, `Enter` buka, `A` terima, `R` tolak (buka catatan). Pintasan dapat dimatikan dan selalu ada padanan tombol (WCAG 2.1.4).
 
 ### 8.3 Panel verval berdampingan
@@ -323,18 +325,27 @@ Tidak ada pengisian otomatis OTP oleh aplikasi; tidak menampilkan OTP di layar m
 
 ### 8.6 Cap status (stempel)
 
-Status tahap dan dokumen ditampilkan sebagai **cap**: teks kapital kecil, border 1.5 px, sudut 2 px, ikon di kiri. Bukan pil bulat bergradien. Pemetaan:
+Status tahap dan dokumen ditampilkan sebagai **cap**: teks kapital kecil (`type/caption`), border 1.5 px, sudut 2 px, ikon di kiri. Bukan pil bulat bergradien. Teks cap selalu `text/primary`; warna status ada di latar, garis, dan ikon (§9.1). Pemetaan:
 
 | Tahap / status | Ikon | Token warna |
 |---|---|---|
-| Persiapan | map-terbuka | `status.neutral` |
-| Kesepakatan | jabat-dokumen | `status.info` |
-| PKS | pena | `status.info` |
-| Pelaksanaan | helm-proyek | `status.progress` |
-| Pertanggungjawaban | buku-kas | `status.progress` |
-| Selesai | cek-lingkar | `status.success` |
-| Menolak | lingkar-silang | `status.danger` |
-| Adendum berjalan (bendera) | dokumen-ubah | `status.warning` |
+| Persiapan | map-terbuka | `status/neutral` |
+| Kesepakatan | jabat-dokumen | `status/info` |
+| PKS | pena | `status/info` |
+| Pelaksanaan | helm-proyek | `status/progress` |
+| Pertanggungjawaban | buku-kas | `status/progress` |
+| Selesai | cek-lingkar | `status/success` |
+| Menolak | lingkar-silang | `status/danger` |
+| Adendum berjalan (bendera) | dokumen-ubah | `status/warning` |
+
+| Token | Latar | Garis dan ikon | Teks |
+|---|---|---|---|
+| `status/neutral` | `#f7f7f7` | `#585e67` | `#2a2a2a` |
+| `status/info` | `#ebf3f9` | `#01426a` | `#2a2a2a` |
+| `status/progress` | `#00274a` | `#ffffff` | `#ffffff` |
+| `status/success` | `#d6eac7` | `#447a1f` | `#2a2a2a` |
+| `status/danger` | `#fbc6c6` | `#e31f26` | `#2a2a2a` |
+| `status/warning` | `#fff0b2` | garis `#585e67`, ikon `#2a2a2a` | `#2a2a2a` |
 
 ### 8.7 Uang
 
@@ -344,87 +355,166 @@ Status tahap dan dokumen ditampilkan sebagai **cap**: teks kapital kecil, border
 
 ### 8.8 Riwayat (audit)
 
-Daftar waktu terbalik: `{tanggal jam WIB/WITA/WIT} · {nama} ({peran}) · {aksi}` + "Lihat perubahan" untuk perbandingan sebelum/sesudah. Zona waktu mengikuti lokasi pengguna, ditulis eksplisit.
+Daftar waktu terbalik: `{tanggal jam WIB/WITA/WIT} · {nama} ({peran}) · {aksi}` + "Lihat perubahan" untuk perbandingan sebelum/sesudah. Zona waktu mengikuti lokasi pengguna, ditulis eksplisit. BE mengirim waktu sebagai ISO 8601 lengkap dengan offset (mis. `2027-05-12T14:30:00+07:00`); UI tidak menebak zona dari nama wilayah.
 
 ## 9. Design system
 
-Token disimpan sebagai CSS variables (dan JSON untuk Figma Variables). **Tidak ada nilai mentah di komponen.**
+**Dasar: Auro Design System, tema Alaska (`aag-theme-as`).** Token warna dan tipe, kelas tipografi, dan komponen dasar diambil dari Auro. Revit menambahkan lapisan sendiri di atasnya: token semantik pendek (§9.1), ukuran huruf, spasi, radius, gerak, dan komponen domain (cap status, antrean, panel tanda tangan). Rujukan lengkap ada di [`referensi/auro-alaska.md`](referensi/auro-alaska.md).
+
+Token disimpan sebagai CSS variables. **Tidak ada nilai mentah di komponen**: komponen memakai token semantik Revit, dan token semantik menunjuk ke token `--ds-*` milik Auro.
+
+### 9.0 Aturan memakai Auro
+
+1. **Satu tema.** `<html data-aag-theme="aag-theme-as">`. Tidak ada tema bersarang. Alaska Classic (`aag-theme-asc`), Hawaiian (`aag-theme-ha`), Atmos (`aag-theme-atm`), dan Auro Classic tidak dipakai, dan nilainya tidak dicampur ke layar Revit.
+2. **Tiga lapis dimuat bersama.** Token memberi nilai, Web Core Style Sheets (WCSS) memberi gaya dasar dan kelas tipografi, paket komponen mendaftarkan custom element. Memasang salah satunya saja belum menghasilkan halaman yang utuh.
+
+   | Lapis | Paket | Versi di npm (7 Des 2026) |
+   |---|---|---|
+   | Token | `@aurodesignsystem/design-tokens` → `dist/themes/alaska/CSSCustomProperties--alaska.css` | 9.4.3 |
+   | Gaya dasar | `@aurodesignsystem/webcorestylesheets` → `dist/bundled/themes/alaska.global.min.css` | 13.0.0 |
+   | Komponen form | `@aurodesignsystem/auro-formkit` (input, select, combobox, checkbox, radio, datepicker, dropdown, menu, counter, form) | 6.2.3 |
+   | Komponen lain | satu paket per komponen, lihat §9.6 | lihat §9.6 |
+
+   Versi dikunci lewat lockfile. Ganti versi mayor hanya setelah catatan migrasinya dibaca.
+3. **Token Revit menunjuk ke token Auro.** Contoh: `--revit-action-primary: var(--ds-advanced-color-button-primary-background)`. Bila kode warna resmi Kemendikdasmen sudah ada (A2), yang diganti adalah nilai `--ds-*` di satu berkas `revit-theme.css` yang dimuat setelah berkas tema Alaska. Komponen dan dokumen fitur tidak ikut berubah.
+4. **Warna brand bukan warna teks.** Teks bacaan memakai `texticon-default` (`#2a2a2a`) dan `texticon-muted` (`#676767`). Biru `brand-primary` hanya untuk hal yang bisa ditekan dan penekanan interaktif.
+5. **Warna aksen bukan status.** `brand-secondary` (cyan `#5de3f7`) dan `brand-tertiary` (hijau `#a3cd6a`) tidak membawa arti status dan tidak dipakai untuk teks. Di Revit keduanya hanya boleh muncul sebagai seri kedua/ketiga di grafik monitoring (≈). Token `fare-*` dan `tier-*` adalah milik domain penerbangan dan tidak dipakai.
+6. **Tipografi lewat kelas WCSS.** Pakai kelas yang tersedia (mis. `body-default`, `body-lg`, serta kelompok heading, display, dan accent). Jangan menulis ulang aturan font per elemen.
+7. **Komponen menampilkan, aplikasi menyimpan keadaan.** Pilihan baris, filter, dan hasil tindakan disimpan oleh aplikasi dan dicerminkan lewat atribut ARIA (`aria-pressed`, `aria-selected`, `aria-current`). Jangan mengarang event atau properti yang tidak ada di dokumentasi komponen.
+8. **Ganti filter, kosongkan pilihan.** Bila filter berubah sehingga item terpilih bisa tersembunyi, pilihan dan ringkasannya dikosongkan. Berlaku di antrean (§8.2) dan tanda tangan massal (T-01): total nilai tidak boleh menghitung dokumen yang tidak terlihat.
+9. **Nama elemen bawaan.** `register(name)` dengan nama lain hanya dipakai bila dua versi komponen yang sama memang harus hidup di satu halaman.
+10. **Spasi, radius, ukuran huruf, dan gerak adalah keputusan Revit.** Berkas tema Alaska tidak memuat token ukuran, spasi, radius, atau gerak. Nilai di §9.2–§9.5 tidak boleh disebut token Auro.
+11. **Tanpa spinner untuk perubahan seketika.** Loader hanya untuk pekerjaan yang menunggu server.
+12. **Yang tidak dipakai:** `auro-flight`, `auro-flightline`, `auro-carousel`, `auro-slideshow`, `auro-lockup`, logo dan nama Alaska Airlines, serta huruf AS Circular dan Good OT (§9.2).
 
 ### 9.1 Warna
 
-Primitif (usulan sementara, lihat A2):
+Nilai di bawah dicocokkan dengan berkas tema Alaska pada 7 Des 2026 (222 token `--ds-*`). Awalan `--ds-basic-color-` dan `--ds-advanced-color-` disingkat menjadi `basic/` dan `advanced/`.
 
-| Token primitif | Nilai | Alasan |
+Token Auro yang dipakai Revit:
+
+| Token Auro | Nilai | Peran di Revit |
 |---|---|---|
-| `blue-700` | `#12508F` | Biru tua yang berakar pada biru logo Tut Wuri Handayani; cukup gelap untuk teks dan tombol berlatar putih. |
-| `blue-300` | `#7FB2E5` | Versi terang untuk mode gelap. |
-| `blue-50` | `#E6EEF7` | Latar info. |
-| `gold-500` | `#F2B705` | Kuning emas logo; hanya untuk sorotan & fokus di mode gelap, tidak untuk teks di latar putih. |
-| `gold-700` | `#9A6700` | Cincin fokus di mode terang. |
-| `paper-50` | `#F7F5F0` | Latar halaman hangat seperti kertas berkas; mengurangi silau di layar laptop kantor. |
-| `ink-900` | `#1F2328` | Teks utama, seperti tinta. |
-| `ink-600` | `#545C66` | Teks sekunder. |
-| `ink-400` | `#8A929C` | Border tegas & teks nonaktif. |
-| `green-700` / `green-50` | `#1E6B3A` / `#E8F3EC` | Selesai / diterima. |
-| `amber-800` / `amber-50` | `#7A4B00` / `#FDF1D8` | Peringatan / adendum. |
-| `red-700` / `red-50` | `#A12622` / `#FBE9E8` | Ditolak / galat. |
-| `red-600` | `#B3261E` | Tombol destruktif. |
+| `basic/brand-primary` | `#01426a` | Biru utama: tombol, tautan di latar berwarna, penanda aktif. Biru tua yang tenang, cocok dengan kepribadian *tepercaya*. |
+| `basic/brand-primary-bold` | `#00274a` | Hover tombol utama, permukaan gelap (`surface-inverse`). |
+| `basic/brand-primary-subtle` | `#2875b5` | Tautan (`advanced/hyperlink-text`), seri utama grafik. |
+| `basic/brand-primary-muted` | `#ebf3f9` | Latar info, baris terpilih. |
+| `basic/texticon-default` | `#2a2a2a` | Teks utama dan ikon. |
+| `basic/texticon-muted` | `#676767` | Teks pendukung. |
+| `basic/texticon-disabled` | `#d0d0d0` | Hanya label kontrol nonaktif. Tidak untuk kalimat alasan (§8.4). |
+| `basic/border-bold` | `#585e67` | Garis tepi input dan kontrol buatan Revit. |
+| `basic/border-default` | `#959595` | Garis pemisah yang tidak membawa arti. |
+| `basic/border-subtle` | `#dddddd` | Garis tepi panel, pemisah baris tabel. |
+| `basic/page-background-default`, `basic/surface-default` | `#ffffff` | Latar halaman dan permukaan. |
+| `basic/surface-neutral-subtle` / `surface-neutral` | `#f7f7f7` / `#f2f2f2` | Area redup, kepala tabel, hover baris. |
+| `basic/status-success` / `-subtle` | `#447a1f` / `#d6eac7` | Selesai, diterima. |
+| `basic/status-warning` / `-subtle` | `#fac200` / `#fff0b2` | Peringatan, adendum berjalan. |
+| `basic/status-error` / `-subtle` | `#e31f26` / `#fbc6c6` | Ditolak, galat. |
+| `basic/status-info` / `-subtle` | `#01426a` / `#ebf3f9` | Informasi, sedang diperiksa. |
+| `advanced/button-primary-*` | latar `#01426a`, hover `#00274a`, nonaktif `#acc9e2`, teks `#ffffff` | Tombol utama. |
+| `advanced/button-secondary-*` | latar `#ffffff`, hover `#f2f2f2`, border dan teks `#01426a` | Tombol sekunder. |
+| `advanced/button-ghost-text` | `#01426a` | Tombol teks. |
+| `advanced/state-focused` | `#01426a` | Cincin fokus. |
+| `advanced/boolean-error-hover` | `#b1161c` | Hover tombol destruktif. |
+| `advanced/skeleton-background` / `-wave` | `#f7f8fa` / `#e4e8ec` | Skeleton. |
+| `advanced/shared-scrim` | `rgba(0,0,0,0.5)` | Tirai di belakang modal. |
 
-Semantik (terang → gelap):
+Token semantik Revit (nama ini yang dipakai di dokumen fitur dan di kode):
 
-| Token semantik | Terang | Gelap |
+| Token Revit | Menunjuk ke | Nilai |
 |---|---|---|
-| `bg/page` | `paper-50` | `#15181C` |
-| `bg/surface` | `#FFFFFF` | `#1E2227` |
-| `text/primary` | `ink-900` | `#E8E6E1` |
-| `text/secondary` | `ink-600` | `#A8AFB8` |
-| `text/link`, `action/primary` | `blue-700` | `#8DBBEA` / `blue-300` |
-| `action/on-primary` | `#FFFFFF` | `#0E1A26` |
-| `action/danger` | `red-600` | `#F2B8B5` (≈ cek) |
-| `border/subtle` | `#E2E0DA` | `#2C3137` |
-| `border/strong` | `ink-400` | `#6B737D` |
-| `focus/ring` | `gold-700` + offset putih 2 px | `gold-500` |
-| `status/{success,warning,danger,info,neutral}` | teks 700 di latar 50 | dibalik: teks terang di latar gelap (≈ dihitung saat implementasi) |
+| `bg/page`, `bg/surface` | `basic/page-background-default`, `basic/surface-default` | `#ffffff` |
+| `bg/subtle` | `basic/surface-neutral-subtle` | `#f7f7f7` |
+| `bg/hover` | `basic/surface-neutral` | `#f2f2f2` |
+| `bg/inverse` | `basic/surface-inverse` | `#00274a` |
+| `text/primary` | `basic/texticon-default` | `#2a2a2a` |
+| `text/secondary` | `basic/texticon-muted` | `#676767` |
+| `text/on-inverse` | `basic/texticon-inverse` | `#ffffff` |
+| `text/link` / hover | `advanced/hyperlink-text` / `-hover` | `#2875b5` / `#01426a` |
+| `action/primary` / hover | `advanced/button-primary-background` / `-hover` | `#01426a` / `#00274a` |
+| `action/on-primary` | `advanced/button-primary-text` | `#ffffff` |
+| `action/danger` / hover *(lapisan Revit, ≈)* | `basic/status-error` / `advanced/boolean-error-hover` | `#e31f26` / `#b1161c` |
+| `border/subtle` | `basic/border-subtle` | `#dddddd` |
+| `border/strong` | `basic/border-bold` | `#585e67` |
+| `focus/ring` | `advanced/state-focused` | `#01426a`, 3 px, jarak 2 px |
+| `status/{success,warning,danger,info}` | `basic/status-*` dan `-subtle` | lihat aturan di bawah |
+| `status/neutral` | latar `bg/subtle`, garis `border/strong` | `#f7f7f7`, `#585e67` |
+| `status/progress` | latar `bg/inverse`, teks `text/on-inverse` | `#00274a`, `#ffffff` |
 
-Rasio kontras yang sudah dihitung (rumus luminans relatif WCAG):
+Berkas tema tidak memuat token tombol destruktif dan token keadaan ditekan. `action/danger` karena itu ditetapkan di lapisan Revit, dan keadaan ditekan memakai nilai hover.
+
+Rasio kontras (rumus luminans relatif WCAG, dihitung 7 Des 2026):
 
 | Pasangan | Rasio | Syarat | Hasil |
 |---|---|---|---|
-| `ink-900` di `paper-50` | 14.50 | 4.5 | Lolos |
-| `ink-600` di putih / `paper-50` | 6.77 / 6.22 | 4.5 | Lolos |
-| Putih di `blue-700` (tombol) | 8.17 | 4.5 | Lolos |
-| `blue-700` di `paper-50` (tautan) | 7.50 | 4.5 | Lolos |
-| `gold-700` di putih (cincin fokus) | 4.87 | 3.0 | Lolos |
-| `ink-400` di putih (border input) | 3.15 | 3.0 | Lolos (tipis; jangan dipakai lebih terang) |
-| Teks status sukses / peringatan / galat / info di latarnya | 5.73 / 6.62 / 6.37 / 6.98 | 4.5 | Lolos |
-| `ink-900` di `gold-500` | 8.69 | 4.5 | Lolos |
-| Putih di `red-600` | 6.54 | 4.5 | Lolos |
-| Gelap: teks utama / sekunder | 14.28 / 7.23 | 4.5 | Lolos |
-| Gelap: `#0E1A26` di `blue-300` | 7.87 | 4.5 | Lolos |
-| Gelap: `gold-500` di `#15181C` (fokus) | 9.79 | 3.0 | Lolos |
+| `text/primary` di putih / `bg/subtle` / `bg/hover` | 14.35 / 13.40 / 12.82 | 4.5 | Lolos |
+| `text/secondary` di putih / `bg/subtle` / `bg/hover` / latar info | 5.66 / 5.28 / 5.05 / 5.04 | 4.5 | Lolos |
+| Putih di `action/primary` / hover | 10.56 / 15.12 | 4.5 | Lolos |
+| `action/primary` di putih / latar info | 10.56 / 9.41 | 4.5 | Lolos |
+| `text/link` di putih / `bg/subtle` | 4.88 / 4.56 | 4.5 | Lolos, tipis |
+| `text/link` di latar info / `bg/hover` | 4.35 / 4.36 | 4.5 | **Gagal** |
+| `border/strong` di putih / `bg/subtle` | 6.54 / 6.10 | 3.0 | Lolos |
+| `basic/border-default` di putih | 2.995 | 3.0 | **Gagal** |
+| `focus/ring` di putih | 10.56 | 3.0 | Lolos |
+| `status-error` di putih (teks galat, garis input) | 4.68 | 4.5 | Lolos, tipis |
+| `status-error` di `bg/subtle` / di `status-error-subtle` | 4.37 / 3.12 | 4.5 | **Gagal** untuk teks; cukup untuk ikon dan garis (3.0) |
+| Putih di `action/danger` / hover | 4.68 / 7.00 | 4.5 | Lolos |
+| `status-success` di putih / di `status-success-subtle` | 5.19 / 4.06 | 4.5 | Lolos di putih; di latar subtle hanya untuk ikon dan garis |
+| `status-warning` di putih | 1.64 | 3.0 | **Gagal** |
+| `text/primary` di latar subtle sukses / peringatan / galat / info | 11.25 / 12.55 / 9.57 / 12.80 | 4.5 | Lolos |
+| `text/primary` di `status-warning` (isi penuh) | 8.74 | 4.5 | Lolos |
+| Putih di `bg/inverse` | 15.12 | 4.5 | Lolos |
 
-Catatan: `#C98A00` sempat diuji untuk fokus dan **gagal** (2.95), sehingga diganti `gold-700`. Cincin fokus di atas tombol biru selalu memakai offset putih 2 px karena `gold-700` vs `blue-700` hanya 1.68.
+Aturan yang lahir dari hitungan itu:
+
+- **Teks di dalam banner dan cap selalu `text/primary`.** Warna status dipakai untuk latar subtle, garis, dan ikon, tidak untuk teks.
+- **Kuning peringatan hanya sebagai isi.** `status-warning` tidak pernah menjadi teks, ikon, atau garis di latar putih. Banner dan cap peringatan memakai latar `status-warning-subtle`, garis `border/strong`, dan ikon `text/primary`.
+- **Garis tepi kontrol memakai `border/strong`**, bukan `basic/border-default` yang jatuh sedikit di bawah 3:1.
+- **Tautan di latar info atau di baris yang sedang di-hover** memakai `action/primary` dan bergaris bawah, bukan `text/link`.
+- **Teks galat hanya di latar putih.** Di area `bg/subtle`, pesan galat memakai `text/primary` dengan ikon galat.
+- **Cincin fokus di atas tombol biru** sewarna dengan tombolnya (1.00), jadi selalu diberi jarak putih 2 px. Jarak putih itu terhadap cincin dan tombol berasio 10.56.
+- Label tombol nonaktif (`#ffffff` di `#acc9e2`, 1.72) dikecualikan WCAG, tetapi alasan terkuncinya ditulis dengan `text/secondary` (§8.4).
+
+**Mode gelap ditunda (≈).** Berkas tema Alaska tidak memuat nilai mode gelap, hanya token `-inverse` untuk permukaan gelap di halaman terang. Nilai gelap di draf v0.1 dicabut supaya tidak ada dua sumber warna. Permukaan gelap yang masih perlu (mis. cap Pelaksanaan) memakai `bg/inverse` dan `text/on-inverse`.
 
 ### 9.2 Tipografi
 
-- **Keluarga utama: Plus Jakarta Sans** (lisensi OFL). Alasan: dirancang di Indonesia, bentuk huruf terbuka dan mudah dibaca di layar kecil, punya bobot lengkap, dan tidak memakai pilihan bawaan generik. **Wajib dicek** bahwa fitur `tnum` (angka tabular) tersedia di versi yang dipakai; bila tidak, angka Rupiah dan tabel memakai keluarga kedua.
-- **Keluarga kedua: IBM Plex Mono** hanya untuk NPSN, nomor dokumen, kode SPP/SP2D, dan angka tabel bila `tnum` tidak tersedia.
-- Fallback: `system-ui, "Segoe UI", Roboto, sans-serif` untuk perangkat lambat (font dimuat dengan `font-display: swap`).
+- **Peran tipe mengikuti Auro:** body, heading, display, accent. Tinggi baris, bobot, dan jarak huruf diambil dari token `--ds-basic-type-*`.
+- **Keluarga huruf: Plus Jakarta Sans**, menggantikan nilai `--ds-basic-type-family-body`, `-heading`, `-display`, dan `-accent` lewat `revit-theme.css`. AS Circular dan Good OT adalah huruf merek Alaska Airlines yang tidak ikut dalam paket dan tidak dipakai. Plus Jakarta Sans dipilih karena berlisensi OFL, dirancang di Indonesia, dan bentuk hurufnya terbuka di layar kecil. Dimuat sebagai satu berkas variabel supaya bobot 300, 450, dan 700 tersedia (≈ cek rentang bobot di versi yang dipakai) dengan `font-display: swap`.
+- **Cadangan** memakai tumpukan cadangan Auro: `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`.
+- **IBM Plex Mono** hanya untuk NPSN, nomor dokumen, kode SPP/SP2D, dan angka tabel bila fitur `tnum` tidak tersedia di huruf utama.
 
-| Token | Ukuran / line-height | Bobot | Pakai |
-|---|---|---|---|
-| `type/display` | 32 / 40 | 700 | Judul dashboard (desktop saja) |
-| `type/h1` | 24 / 32 | 700 | Judul halaman |
-| `type/h2` | 20 / 28 | 600 | Judul bagian, kartu tahap |
-| `type/h3` | 16 / 24 | 600 | Sub-bagian, judul tabel |
-| `type/body` | 16 / 24 | 400 | Isi, input |
-| `type/body-sm` | 14 / 20 | 400 | Tabel padat, meta |
-| `type/caption` | 12 / 16 | 500 | Cap status (kapital, tracking +0.04em), label kecil |
-| `type/mono` | 14 / 20 | 500 | Nomor dokumen, NPSN |
+Token tipe Auro yang dipakai:
 
-Skala ~1.2. Isi tidak pernah di bawah 16 px di ponsel. Panjang baris teks bebas maks. 72 karakter.
+| Token Auro (`--ds-basic-type-`) | Nilai |
+|---|---|
+| `weight-heading`, `weight-display` | 300 |
+| `weight-body` / `weight-body2` | 450 / 700 |
+| `weight-accent` / `weight-accent2` | 450 / 500 |
+| `line-height-heading`, `line-height-display` | 1.3 |
+| `line-height-body` / `body2` / `body3` / `body4` / `body5` | 1.625rem (26 px) / 1.5rem (24) / 1.25rem (20) / 1rem (16) / 0.875rem (14) |
+| `letter-spacing-accent` / `accent2` | 0.05em / 0.10em |
+
+Skala Revit (ukuran adalah keputusan Revit; tinggi baris dan bobot dari token di atas):
+
+| Token Revit | Ukuran / tinggi baris | Bobot | Peran Auro | Pakai |
+|---|---|---|---|---|
+| `type/display` | 32 / 42 | 300 | display | Angka besar dashboard (desktop saja). Bukan heading di struktur dokumen. |
+| `type/h1` | 24 / 31 | 300 | heading | Judul halaman |
+| `type/h2` | 20 / 26 | 300 | heading | Judul bagian, kartu tahap |
+| `type/h3` | 16 / 24 | 700 | body2 | Sub-bagian, judul tabel, label kolom |
+| `type/body` | 16 / 26 | 450 | body | Isi, input |
+| `type/body-sm` | 14 / 20 | 450 | body3 | Tabel padat, meta, teks bantuan |
+| `type/caption` | 12 / 16 | 450, kapital, jarak huruf 0.05em | accent | Cap status, label kecil |
+| `type/mono` | 14 / 20 | 500 | (Revit) | Nomor dokumen, NPSN |
+
+- `type/h3` sengaja memakai bobot 700. Pada 16 px, bobot heading 300 akan tampak lebih lemah daripada isi (450), sehingga urutan baca terbalik.
+- Judul berbobot 300 perlu diuji di ponsel Android kelas menengah di luar ruangan (≈). Bila sulit dibaca, `weight-heading` dinaikkan di `revit-theme.css`, bukan per layar.
+- Skala ~1.2. Isi tidak pernah di bawah 16 px di ponsel. Panjang baris teks bebas maks. 72 karakter.
 
 ### 9.3 Spacing & grid
+
+Keputusan Revit, bukan token Auro (§9.0 butir 10).
 
 - Basis 4: `space/1`=4, `2`=8, `3`=12, `4`=16, `5`=24, `6`=32, `7`=48, `8`=64.
 - Grid: mobile 4 kolom (margin 16, gutter 16), tablet 8 kolom (24/24), desktop 12 kolom (32/24), lebar konten maks. 1440 px; tabel monitoring boleh penuh layar.
@@ -432,10 +522,15 @@ Skala ~1.2. Isi tidak pernah di bawah 16 px di ponsel. Panjang baris teks bebas 
 
 ### 9.4 Radius & elevasi
 
-- Radius: `radius/sm`=2 (cap, tag), `radius/md`=4 (input, tombol, kartu), `radius/lg`=8 (modal, bottom sheet). Sudut kecil dipilih karena kepribadian *tertib*: dokumen dan formulir resmi bersudut tegas.
+Keputusan Revit, bukan token Auro.
+
+- Radius komponen buatan Revit: `radius/sm`=2 (cap, tag), `radius/md`=4 (panel, kartu tahap), `radius/lg`=8 (bottom sheet). Sudut kecil dipilih karena kepribadian *tertib*: dokumen dan formulir resmi bersudut tegas.
+- Komponen Auro (tombol, input, dialog) memakai radius bawaannya dan tidak ditimpa. Selisih bentuk antara komponen Auro dan panel Revit diperiksa saat mockup high-fi (≈).
 - Elevasi: permukaan dibedakan dengan **border**, bukan bayangan. Bayangan hanya untuk lapisan yang melayang: `elevation/overlay` (dropdown, toast) dan `elevation/modal`.
 
 ### 9.5 Motion
+
+Keputusan Revit, bukan token Auro.
 
 | Token | Nilai | Pakai |
 |---|---|---|
@@ -449,36 +544,45 @@ Tidak ada animasi dekoratif. `prefers-reduced-motion: reduce` → durasi 0, kecu
 
 Setiap komponen punya state: default, hover, pressed, focus-visible, disabled, loading, error (bila relevan).
 
-| Komponen | Varian | Catatan perilaku & aksesibilitas |
-|---|---|---|
-| Button | primary, secondary (outline), tertiary (teks), danger | Label kata kerja ("Kirim RAB", bukan "OK"). Loading: label tetap + spinner, lebar tidak berubah. Satu primary per layar. |
-| LockedAction | — | §8.4. `aria-disabled="true"` (tetap bisa difokus) + `aria-describedby` ke alasan. |
-| TextField, Textarea | default, Rupiah, NIK/NPSN (mono), OTP | Label di atas, selalu terlihat. Galat di bawah dengan ikon + teks, ditautkan `aria-describedby`. |
-| Select / Combobox | tunggal, cari (sekolah, wilayah) | Combobox ARIA 1.2. |
-| Checkbox, Radio, Switch | — | Switch hanya untuk pengaturan yang langsung berlaku (mis. saklar jenjang aktif, dengan konfirmasi). |
-| FileUpload | dokumen, foto kamera | Tampilkan jenis & ukuran maks dari konfigurasi; progres per berkas; antre ulang bila gagal; pratinjau. |
-| PhotoCapture | — | Kamera belakang, stempel waktu + koordinat ditanam di metadata dan ditampilkan sebagai keterangan; peta kecil. |
-| TaskList | — | §8.1. `<ol>` dengan status sebagai teks. |
-| StatusStamp (cap) | tahap, dokumen | §8.6. |
-| WorkQueue (tabel) | nyaman, padat | Header lengket, sort, filter, pilih massal, pita umur. |
-| DataTable | — | Angka rata kanan, `tnum`; baris dapat diperluas; kosong/memuat/galat. |
-| DiffView | RAB, dokumen | Dua kolom, perubahan ditandai garis kiri + label "Diubah fasilitator". |
-| SignaturePanel | OTP, BSrE | §8.5. |
-| MoneySummary | — | Pagu · disepakati · tersalur · sisa; tiap angka berlabel. |
-| Timeline / Riwayat | — | §8.8. |
-| Banner | info, peringatan, galat, status integrasi | Persisten sampai kondisi hilang; bukan toast. |
-| Toast | sukses, galat ringan | 5 detik, `role="status"`; tidak untuk galat yang butuh tindakan. |
-| Modal / BottomSheet | konfirmasi, destruktif | Fokus terperangkap, `Esc` menutup, kembali ke pemicu. Bottom sheet di mobile. |
-| EmptyState | antrean kosong, belum ditugaskan, belum ada data | Satu kalimat keadaan + satu aksi bila ada. Tanpa ilustrasi stok. |
-| Skeleton | baris tabel, kartu tahap | Bentuk sama dengan konten akhir. |
-| Tabs | halaman detail sekolah | Tab berlabel status kecil di bawah judul. |
-| Top bar, Sidebar, BottomNav | — | `nav` berlabel; item aktif ditandai bentuk (garis kiri) + `aria-current`. |
-| Filter tahun & jenjang | — | Perubahan memuat ulang data dan diumumkan lewat `aria-live`. |
+Kolom **Dasar** menyebut komponen Auro yang dipakai, atau "Revit" bila komponen dibuat sendiri dari token §9.1–§9.5. Paket bernama `@aurodesignsystem/<nama>`; versi adalah versi terbaru di npm pada 7 Des 2026. **Baru `auro-input` yang kontraknya sudah dibaca** (lewat rujukan). Atribut, slot, dan event komponen lain wajib dibaca di dokumentasinya sebelum mockup high-fi (≈).
+
+| Komponen | Dasar | Varian | Catatan perilaku & aksesibilitas |
+|---|---|---|---|
+| Button | `auro-button` 13.0.4 | primary, secondary, ghost (teks), danger *(Revit)* | Label kata kerja ("Kirim RAB", bukan "OK"). Loading: label tetap + loader, lebar tidak berubah. Satu primary per layar. |
+| LockedAction | Revit, membungkus `auro-button` | — | §8.4. `aria-disabled="true"` (tetap bisa difokus) + `aria-describedby` ke alasan. Alasan ditulis `text/secondary`. |
+| TextField | `auro-input` (formkit 6.2.3) | default, Rupiah, NIK/NPSN (mono) | Label dan teks bantuan lewat slot `label` dan `helpText`. Validasi berjalan saat blur; `validateOnInput` dan `noValidate` mengubah waktunya. Tombol hapus mengembalikan nilai `undefined`, jadi FE memperlakukan `undefined` sebagai kosong. |
+| OTP, Textarea | Revit | — | Tidak ada di daftar formkit. Dibuat dari elemen HTML asli dengan token yang sama. |
+| Select / Combobox | `auro-select`, `auro-combobox` (formkit) | tunggal, cari (sekolah, wilayah) | Combobox ARIA 1.2. |
+| Datepicker | `auro-datepicker` (formkit) | tunggal, rentang | Tanggal tampil `12 Mei 2027` (§11). |
+| Checkbox, Radio | `auro-checkbox`, `auro-radio` (formkit) | — | — |
+| Switch | Revit, memakai token `advanced/boolean-*` | — | Hanya untuk pengaturan yang langsung berlaku (mis. saklar jenjang aktif, dengan konfirmasi). |
+| FileUpload | Revit | dokumen, foto kamera | Tampilkan jenis & ukuran maks dari konfigurasi; progres per berkas; antre ulang bila gagal; pratinjau. |
+| PhotoCapture | Revit | — | Kamera belakang, stempel waktu + koordinat ditanam di metadata dan ditampilkan sebagai keterangan; peta kecil. |
+| TaskList | Revit | — | §8.1. `<ol>` dengan status sebagai teks. |
+| StatusStamp (cap) | Revit | tahap, dokumen | §8.6. |
+| WorkQueue (tabel) | Revit | nyaman, padat | Header lengket, sort, filter, pilih massal, pita umur. Ganti filter mengosongkan pilihan (§9.0 butir 8). |
+| DataTable | `auro-table` 5.1.3 untuk tabel baca saja | — | Angka rata kanan, `tnum`; kosong/memuat/galat. Baris yang bisa diperluas dan pilih massal memakai WorkQueue. |
+| DiffView | Revit | RAB, dokumen | Dua kolom, perubahan ditandai garis kiri + label "Diubah fasilitator". |
+| SignaturePanel | Revit, di dalam `auro-dialog` | OTP, BSrE | §8.5. |
+| MoneySummary | Revit | — | Pagu · disepakati · tersalur · sisa; tiap angka berlabel. |
+| Timeline / Riwayat | Revit | — | §8.8. |
+| Banner | `auro-alert` 5.0.5 (≈) | info, peringatan, galat, status integrasi | Persisten sampai kondisi hilang; bukan toast. Teks `text/primary` (§9.1). |
+| Toast | `auro-toast` 4.1.2 | sukses, galat ringan | 5 detik, `role="status"`; tidak untuk galat yang butuh tindakan. |
+| Modal | `auro-dialog` 4.2.4 | konfirmasi, destruktif | Fokus terperangkap, `Esc` menutup, kembali ke pemicu. |
+| BottomSheet, panel samping | `auro-drawer` 5.2.3 | — | Bottom sheet di mobile. |
+| EmptyState | Revit | antrean kosong, belum ditugaskan, belum ada data | Satu kalimat keadaan + satu aksi bila ada. Tanpa ilustrasi stok. |
+| Skeleton, Loader | `auro-skeleton` 5.0.3, `auro-loader` 6.3.2 | baris tabel, kartu tahap | Skeleton berbentuk sama dengan konten akhir. Loader hanya saat menunggu server. |
+| Tabs | `auro-tabs` 2.0.0 | halaman detail sekolah | Tab berlabel status kecil di bawah judul. |
+| Accordion, Popover | `auro-accordion` 6.4.1, `auro-popover` 6.1.3 | — | Membuka syarat "Belum bisa dimulai" (§8.1); tanggal lengkap di antrean. |
+| Tautan | `auro-hyperlink` 8.0.8 | — | Warna mengikuti aturan tautan §9.1. |
+| Sidebar, Breadcrumb | `auro-sidenav` 5.1.2, `auro-nav` 4.1.3 (≈) | — | `nav` berlabel; item aktif ditandai bentuk (garis kiri) + `aria-current`. |
+| Top bar, BottomNav | Revit | — | Sama seperti di atas. |
+| Filter tahun & jenjang | Revit, memakai `auro-select` | — | Perubahan memuat ulang data dan diumumkan lewat `aria-live`. |
 
 ### 9.7 Ikon & ilustrasi
 
-- Satu set ikon garis (usulan: **Lucide** atau **Phosphor Regular**, stroke 1.5–2 px, ukuran 16/20/24). Pilih satu, jangan campur.
-- Ikon khusus domain (helm proyek, meterai, kuitansi, stempel) digambar ulang dengan gaya stroke yang sama bila set tidak menyediakannya.
+- Satu set ikon: **`auro-icon`** 9.2.2 dengan pustaka `@alaskaairux/icons` 5.32.0 (Apache-2.0), ukuran 16/20/24. Tidak dicampur dengan set lain.
+- Ikon khusus domain (helm proyek, meterai, kuitansi, stempel) digambar sendiri mengikuti ketebalan garis set itu. Ikon bertema penerbangan dari pustaka tidak dipakai.
 - Tidak ada emoji sebagai ikon. Tidak ada ilustrasi stok; empty state cukup ikon besar 48 px + teks.
 
 ## 10. Spesifikasi layar kunci (wireframe)
@@ -573,7 +677,7 @@ Kartu ringkas: sisa kuota (dengan ambang peringatan), antre, proses, gagal-ulang
 
 ### 10.6 M-01 Corong pelaksanaan
 
-Batang horizontal per tahap (persiapan → selesai) dengan jumlah dan persen, klik → daftar sekolah per wilayah. Filter tahun, jenjang, provinsi/kab-kota, PTN. Angka selalu berlabel; warna batang memakai satu hue biru bertingkat (bukan pelangi). Detail grafik mengikuti skill dataviz saat dibangun.
+Batang horizontal per tahap (persiapan → selesai) dengan jumlah dan persen, klik → daftar sekolah per wilayah. Filter tahun, jenjang, provinsi/kab-kota, PTN. Angka selalu berlabel; warna batang memakai satu hue biru bertingkat dari keluarga `brand-primary` (bukan pelangi). Detail grafik mengikuti skill dataviz saat dibangun.
 
 ## 11. Konten & microcopy
 
@@ -593,7 +697,7 @@ Target **WCAG 2.2 AA**. Yang paling berisiko di produk ini:
 |---|---|
 | 1.4.3 / 1.4.11 Kontras | Dihitung di §9.1. |
 | 1.4.1 Penggunaan warna | Status selalu teks + ikon. |
-| 2.4.7 / 2.4.11 Fokus terlihat & tidak tertutup | Cincin fokus 2 px + offset; header lengket tidak menutupi elemen terfokus (`scroll-padding-top`). |
+| 2.4.7 / 2.4.11 Fokus terlihat & tidak tertutup | Cincin fokus 3 px + jarak putih 2 px (`focus/ring`); header lengket tidak menutupi elemen terfokus (`scroll-padding-top`). |
 | 2.5.8 Ukuran target (min.) | ≥ 24×24 CSS px di desktop; ≥ 44×44 di ponsel (target internal). |
 | 2.5.7 Gerakan menyeret | Tidak ada aksi yang hanya bisa dengan drag (urutan, unggah punya tombol). |
 | 3.3.7 Isian berulang | Data biodata/rekening yang sudah diisi ditampilkan ulang, tidak diminta lagi. |
@@ -631,7 +735,9 @@ Prototipe klik di Figma (atau artifact Design) dengan data contoh konsisten: sat
 
 ## 15. Handoff ke revit-fe-react
 
-- Token di §9 diekspor ke `src/styles/tokens.css` (CSS variables, `[data-theme="dark"]` untuk mode gelap) dan `tokens.json` untuk Figma Variables. Nama token di kode sama dengan dokumen ini.
+- Urutan muat gaya di titik masuk aplikasi: berkas tema Alaska dari `@aurodesignsystem/design-tokens` → `alaska.global.min.css` dari `@aurodesignsystem/webcorestylesheets` → `src/styles/revit-theme.css` (pengganti nilai `--ds-*`, mis. keluarga huruf) → `src/styles/tokens.css` (token semantik Revit yang menunjuk ke `--ds-*`, ditambah spasi, radius, gerak). `<html>` diberi `data-aag-theme="aag-theme-as"`.
+- Token semantik Revit juga diekspor ke `tokens.json` untuk Figma Variables. Nama token di kode sama dengan dokumen ini.
+- Komponen Auro adalah web component. Tim FE memeriksa cara pemakaiannya di versi React yang dipakai `revit-fe-react` (properti non-string, event kustom, slot) sebelum sprint pertama (≈).
 - Halaman mock yang ada (`Pelaksanaan.tsx`, `Pelaporan.tsx`, `DokumenPerencanaan.tsx`) diganti dengan layar S-01, S-08/S-09, S-04 sesuai §7.
 - Komponen baru diletakkan di satu folder komponen bersama; setiap komponen punya contoh semua state (Storybook atau halaman katalog internal, ≈).
 - Kode kunci (§8.4) dan status (§8.6) adalah enum yang dikirim BE; FE hanya memetakan ke teks & ikon.
@@ -641,11 +747,14 @@ Prototipe klik di Figma (atau artifact Design) dengan data contoh konsisten: sat
 ## 16. Pertanyaan terbuka desain
 
 1. Kode warna resmi dan aturan logo dari Kepmendikdasmen 225/M/2025: siapa yang menyediakan berkas pedomannya? (A2)
-2. Apakah `revit-fe-react` sudah memakai pustaka UI (mis. Ant Design, MUI, shadcn/Tailwind)? Token perlu dipetakan ke sana. (A5)
+2. Apakah `revit-fe-react` sudah memakai pustaka UI (mis. Ant Design, MUI, shadcn/Tailwind)? Bila ya, apakah pindah ke Auro atau token Auro dipetakan ke pustaka itu? (A5)
 3. Tanda tangan kepala sekolah: OTP + gambar atau BSrE? Mengubah S-07. [PRD §20 butir 5]
 4. Radius GPS yang dianggap "di lokasi sekolah" dan apakah foto di luar radius ditolak atau hanya ditandai.
 5. Apakah dinas/BPMP perlu ekspor (Excel/PDF) dari dashboard monitoring?
 6. Kepala lembaga PAUD/Kesetaraan: apakah label "sekolah" perlu diganti "lembaga" secara dinamis per jenjang? Usulan: ya, dari konfigurasi jenjang. [PRD §19.2]
+7. **Warna tema Alaska adalah warna merek Alaska Airlines.** Paketnya berlisensi Apache-2.0 sehingga boleh dipakai, tetapi apakah aplikasi kementerian boleh tampil dengan palet ini, atau wajib memakai warna Kepmen 225/M/2025? Bila wajib, nilai diganti di `revit-theme.css` dan kontras §9.1 dihitung ulang. (A2)
+8. Mode gelap: tetap ditunda, atau Revit menyusun tema gelap sendiri di atas token `-inverse`? (§9.1)
+9. Judul berbobot 300 (bawaan Auro): cukup terbaca di ponsel lapangan? (§9.2)
 
 ## 17. Checklist pemeriksaan akhir
 
@@ -654,7 +763,10 @@ Prototipe klik di Figma (atau artifact Design) dengan data contoh konsisten: sat
 | Setiap fase B–F di PRD punya flow, layar, dan state (§6, §7) | ✔ |
 | Semua langkah PRD §8.2 terpetakan ke minimal satu layar (kolom PRD di §7) | ✔ |
 | Tidak ada nilai warna/ukuran di luar token (§9) | ✔ untuk dokumen ini; diperiksa ulang saat mockup |
-| Kontras dihitung, bukan dikira (§9.1); satu kandidat gagal sudah diganti | ✔ |
+| Nilai token Auro dicocokkan dengan berkas tema Alaska (7 Des 2026), bukan dari ingatan | ✔ |
+| Kontrak komponen Auro (atribut, slot, event) dibaca di dokumentasinya | Baru `auro-input`; sisanya sebelum mockup |
+| Mode terang dan gelap | Terang saja; gelap ditunda dengan alasan (§9.1) |
+| Kontras dihitung, bukan dikira (§9.1); pasangan yang gagal punya aturan pakai | ✔ |
 | Target sentuh & fokus keyboard ditetapkan (§9.3, §12) | ✔ |
 | Pola anti AI-slop: tanpa gradien, tanpa indigo/violet, tanpa glassmorphism, tanpa emoji ikon, tanpa copy generik; font dan radius beralasan | ✔ |
 | Tanpa lorem ipsum; data contoh fiktif dan ditandai | ✔ |
