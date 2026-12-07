@@ -1,0 +1,57 @@
+# Revit-Design
+
+Dokumen desain UX/UI **Revit** (Revitalisasi Satuan Pendidikan, Kemendikdasmen). Diturunkan dari `PRD-revit-ID.md` v0.3.
+
+## Isi
+
+| File | Isi | Status |
+|---|---|---|
+| [`design/00-fondasi.md`](design/00-fondasi.md) | Asumsi, design brief, referensi, prinsip, arsitektur informasi, alur besar, pola UX, design system (warna, tipografi, spasi, komponen), aksesibilitas | Draf v0.1 |
+| [`design/fitur-01-login.md`](design/fitur-01-login.md) | Masuk, SSO Dapodik kepala sekolah, registrasi dinas, lupa password | Draf v0.1 |
+
+Rencana file fitur berikutnya (mengikuti fase PRD):
+
+| No. | Fitur | PRD |
+|---|---|---|
+| 02 | Persiapan & tolak bantuan | B1–B3 |
+| 03 | RAB & Berita Acara kesepakatan | C1–C4 |
+| 04 | PKS, SK & tanda tangan | C5–C7 |
+| 05 | Penyaluran & e-Meterai | D1, D5 |
+| 06 | Laporan berkala & laporan kemajuan | D2–D4 |
+| 07 | LPJ, LHR, BAST & sisa dana | E1–E4 |
+| 08 | Adendum | F |
+| 09 | Monitoring & dashboard | §13 |
+| 10 | Admin: penugasan, konfigurasi jenjang | B0b, §4 |
+
+## Aturan
+
+1. **Fondasi adalah sumber utama.** Token, komponen, dan pola ditetapkan di `00-fondasi.md`. File fitur menulis ulang nilai yang dipakainya supaya bisa dibaca sendiri, tetapi bila berbeda, fondasi yang berlaku.
+2. **Token atau komponen baru** di file fitur ditandai *usulan*, lalu dipindah ke fondasi setelah disepakati.
+3. **ID layar unik** dengan prefiks per fitur, mis. `AUTH-01`, `RAB-03`. Nama frame Figma: `Modul / ID Layar / State`.
+4. **Tanda:** `(≈)` asumsi desain yang perlu konfirmasi; `[PRD §x]` rujukan ke PRD.
+
+## Template file fitur
+
+```
+# Fitur NN: Nama
+Status · Fondasi · Rujukan PRD
+1. Ruang lingkup & peran
+2. Referensi & versi (khusus fitur)
+3. Keputusan desain
+4. User flow (Mermaid, termasuk jalur gagal)
+5. Daftar layar (ID, state, PRD)
+6. Wireframe
+7. Aturan & teks khusus fitur
+8. Design system yang dipakai (warna + kontras, tipografi, spasi, radius, state per elemen, ikon, gerak)
+9. Pertanyaan terbuka
+10. Tugas uji pengguna
+11. Checklist
+```
+
+## Menggabungkan menjadi satu `design.md`
+
+```bash
+./scripts/gabung.sh            # hasil: build/design.md
+```
+
+Skrip menyambung `00-fondasi.md` lalu semua `fitur-*.md` sesuai urutan nomor, dan menurunkan tingkat judul file fitur satu level.
