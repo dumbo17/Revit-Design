@@ -8,21 +8,24 @@ Dokumen desain UX/UI **Revit** (Revitalisasi Satuan Pendidikan, Kemendikdasmen).
 |---|---|---|
 | [`design/00-fondasi.md`](design/00-fondasi.md) | Asumsi, design brief, referensi, prinsip, arsitektur informasi, alur besar, pola UX, design system berbasis Auro tema Alaska (warna, tipografi, spasi, komponen), aksesibilitas | Draf v0.2 |
 | [`design/fitur-01-login.md`](design/fitur-01-login.md) | Masuk, SSO Dapodik kepala sekolah, registrasi dinas, lupa password | Draf v0.2 |
+| [`design/fitur-02-pengusulan.md`](design/fitur-02-pengusulan.md) | Pengusulan oleh sekolah: pemeriksaan longlist, beranda pengusulan, data tanah, menu pembangunan dan rehabilitasi, kirim usulan, pantau verval | Draf v0.1 |
 | [`design/referensi/auro-alaska.md`](design/referensi/auro-alaska.md) | Rujukan Auro Design System tema Alaska: token, aturan tema, tipografi, contoh kode. Bahan sumber untuk §9 fondasi, tidak ikut digabung oleh `gabung.sh` | Rujukan |
 
 Rencana file fitur berikutnya (mengikuti fase PRD):
 
 | No. | Fitur | PRD |
 |---|---|---|
-| 02 | Persiapan & tolak bantuan | B1–B3 |
-| 03 | RAB & Berita Acara kesepakatan | C1–C4 |
-| 04 | PKS, SK & tanda tangan | C5–C7 |
-| 05 | Penyaluran & e-Meterai | D1, D5 |
-| 06 | Laporan berkala & laporan kemajuan | D2–D4 |
-| 07 | LPJ, LHR, BAST & sisa dana | E1–E4 |
-| 08 | Adendum | F |
-| 09 | Monitoring & dashboard | §13 |
-| 10 | Admin: penugasan, konfigurasi jenjang | B0b, §4 |
+| 03 | Persiapan & tolak bantuan | B1–B3 |
+| 04 | RAB & Berita Acara kesepakatan | C1–C4 |
+| 05 | PKS, SK & tanda tangan | C5–C7 |
+| 06 | Penyaluran & e-Meterai | D1, D5 |
+| 07 | Laporan berkala & laporan kemajuan | D2–D4 |
+| 08 | LPJ, LHR, BAST & sisa dana | E1–E4 |
+| 09 | Adendum | F |
+| 10 | Monitoring & dashboard | §13 |
+| 11 | Admin: penugasan, konfigurasi jenjang | B0b, §4 |
+
+Nomor 02 semula direncanakan untuk "Persiapan & tolak bantuan". Pengusulan (fase A) terjadi lebih dulu, jadi rencana di atas bergeser satu nomor.
 
 ## Aturan
 
