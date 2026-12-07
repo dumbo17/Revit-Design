@@ -26,5 +26,12 @@
   "peta": "<path d=\"M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z\"></path><circle cx=\"12\" cy=\"10\" r=\"2\"></circle>",
   "sekolah": "<path d=\"M3 21V10l9-6 9 6v11zM9 21v-6h6v6\"></path>",
   "palu": "<path d=\"M14 4l6 6-3 3-6-6zM12.5 8.5L4 17l3 3 8.5-8.5\"></path>",
-  "pesan": "<path d=\"M4 5h16v11H9l-5 4z\"></path>"
+  "pesan": "<path d=\"M4 5h16v11H9l-5 4z\"></path>",
+  "unduh": "<path d=\"M12 4v12M7 11l5 5 5-5M4 20h16\"></path>",
+  "muat-ulang": "<path d=\"M20 12a8 8 0 1 1-2.4-5.7\"></path><path d=\"M20 4v5h-5\"></path>",
+  "orang": "<circle cx=\"12\" cy=\"8\" r=\"4\"></circle><path d=\"M4 21c0-4 3.6-6 8-6s8 2 8 6\"></path>",
+  "tanya": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01\"></path>",
+  "chevron-atas": "<path d=\"M6 15l6-6 6 6\"></path>",
+  "setelan": "<circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1\"></path>",
+  "daftar": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"></path>"
 }

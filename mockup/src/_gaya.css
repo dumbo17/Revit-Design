@@ -141,3 +141,44 @@ a:hover{color:#01426a}
   .auth{padding:32px 16px}
 }
 @media (prefers-reduced-motion:reduce){.rv *{transition:none!important;animation:none!important}}
+
+/* Fitur 03: tab jenjang, paginasi, menu bertingkat, baris bertanda, kartu angka */
+.tab{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--border-subtle)}
+.tab button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;background:transparent;font:inherit;color:var(--text-secondary);cursor:pointer}
+.tab button:hover{background:var(--bg-hover);color:var(--text-primary)}
+.tab button[aria-selected=true]{border-bottom-color:var(--action-primary);color:var(--text-primary);font-weight:700}
+.hal{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.hal a,.hal a:hover,.hal span{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 8px;border:1px solid transparent;border-radius:4px;color:var(--action-primary);text-decoration:none}
+.hal a:hover{background:var(--bg-hover)}
+.hal a[aria-current=page]{border-color:var(--action-primary);font-weight:700}
+.hal [aria-disabled=true],.hal [aria-disabled=true]:hover{background:transparent;color:#d0d0d0;cursor:not-allowed}
+.hal span{color:var(--text-secondary)}
+.nav .induk{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px 0 20px;border:0;background:transparent;font:inherit;color:var(--text-primary);text-align:left;cursor:pointer}
+.nav .induk:hover{background:var(--bg-hover)}
+.nav .grup .anak{display:none;flex-direction:column}
+.nav .grup:has(a[aria-current=page]) .anak{display:flex}
+.nav .grup .induk svg:last-child{margin-left:auto;transform:rotate(-90deg)}
+.nav .grup:has(a[aria-current=page]) .induk svg:last-child{transform:none}
+.nav .anak a,.nav .anak a:hover{padding-left:48px}
+.tbl tr.pilih td,.tbl tbody tr.pilih:hover td{background:var(--status-info-bg)}
+.tbl tr.pilih td:first-child{box-shadow:inset 4px 0 0 var(--action-primary)}
+.tbl tr.kunci td,.tbl tbody tr.kunci:hover td{background:var(--bg-subtle)}
+.tbl tr.perlu td,.tbl tbody tr.perlu:hover td{background:var(--status-warning-bg)}
+.tbl tr.perlu td:first-child{box-shadow:inset 4px 0 0 var(--border-strong)}
+.tbl tr.galat td,.tbl tbody tr.galat:hover td{background:var(--status-danger-bg)}
+.tbl tr.galat td:first-child{box-shadow:inset 4px 0 0 var(--action-danger)}
+.tbl .kanan{text-align:right;font-variant-numeric:tabular-nums}
+.tbl.rapat th{font-size:14px;line-height:20px;padding:12px}
+.tbl.rapat td{padding:4px 12px}
+.bar.biru>span{background:var(--text-link)}
+.bar.abu>span{background:var(--border-strong)}
+.angka-k{border-left:4px solid var(--action-primary)}
+.angka-k.info{border-left-color:var(--text-link)}
+.angka-k.belum{border-left-color:var(--border-strong)}
+.buka,.buka:hover{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.buka:hover{border-color:var(--action-primary)}
+.buka[aria-expanded=true]{border:2px solid var(--action-primary);padding:23px}
+.pilihan{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 16px;border:1px solid var(--border-subtle);border-left:4px solid var(--border-subtle);border-radius:4px;background:#ffffff;font:inherit;color:var(--text-primary);text-align:left;cursor:pointer}
+.pilihan:hover{background:var(--bg-hover)}
+.pilihan[aria-current=true]{border-left-color:var(--action-primary);background:var(--status-info-bg);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

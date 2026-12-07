@@ -45,7 +45,7 @@ Baris pertama adalah keterangan layar, sisanya markup isi layar.
 | `judul` | ya | Nama bingkai di kanvas: kode layar, nama, lalu state |
 | `w`, `h` | ya | Ukuran bingkai dalam px. Halaman desktop 1440; ponsel 390 × 844 |
 | `jenis` | tidak | `"tetap"` untuk bingkai berukuran pasti (ponsel). Tanpa kunci ini layar dianggap halaman yang lebarnya mengikuti jendela |
-| `kerangka` | tidak | Bungkus dari `src/_kerangka/`: `aplikasi` (sidebar dan bilah atas) atau `masuk` (kepala dan kaki halaman masuk) |
+| `kerangka` | tidak | Bungkus dari `src/_kerangka/`: `aplikasi` (sidebar dan bilah atas peran sekolah), `dinas` (sidebar bertingkat peran dinas), atau `masuk` (kepala dan kaki halaman masuk) |
 | kunci lain | tidak | Mengisi `[[kunci]]` di kerangka, mis. `judul_halaman`; `aktif` menandai butir menu yang aktif |
 
 Tiga singkatan yang diurai skrip:
@@ -53,6 +53,10 @@ Tiga singkatan yang diurai skrip:
 - `<i-kon n="nama" s="20"></i-kon>` menjadi ikon dari `src/_ikon.json`.
 - `href="@NAMA-BERKAS"` menjadi tautan ke layar lain, sehingga alur bisa diklik saat kanvas diputar.
 - `[[kunci]]` diganti nilai dari baris keterangan.
+
+## Mengukur tinggi layar
+
+Nilai `h` sebaiknya diukur, bukan dikira. Buka `build/mockup/<nama>.html` di browser selebar 1440 px dan lihat batas bawah isi; bingkai yang terlalu pendek memotong isi di kanvas. Tinggi layar fitur 03 diukur begini; tinggi layar fitur 01 dan 02 masih perkiraan dan lebih tinggi 80–180 px dari isinya.
 
 ## Gaya
 

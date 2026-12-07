@@ -9,23 +9,24 @@ Dokumen desain UX/UI **Revit** (Revitalisasi Satuan Pendidikan, Kemendikdasmen).
 | [`design/00-fondasi.md`](design/00-fondasi.md) | Asumsi, design brief, referensi, prinsip, arsitektur informasi, alur besar, pola UX, design system berbasis Auro tema Alaska (warna, tipografi, spasi, komponen), aksesibilitas | Draf v0.2 |
 | [`design/fitur-01-login.md`](design/fitur-01-login.md) | Masuk, SSO Dapodik kepala sekolah, registrasi dinas, lupa password | Draf v0.2 |
 | [`design/fitur-02-pengusulan.md`](design/fitur-02-pengusulan.md) | Pengusulan oleh sekolah: tampilan baru untuk halaman peran `sekolahpilih` di `revit-fe-react` (Beranda, Kelengkapan Dokumen, Detail Pembangunan, Detail Rehab), tanpa mengubah tata letak dan alur; ditambah halaman penolakan saat login | Draf v0.4 |
+| [`design/fitur-03-pengusulan-pemda.md`](design/fitur-03-pengusulan-pemda.md) | Pengusulan oleh pemda: tampilan baru untuk halaman peran `dinas` di `revit-fe-react` (Beranda, Pengusulan Prioritas, Detail Sekolah Usulan, Pemeringkatan Sekolah, Daftar Sekolah, detail kebutuhan, detail rehabilitasi dan pembangunan baca saja), tanpa mengubah tata letak dan alur | Draf v0.1 |
 | [`design/referensi/auro-alaska.md`](design/referensi/auro-alaska.md) | Rujukan Auro Design System tema Alaska: token, aturan tema, tipografi, contoh kode. Bahan sumber untuk §9 fondasi, tidak ikut digabung oleh `gabung.sh` | Rujukan |
 
 Rencana file fitur berikutnya (mengikuti fase PRD):
 
 | No. | Fitur | PRD |
 |---|---|---|
-| 03 | Persiapan & tolak bantuan | B1–B3 |
-| 04 | RAB & Berita Acara kesepakatan | C1–C4 |
-| 05 | PKS, SK & tanda tangan | C5–C7 |
-| 06 | Penyaluran & e-Meterai | D1, D5 |
-| 07 | Laporan berkala & laporan kemajuan | D2–D4 |
-| 08 | LPJ, LHR, BAST & sisa dana | E1–E4 |
-| 09 | Adendum | F |
-| 10 | Monitoring & dashboard | §13 |
-| 11 | Admin: penugasan, konfigurasi jenjang | B0b, §4 |
+| 04 | Persiapan & tolak bantuan | B1–B3 |
+| 05 | RAB & Berita Acara kesepakatan | C1–C4 |
+| 06 | PKS, SK & tanda tangan | C5–C7 |
+| 07 | Penyaluran & e-Meterai | D1, D5 |
+| 08 | Laporan berkala & laporan kemajuan | D2–D4 |
+| 09 | LPJ, LHR, BAST & sisa dana | E1–E4 |
+| 10 | Adendum | F |
+| 11 | Monitoring & dashboard | §13 |
+| 12 | Admin: penugasan, konfigurasi jenjang | B0b, §4 |
 
-Nomor 02 semula direncanakan untuk "Persiapan & tolak bantuan". Pengusulan (fase A) terjadi lebih dulu, jadi rencana di atas bergeser satu nomor.
+Nomor 02 dan 03 semula direncanakan untuk fase berikutnya. Pengusulan oleh sekolah dan oleh pemda (fase A) terjadi lebih dulu, jadi rencana di atas bergeser dua nomor.
 
 ## Aturan
 
