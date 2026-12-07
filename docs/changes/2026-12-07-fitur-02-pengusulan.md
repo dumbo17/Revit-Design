@@ -1,7 +1,7 @@
 # Desain fitur 02: pengusulan oleh sekolah
 
 Tanggal: 2026-12-07
-Status: selesai untuk dokumen; mockup high-fi, prototipe, dan pembaruan fondasi belum dikerjakan
+Status: selesai untuk dokumen (v0.2, lihat bagian pembaruan di bawah); mockup high-fi, prototipe, dan pembaruan fondasi belum dikerjakan
 Lingkup: `design/fitur-02-pengusulan.md` (baru), `README.md`
 Branch: `docs/fitur-02-pengusulan` (dibuat dari `docs/fondasi-auro-alaska`, karena fondasi v0.2 belum masuk `main`)
 
@@ -48,10 +48,39 @@ Fondasi dan fitur 01 **tidak diubah**. Tambahan yang diusulkan untuk fondasi (ko
 
 Belum dilakukan: mockup high-fi, prototipe, uji pengguna, pembacaan kontrak `auro-accordion`, `auro-combobox`, `auro-radio`, dan `auro-dialog`.
 
+## Pembaruan v0.2: disusun ulang di atas alur `revit-fe-react`
+
+Diminta membaca `revit-fe-react` sebagai dasar, mempelajari alur penggunanya, dan memperbarui fitur 02. Draf v0.1 hanya mengambil aturan lewat pencarian kata di halaman peran `sekolah`; ternyata halaman yang dipakai sekolah longlist adalah peran `sekolahpilih`, dan beberapa aturannya berbeda.
+
+Yang dibaca: `SSOCallback.tsx`, `AuthContext.tsx`, `utils/roleRouting.ts`, `utils/informasiFlagSekolah.ts`, `hooks/use-tahap-match.ts`, `services/sekolahApi.ts`, `services/ssoApi.ts`, dan empat halaman di `pages/sekolahpilih/`.
+
+| Hal | v0.1 | v0.2 (mengikuti kode) |
+|---|---|---|
+| Penentu longlist | Pemeriksaan longlist yang diandaikan | PeranId `93001901` (`sekolahpilih`) dan `flagSekolah`; `93001900` atau flag lain → USL-00 |
+| Status sekolah | Enum karangan (`draf`, `diperiksa_dinas`, …) | `flagSekolah`: `BelumTerpilih`, `SudahTerpilih`, `SudahPengurutan`, `SudahApproved`; ditambah `urutan` dan revisi |
+| Tahap usulan | Tidak ada | Config `tahap` vs `SekolahData.tahap`; tahap berbeda mengunci data dan menyembunyikan kirim |
+| Status tanah | 4 pilihan sertifikat | 5 pilihan: Milik, Hak Guna Pakai, Sewa, Hibah, Bukan Milik |
+| Foto lahan | Di menu pembangunan | Di data tanah, maks. 6, tanpa GPS masih diterima |
+| Menu pembangunan | Jenis + tanah atau bangunan + luas + foto | Jenis → tanah bersertifikat (semua jenis) → bangunan Dapodik (jenis 2 dan 3) |
+| Foto ruang | 6 wajib, bernama sisi, cek radius, antrean offline | Min. 1, enam dianjurkan, bernomor 1–6, GPS di EXIF wajib; radius dan offline dicabut |
+| Isian kerusakan per komponen | Diusulkan dicabut | Memang sudah tidak ada di `sekolahpilih` |
+| Simpan | Otomatis | Tombol Simpan per menu dengan konfirmasi |
+| Kirim | Halaman periksa + pernyataan baru | Halaman periksa dengan pernyataan, ringkasan, dan kotak setuju dari dialog yang berjalan |
+| Perbaikan | "Kirim perbaikan" | Revisi sekali simpan, lalu terkunci permanen; alasan dan tenggat dari `/api/sekolah/revisi` |
+| Pantau verval | 4 langkah + tabel dengan tanggal | 5 langkah (dikirim, dinas, pusat, pemeringkatan, persetujuan) dari kolom yang ada |
+| Tenggat kirim, notifikasi email | Ada | Dicabut; kode tidak punya tanggal tutup (pertanyaan terbuka) |
+| Layar | USL-00–09 | Tambah USL-10 Profil sekolah & kondisi ruang (dipindah dari beranda) |
+
+File fitur sekarang memuat §2.2 (alur dan aturan yang berjalan, dengan asal berkasnya), tanda [ada]/[ubah]/[baru] per keputusan dan per layar, §7.5 (endpoint yang dipakai tiap layar), dan pertanyaan terbuka yang disusun ulang menjadi 13 butir.
+
+Empat temuan di kode yang bukan bagian desain dicatat di §2.2 untuk tim FE dan **tidak diperbaiki**: status "sudah dikirim" di beranda dibaca dari `localStorage`; "Batalkan submit" tidak memanggil server; "Update Data dari Dapodik" nonaktif; unggah berkas tidak ikut perpanjangan token.
+
+Batasan: `revit-be` tidak dibaca, dan aplikasi tidak dijalankan; semua aturan diturunkan dari kode FE. Halaman dinas dan direktorat untuk verval tidak dibaca.
+
 ## Tindak lanjut
 
-1. Jawab pertanyaan terbuka §9 file fitur, terutama: siapa yang menetapkan menu, tanah belum bersertifikat, isian kerusakan per komponen, dan apakah sekolah di luar longlist boleh mengajukan diri.
-2. Sepakati kode `SEKOLAH_TIDAK_MASUK_LONGLIST` dengan BE dan selaraskan dengan AUTH-04 di fitur 01.
+1. Jawab pertanyaan terbuka §9 file fitur, terutama: apakah longlist sama dengan peran `sekolahpilih`, apakah enam foto diwajibkan dan bernama sisi, dan tambahan data yang diminta dari BE (butir 5).
+2. Selaraskan USL-00 dengan AUTH-04 di fitur 01 (§9 butir 12).
 3. Setelah disetujui, pindahkan usulan §8.9 ke fondasi (§7, §8.1, §8.4, §8.6, §9.6).
 4. Mockup high-fi untuk USL-01, USL-05, USL-06, USL-08 di ponsel.
 

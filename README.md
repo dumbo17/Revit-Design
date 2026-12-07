@@ -8,7 +8,7 @@ Dokumen desain UX/UI **Revit** (Revitalisasi Satuan Pendidikan, Kemendikdasmen).
 |---|---|---|
 | [`design/00-fondasi.md`](design/00-fondasi.md) | Asumsi, design brief, referensi, prinsip, arsitektur informasi, alur besar, pola UX, design system berbasis Auro tema Alaska (warna, tipografi, spasi, komponen), aksesibilitas | Draf v0.2 |
 | [`design/fitur-01-login.md`](design/fitur-01-login.md) | Masuk, SSO Dapodik kepala sekolah, registrasi dinas, lupa password | Draf v0.2 |
-| [`design/fitur-02-pengusulan.md`](design/fitur-02-pengusulan.md) | Pengusulan oleh sekolah: pemeriksaan longlist, beranda pengusulan, data tanah, menu pembangunan dan rehabilitasi, kirim usulan, pantau verval | Draf v0.1 |
+| [`design/fitur-02-pengusulan.md`](design/fitur-02-pengusulan.md) | Pengusulan oleh sekolah, disusun di atas alur peran `sekolahpilih` di `revit-fe-react`: pemeriksaan longlist, beranda pengusulan, data tanah, menu pembangunan dan rehabilitasi, kirim usulan, pantau verval dan revisi | Draf v0.2 |
 | [`design/referensi/auro-alaska.md`](design/referensi/auro-alaska.md) | Rujukan Auro Design System tema Alaska: token, aturan tema, tipografi, contoh kode. Bahan sumber untuk §9 fondasi, tidak ikut digabung oleh `gabung.sh` | Rujukan |
 
 Rencana file fitur berikutnya (mengikuti fase PRD):
