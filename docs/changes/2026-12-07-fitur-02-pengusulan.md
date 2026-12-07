@@ -1,7 +1,7 @@
 # Desain fitur 02: pengusulan oleh sekolah
 
 Tanggal: 2026-12-07
-Status: selesai untuk dokumen (v0.3, lihat dua bagian pembaruan di bawah); mockup high-fi, prototipe, dan pembaruan fondasi belum dikerjakan
+Status: selesai untuk dokumen (v0.4, ubah tampilan saja; lihat bagian pembaruan terakhir); mockup high-fi, prototipe, dan pembaruan fondasi belum dikerjakan
 Lingkup: `design/fitur-02-pengusulan.md` (baru), `README.md`
 Branch: `docs/fitur-02-pengusulan` (dibuat dari `docs/fondasi-auro-alaska`, karena fondasi v0.2 belum masuk `main`)
 
@@ -96,11 +96,36 @@ Ketiga keputusan mengubah perilaku yang berjalan, jadi butuh perubahan di `revit
 
 Fitur 01 tidak diubah. Kode `SSO_SEKOLAH_TIDAK_TERDAFTAR` di AUTH-04 sekarang tumpang tindih dengan USL-00 (§9 butir 9).
 
+## Pembaruan v0.4: lingkup dipersempit menjadi ubah tampilan saja
+
+Arahan pemilik produk (7 Des 2026): tata letak dan fitur tetap mengikuti alur yang sudah ada di `revit-fe-react`; file ini hanya mengubah desain dan tampilan aplikasi, tanpa mengubah alur.
+
+Draf v0.1–v0.3 menyusun ulang halaman, dan itu dicabut. **Bagian "Perilaku sebelum dan sesudah", "Pembaruan v0.2", dan "Pembaruan v0.3" di atas adalah riwayat; yang berlaku adalah tabel di bawah ini.**
+
+| Hal | v0.3 (dicabut) | v0.4 |
+|---|---|---|
+| Susunan layar | 11 layar `USL-00`–`USL-10` hasil memecah dan memindah halaman | Satu layar per rute yang ada: `USL-01` Beranda, `USL-02` Kelengkapan Dokumen, `USL-03` Detail Pembangunan, `USL-04` Detail Rehab, `USL-05` dialog; ditambah `USL-00` penolakan saat login |
+| Beranda | Kartu tahap + daftar tugas; banner sambutan, statistik, dan profil dipindah atau dihapus | Sepuluh bagian yang ada, urutannya sama; hanya gayanya yang baru |
+| Data tanah dan daftar menu | Dua halaman terpisah; tabel menjadi daftar | Tetap bagian dari halaman Kelengkapan Dokumen; tabel tetap tabel dengan kolom yang sama |
+| Kirim | Halaman "Periksa kembali" | Tetap tombol Submit + dialog "Konfirmasi Pengiriman Data" |
+| Pantau verval | Halaman baru dengan garis tahap | Tetap di kartu Capaian Verifikasi (beranda) dan kolom Verifikasi Berkas (tabel) |
+| Foto ruang | Enam kotak tetap, alur kamera per sisi | Galeri yang ada; tiap kartu foto diberi nama sisi, ditambah satu baris daftar sisi dan petunjuk foto berikutnya |
+| Teks | Banyak ditulis ulang | Tetap; delapan perubahan didaftar di §7.2 file fitur |
+| Kerangka halaman | Kerangka fondasi (navigasi bawah, pemilih tahun) | Sidebar dua butir dan bilah atas yang ada |
+
+Yang diubah v0.4 hanyalah lapisan tampilan: warna dan tipografi dari token fondasi, kartu bergaris tanpa bayangan, lencana menjadi cap, ikon status diberi teks, warna yang ditulis langsung di kode diganti token, hiasan gerak pada foto dihapus, alasan kontrol nonaktif ditulis, dan pemetaan komponen shadcn ke komponen fondasi. Tiap bagian halaman punya tabel "sekarang → tampilan baru" di §6 file fitur.
+
+Tiga keputusan dari pembaruan v0.3 (tanpa pemeringkatan, enam foto wajib bernama sisi, ditolak saat login) **dipertahankan** sebagai satu-satunya perubahan perilaku, karena diputuskan langsung. Bila ketiganya juga harus menunggu, bagian §2.3, §6.6, dan baris bertanda K1–K3 di file fitur yang dicabut.
+
+Hal yang saya tambahkan di luar "ganti gaya" dan saya anggap masih tampilan, untuk dikonfirmasi: teks pada ikon status tabel, cap "Perlu revisi" di baris revisi, alasan tertulis di kontrol nonaktif, banner galat di samping toast, dan status `Tolak` tampil sebagai "Ditolak" (sekarang "Menunggu").
+
+Validasi: susunan tiap halaman dicocokkan dengan kode empat halaman `sekolahpilih`, `Layout.tsx`, `Sidebar.tsx`, `use-role-navigation.ts`, `DashboardStats.tsx`, dan `RoomConditionTable.tsx`. Aplikasi tidak dijalankan, jadi susunan belum dibandingkan dengan layar yang tampil; urutan kolom tabel menu ditandai (≈). Dua rasio kontras baru dihitung dengan skrip (batang `#2875b5` dan `#447a1f` di lintasan `#f2f2f2`: 4.36 dan 4.63).
+
 ## Tindak lanjut
 
-1. Jawab pertanyaan terbuka §9 file fitur, terutama: nama enam sisi (butir 1), apakah dinas masih memverifikasi (butir 2), dan perubahan yang diminta dari BE (butir 3).
-2. Selaraskan USL-00 dengan AUTH-04 di fitur 01 (§9 butir 9).
-3. Setelah disetujui, pindahkan usulan §8.9 ke fondasi (§7, §8.1, §8.4, §8.6, §9.6).
-4. Mockup high-fi untuk USL-01, USL-05, USL-06, USL-08 di ponsel.
+1. Jawab pertanyaan terbuka §9 file fitur, terutama: nomor foto yang bergeser saat dihapus (butir 2), mode gelap (butir 4), dan komponen Auro atau token saja (butir 9).
+2. Perubahan di `revit-be` dan `revit-fe-react` untuk K2 dan K3 (validasi enam foto; penolakan SSO tanpa token). Belum dikerjakan.
+3. Jalankan aplikasi dan bandingkan susunan tiap halaman dengan §6 sebelum mockup.
+4. Mockup high-fi untuk empat rute, mulai dari Kelengkapan Dokumen di ponsel.
 
 Rujukan: [desain pengusulan](../../design/fitur-02-pengusulan.md), [fondasi](../../design/00-fondasi.md), [desain login](../../design/fitur-01-login.md).
