@@ -1,6 +1,6 @@
 # Fitur 02: Pengusulan oleh Sekolah (longlist, kelengkapan dokumen, kirim, pantau verval)
 
-> **Status:** draf desain v0.2 (2026-12-07; disusun ulang di atas alur yang berjalan di `revit-fe-react`) · **Fondasi:** `00-fondasi.md` v0.2 · **Rujukan PRD:** §8.1 fase A (A1 submit sekolah, A2 data dukung, A3 verifikasi + revisi), §9 baris Sekolah, §6, §15 Lapangan · **Dasar:** `revit-fe-react` commit `96cf4a7`, peran `sekolahpilih`
+> **Status:** draf desain v0.3 (2026-12-07; disusun di atas alur yang berjalan di `revit-fe-react`, ditambah tiga keputusan di §2.3) · **Fondasi:** `00-fondasi.md` v0.2 · **Rujukan PRD:** §8.1 fase A (A1 submit sekolah, A2 data dukung, A3 verifikasi + revisi), §9 baris Sekolah, §6, §15 Lapangan · **Dasar:** `revit-fe-react` commit `96cf4a7`, peran `sekolahpilih`
 >
 > **Tanda:** **(≈)** = asumsi desain, perlu konfirmasi; **[ada]** = sudah berjalan di `revit-fe-react`; **[ubah]** = ada, tampilannya diubah; **[baru]** = belum ada. ID layar memakai prefiks `USL-`.
 
@@ -10,18 +10,18 @@ Fitur ini mencakup apa yang dikerjakan **kepala sekolah** sejak berhasil masuk s
 
 | Bagian | Isi | Butir permintaan |
 |---|---|---|
-| Pemeriksaan longlist | Sesudah SSO Dapodik, sekolah yang masuk longlist masuk ke beranda; yang tidak masuk melihat halaman "tidak masuk longlist" | 1–4 |
+| Pemeriksaan longlist | Sesudah SSO Dapodik, sekolah yang masuk longlist masuk ke beranda; yang tidak masuk **ditolak saat masuk** dan melihat halaman "tidak masuk longlist" | 1–4 |
 | Beranda pengusulan | Kartu tahap, daftar tugas, permintaan revisi, capaian verifikasi | 4 |
 | Data tanah | Status tanah, data dan berkas sertifikat, koordinat, foto lahan | 5, 6 |
 | Menu pembangunan | Jenis (status) pembangunan, tanah, bangunan Dapodik | 5, 7 |
 | Menu rehabilitasi | Ruang dari Dapodik, Form Evaluasi Tingkat Kerusakan (Form PUPR), foto 6 sisi ruang | 5, 8 |
 | Kirim usulan | Ringkasan, pernyataan persetujuan, kirim | 9 |
-| Pantau verval | Kemajuan per menu di dinas dan pusat, pemeringkatan, persetujuan; revisi bila diminta | 10 |
+| Pantau verval | Kemajuan per menu di dinas dan pusat, lalu persetujuan; revisi bila diminta | 10 |
 
 | Peran | Yang dilakukan di fitur ini |
 |---|---|
 | Sekolah masuk longlist (`sekolahpilih`, PeranId `93001901`, "Revit Sekolah Pilihan") | Semua layar `USL-01` sampai `USL-10`. |
-| Sekolah di luar longlist (`sekolah`, PeranId `93001900`) | Hanya `USL-00`. |
+| Sekolah di luar longlist (`sekolah`, PeranId `93001900`) | Tidak mendapat sesi. Hanya melihat `USL-00`. |
 | Dinas pendidikan, Direktorat Teknis | Menyusun usulan dan memverifikasi. Layarnya di luar file ini; yang dirancang di sini hasilnya di sisi sekolah. |
 
 Di luar cakupan: layar masuk dan galat SSO (fitur 01), pengusulan oleh dinas, layar verval dinas dan pusat, pemeringkatan, SK Penetapan Sasaran, dan semua fase B–F.
@@ -89,21 +89,31 @@ Yang ditemukan dan **bukan** bagian desain, tetapi perlu diketahui tim FE (dicat
 - "Update Data dari Dapodik" dinonaktifkan, dan versinya yang aktif hanya menjalankan animasi 30 detik.
 - Unggah berkas memakai `fetch` langsung sehingga tidak ikut mekanisme perpanjangan token (sudah dicatat di `CLAUDE.md` repo itu).
 
+### 2.3 Keputusan pemilik produk (7 Des 2026)
+
+Tiga hal diputuskan sesudah alur di atas dibaca. Ketiganya mengubah perilaku yang berjalan, jadi ditandai [ubah] di bagian berikutnya.
+
+| # | Keputusan | Akibat pada desain | Akibat pada kode |
+|---|---|---|---|
+| K1 | Longlist **sama dengan** peran `sekolahpilih`. Kali ini sekolah **tidak melalui perangkingan oleh dinas**. | Langkah "Pemeringkatan" tidak ada di beranda maupun pantau verval. Alurnya: dikirim → verifikasi dinas → verifikasi pusat → persetujuan Direktorat Teknis. | `flagSekolah = SudahPengurutan` tidak lagi ditampilkan sebagai tahap sendiri. Bila BE masih mengirimnya, FE memperlakukannya sebagai "terkirim" (kode sekarang sudah begitu untuk tahap selain 1). |
+| K2 | Foto ruang **wajib enam** dan tiap foto **diberi keterangan sisi**. | Enam kotak bernama sisi; menu rehabilitasi baru bisa disimpan bila keenamnya terisi. | Aturan "minimal 1, kurang dari 6 diberi peringatan" diganti "wajib 6". `fotoKe` 1–6 dipetakan ke sisi (§7.1). Perlu validasi yang sama di BE. |
+| K3 | Sekolah di luar longlist **ditolak saat masuk**. | USL-00 menjadi halaman penolakan di sisi halaman masuk, tanpa sesi dan tanpa akses ke profil. | `GET /api/sso` tidak memberi token untuk sekolah di luar longlist dan mengembalikan kode galat. Rute `/sekolah/*` (beranda baca saja) tidak dipakai lagi oleh jalur SSO. |
+
 ## 3. Keputusan desain (dan alasannya)
 
 Tiap butir menyebut apa yang dipertahankan dari alur berjalan dan apa yang diubah.
 
-1. **Sekolah di luar longlist mendapat satu halaman penjelasan, bukan beranda baca saja.** [ubah] Sekarang sekolah `93001900` masuk ke beranda lengkap dengan kartu "Informasi" di antara banyak kartu lain. Kalimatnya dipertahankan, tempatnya dijadikan satu halaman penuh (USL-00).
+1. **Sekolah di luar longlist ditolak saat masuk** (K3). [ubah] Sekarang sekolah `93001900` tetap masuk ke beranda baca saja dengan kartu "Informasi". Sesudah keputusan ini mereka tidak mendapat sesi; SSO berakhir di satu halaman penolakan (USL-00) yang menyebut nama sekolah, tahun, dan dinas yang bisa ditanya. Halaman itu tetap menjelaskan, karena kepala sekolah yang ditolak tanpa alasan akan mengira akunnya bermasalah.
 2. **Beranda menjawab "apa yang harus saya kerjakan", lalu baru profil.** [ubah] Sekarang beranda dibuka oleh banner sambutan bergambar, lalu kartu informasi, statistik, profil sekolah, dan tabel kondisi ruang. Desain ini menaruh kartu tahap dan daftar tugas di atas; profil sekolah dan kondisi ruang pindah ke halaman sendiri (USL-10). Banner sambutan dihapus.
 3. **Tanah diisi lebih dulu.** [ada] Menu pembangunan hanya bisa memilih tanah yang sudah bersertifikat. Urutan ini sekarang hanya terasa saat dropdown tanah kosong; di desain ia tampil sebagai urutan tugas, dan tanah yang belum bisa dipilih menyebut alasannya.
 4. **"Tersimpan" berbeda dari "dikirim".** [ubah] Aturannya sudah begitu (Simpan per menu, Submit sekali untuk semua), tetapi layar sekarang tidak menunjukkannya sampai tombol Submit di dasar halaman panjang. Di desain, cap "Belum dikirim" tampil di beranda sampai usulan terkirim, dan langkah kirim menjadi tugas ketiga.
 5. **Simpan tetap eksplisit per menu, dengan konfirmasi.** [ada] Unggahan berkas langsung tersimpan; pilihan (jenis pembangunan, tanah, ruang) tersimpan saat tombol Simpan. Desain menambah peringatan bila halaman ditinggalkan dengan perubahan yang belum disimpan.
-6. **Daftar menu menulis apa yang kurang.** [ubah] Sekarang tabel berkolom ikon (Kelengkapan Berkas, Verifikasi Berkas) dengan baris kelompok berlatar batang persen. Desain memakai daftar berkelompok per rincian dengan cap status berteks. Kalimat dari `validation/errors` ditempel pada menu yang bersangkutan (≈ butuh ID menu di respons, §9 butir 5), tidak dikumpulkan di kartu terpisah di beranda.
-7. **Foto ruang punya enam kotak bernama.** [ubah] Aturannya tetap: wajib ber-GPS, minimal 1, enam yang dianjurkan, bernomor 1–6. Yang berubah: enam kotak tetap menggantikan galeri bebas, sehingga terlihat sisi mana yang belum ada.
+6. **Daftar menu menulis apa yang kurang.** [ubah] Sekarang tabel berkolom ikon (Kelengkapan Berkas, Verifikasi Berkas) dengan baris kelompok berlatar batang persen. Desain memakai daftar berkelompok per rincian dengan cap status berteks. Kalimat dari `validation/errors` ditempel pada menu yang bersangkutan (≈ butuh ID menu di respons, §9 butir 3), tidak dikumpulkan di kartu terpisah di beranda.
+7. **Foto ruang wajib enam, satu per sisi** (K2). [ubah] Sekarang minimal 1 foto dan enam hanya dianjurkan. Sesudah keputusan ini keenam sisi wajib, dan tiap kotak bernama sisi dengan satu kalimat petunjuk apa yang difoto. Tetap wajib ber-GPS dan bernomor 1–6.
 8. **Kamera lebih dulu di ponsel.** [ada] Tombol Kamera hanya tampil bila izin lokasi diberikan. Desain menambah penjelasan cara membuka izin saat ditolak, yang sekarang hanya berupa toast.
 9. **Kirim memakai halaman periksa kembali, isinya sama dengan dialog sekarang.** [ubah] Pernyataan, ringkasan jumlah menu, dan kotak persetujuan dipertahankan. Dijadikan halaman supaya daftar yang masih kurang bisa ditampilkan dan ditautkan.
 10. **Revisi tetap sekali simpan lalu terkunci.** [ada] Desain menaruh alasan pemeriksa dan tenggat di atas isian yang dibuka, dan mengulang peringatan "terkunci permanen" sebelum simpan.
-11. **Kemajuan verval ditampilkan sebagai lima langkah berteks.** [ubah] Sumbernya sama (`hasVervalDinas`, `hasVervalPusat`, `status`, `flagSekolah`), tetapi sekarang tersebar di ikon tabel, kartu "Capaian Verifikasi", dan kartu "Informasi". Digabung menjadi satu halaman (USL-08).
+11. **Kemajuan verval ditampilkan sebagai empat langkah berteks, tanpa pemeringkatan** (K1). [ubah] Sumbernya sama (`hasVervalDinas`, `hasVervalPusat`, `status`, `flagSekolah`), tetapi sekarang tersebar di ikon tabel, kartu "Capaian Verifikasi", dan kartu "Informasi". Digabung menjadi satu halaman (USL-08).
 12. **Tahap usulan yang tidak cocok dijelaskan, bukan hanya dikunci.** [ubah] Kalimat sekarang ("Data Terkunci, Sekolah sudah pernah masuk dalam usulan sebelumnya") dipertahankan maknanya dan diberi keterangan tahap.
 
 ## 4. User flow
@@ -116,8 +126,7 @@ flowchart TD
   L --> CB[⬚ AUTH-03 Memproses masuk, maks. 15 dtk]
   CB -->|SSO gagal, tanpa kode, waktu habis| A4[⚠ AUTH-04 fitur 01]
   CB --> Q{PeranId dan flagSekolah}
-  Q -->|93001900, atau flag bukan salah satu dari empat| X[⚠ USL-00 Tidak masuk longlist]
-  Q -->|BelumTerpilih| X2[⚠ USL-00 varian: belum diusulkan dinas]
+  Q -->|93001900, BelumTerpilih, atau flag lain| X[⚠ USL-00 Ditolak: tidak masuk longlist. Tanpa sesi → kembali ke halaman masuk]
   Q -->|93001901| H[⬚ USL-01 Beranda pengusulan]
   H -->|tahap sekolah ≠ tahap aktif| HT[⚠ USL-01 terkunci: sudah masuk usulan tahap sebelumnya]
   H -->|gagal memuat| HE[⚠ Banner galat + Coba lagi]
@@ -142,7 +151,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  R0[⬚ USL-05: ketuk kotak foto yang kosong] --> R1{Perangkat}
+  R0[⬚ USL-05: ketuk sisi yang belum ada fotonya] --> R1{Perangkat}
   R1 -->|ponsel| R2{Izin lokasi}
   R1 -->|laptop| R7[Pilih berkas JPG/PNG]
   R2 -->|ditolak / GPS mati| E1[⚠ Kamera tidak tersedia + cara mengaktifkan izin + Pilih berkas]
@@ -155,7 +164,7 @@ flowchart TD
   R7 --> R5
   R5 --> R6[Unggah dengan progres]
   R6 -->|gagal| E6[⚠ Kotak bertanda gagal + Coba lagi]
-  R6 --> R8[Kotak terisi, bernomor → kotak kosong berikutnya]
+  R6 --> R8[Sisi terisi → sisi kosong berikutnya]
 ```
 
 ### 4.3 Pantau verval dan revisi
@@ -170,7 +179,6 @@ flowchart TD
   B2 --> V
   B -->|tenggat lewat| BL[⚠ Terkunci + alasan + kontak dinas]
   D -->|status menu Tolak| NO[Cap Ditolak pada menu itu]
-  D -->|flag SudahPengurutan| P[Langkah Pemeringkatan: data tidak bisa diubah lagi]
   D -->|flag SudahApproved| OK[Cap Disetujui Direktorat Teknis]
   OK --> SK[SK Penetapan Sasaran sah → ⬚ S-01 Beranda pelaksanaan]
 ```
@@ -179,15 +187,15 @@ flowchart TD
 
 | ID | Layar | Asal | State wajib | Butir |
 |---|---|---|---|---|
-| USL-00 | Tidak masuk longlist | [ubah] dari kartu Informasi | tidak masuk program tahun ini, belum diusulkan dinas, memuat | 3 |
-| USL-01 | Beranda pengusulan | [ubah] `sekolahpilih/Dashboard` | memuat, gagal memuat, belum mulai, sedang diisi, siap dikirim, terkirim, ada revisi, pemeringkatan, disetujui, terkunci karena tahap | 4 |
+| USL-00 | Ditolak: tidak masuk longlist | [ubah] dari kartu Informasi di beranda baca saja | tidak masuk longlist, belum diusulkan dinas | 3 |
+| USL-01 | Beranda pengusulan | [ubah] `sekolahpilih/Dashboard` | memuat, gagal memuat, belum mulai, sedang diisi, siap dikirim, terkirim, ada revisi, disetujui, terkunci karena tahap | 4 |
 | USL-02 | Data tanah | [ubah] bagian tanah di `Dokumen` | tidak ada data tanah, daftar, lihat, ubah, menyimpan, unggah gagal, jarak tidak valid, terkunci | 6 |
 | USL-03 | Daftar menu | [ubah] tabel "Daftar Kebutuhan Revitalisasi" | memuat, kosong, daftar, filter tanpa hasil, ada galat validasi, baris bisa direvisi | 5 |
 | USL-04 | Menu pembangunan | [ubah] `DokumenPembangunan` | belum pilih jenis, tiga varian, belum ada tanah bersertifikat, menyimpan, tersimpan, terkunci, mode revisi | 7 |
-| USL-05 | Menu rehabilitasi | [ubah] `DokumenRehab` | belum pilih ruang, memuat ruang, Form Evaluasi belum/sudah, foto 0–6, simpan dengan < 6 foto, tersimpan, terkunci, mode revisi | 8 |
+| USL-05 | Menu rehabilitasi | [ubah] `DokumenRehab` | belum pilih ruang, memuat ruang, Form Evaluasi belum/sudah, foto 0–6, belum bisa simpan (kurang dari 6 foto), tersimpan, terkunci, mode revisi | 8 |
 | USL-06 | Ambil foto ruang | [ubah] kamera + unggah di `DokumenRehab` | izin ditolak, lokasi gagal, pratinjau, mengunggah, gagal, berhasil | 8 |
 | USL-07 | Periksa kembali & kirim | [ubah] dialog Submit | belum bisa (daftar yang kurang), siap, persetujuan belum dicentang, mengirim, gagal, terkirim (07b) | 9 |
-| USL-08 | Pantau verval | [ubah] ikon tabel + kartu Capaian Verifikasi | menunggu dinas, menunggu pusat, ada revisi, ada menu ditolak, pemeringkatan, disetujui | 10 |
+| USL-08 | Pantau verval | [ubah] ikon tabel + kartu Capaian Verifikasi | menunggu dinas, menunggu pusat, ada revisi, ada menu ditolak, disetujui | 10 |
 | USL-09 | Revisi menu | [ubah] "Mode Revisi" | alasan + tenggat, mengubah, konfirmasi, tersimpan dan terkunci, tenggat lewat | 10 |
 | USL-10 | Profil sekolah & kondisi ruang | [ada] dipindah dari beranda | memuat, gagal memuat, data | 4 |
 
@@ -195,34 +203,39 @@ flowchart TD
 
 Data contoh fiktif: SDN 2 Wonosari, NPSN 20312345, Kabupaten Gunungkidul, tahun program 2027, tahap usulan 2. Sama dengan contoh di fondasi §10.
 
-### 6.1 USL-00 Tidak masuk longlist
+### 6.1 USL-00 Ditolak: tidak masuk longlist
 
-Memakai kerangka AUTH-04 (fitur 01 §6.4), tanpa sidebar.
+Tampil di sisi halaman masuk, memakai kerangka AUTH-04 (fitur 01 §6.4). Tidak ada sesi Revit, tidak ada sidebar, dan tidak ada jalan ke halaman lain di dalam aplikasi.
 
 ```
-┌ Sekolah tidak masuk longlist ───────────────────────────────────────┐
-│ SDN 2 Wonosari (NPSN 20312345) tidak masuk dalam program            │
-│ revitalisasi sekolah tahun 2027, jadi belum ada yang perlu Anda     │
-│ isi di Revit.                                                       │
+┌ Anda belum bisa masuk ke Revit ─────────────────────────────────────┐
+│ SDN 2 Wonosari (NPSN 20312345) tidak masuk longlist revitalisasi    │
+│ sekolah tahun 2027.                                                 │
+│                                                                     │
+│ Revit hanya bisa dibuka oleh sekolah yang masuk longlist. Akun SSO  │
+│ Dapodik Anda tidak bermasalah.                                      │
 │                                                                     │
 │ Yang bisa Anda lakukan                                              │
 │ 1. Tanyakan ke Dinas Pendidikan Kabupaten Gunungkidul apakah        │
 │    sekolah Anda diusulkan tahun ini.                                │
 │ 2. Pastikan data sarana prasarana di Dapodik sudah mutakhir.        │
 │                                                                     │
-│ [ Keluar ]      Lihat profil sekolah      Hubungi helpdesk          │
+│ [ Kembali ke halaman masuk ]      Hubungi helpdesk                  │
+│ Kode rujukan: SSO-LL-4C1E                                           │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-| Keadaan | Kalimat utama |
+| Penyebab (kode BE, ≈) | Kalimat utama |
 |---|---|
-| `flagSekolah` di luar empat nilai, atau peran `93001900` | {Nama sekolah} tidak masuk dalam program revitalisasi sekolah tahun {tahun}. |
-| `BelumTerpilih` | {Nama sekolah} belum diusulkan oleh {nama dinas}. Bila sudah diusulkan, halaman ini berganti menjadi beranda pengusulan. |
+| `SSO_TIDAK_MASUK_LONGLIST` | {Nama sekolah} (NPSN {npsn}) tidak masuk longlist revitalisasi sekolah tahun {tahun}. |
+| `SSO_BELUM_DIUSULKAN` (bila BE membedakan `BelumTerpilih`) | {Nama sekolah} belum diusulkan oleh {nama dinas} untuk tahun {tahun}. |
 
-- Kalimat mengikuti teks yang berjalan, ditambah nama sekolah, tahun, dan nama dinas.
-- "Lihat profil sekolah" membuka USL-10 (baca saja), menggantikan beranda baca saja yang sekarang.
+- Nama sekolah, NPSN, dan nama dinas dikirim BE bersama kode galat; FE tidak punya token untuk mengambilnya sendiri.
+- Kalimat "Akun SSO Dapodik Anda tidak bermasalah" ada supaya kepala sekolah tidak meminta operator mengatur ulang akunnya.
+- Tombol utama kembali ke AUTH-01. Sesi SSO Dapodik tidak diputus (kepala sekolah mungkin memakainya untuk layanan lain).
 - Nama dinas mengikuti aturan jenjang–wilayah BE (SMA/SMK/SLB → dinas provinsi, dengan pengecualian Papua dan DKI) [PRD §3.2].
-- SSO yang gagal tidak sampai ke halaman ini; ia ditangani AUTH-04. Sekarang kegagalan itu hanya toast lalu kembali ke halaman masuk.
+- Menggantikan `SSO_SEKOLAH_TIDAK_TERDAFTAR` di fitur 01 untuk kasus ini (§9 butir 9).
+- Profil sekolah (USL-10) **tidak** bisa dibuka dari sini.
 
 ### 6.2 USL-01 Beranda pengusulan, mobile 360 px
 
@@ -268,9 +281,8 @@ Varian menurut keadaan:
 | Keadaan | Yang berubah di beranda |
 |---|---|
 | Tahap sekolah ≠ tahap aktif | Banner peringatan di atas kartu: "Data terkunci. Sekolah Anda sudah masuk usulan tahap {n}; tahap yang sedang dibuka adalah tahap {m}." Semua tugas baca saja; tugas 3 tidak tampil. |
-| Terkirim (`urutan > 0`, tanpa revisi) | Cap **Terkirim**. Kalimat: "Data sudah dikirim dan menunggu verifikasi. Data tidak bisa diubah sampai verifikasi selesai." Tombol utama **Pantau verval**. |
+| Terkirim (`urutan > 0` atau flag `SudahPengurutan`, tanpa revisi) | Cap **Terkirim**. Kalimat: "Data sudah dikirim dan menunggu verifikasi. Data tidak bisa diubah sampai verifikasi selesai." Tombol utama **Pantau verval**. |
 | Ada revisi | Cap **Perlu revisi**. Panel peringatan di atas daftar tugas: "{n} menu perlu direvisi" + daftar (nama menu, alasan, tenggat) + **Revisi sekarang**. |
-| `SudahPengurutan` | Cap **Pemeringkatan**. "Data sudah masuk proses pemeringkatan dan tidak bisa diubah." |
 | `SudahApproved` | Cap **Disetujui**. "Sekolah Anda disetujui Direktorat Teknis." |
 
 ### 6.3 USL-01 desktop 1440 px
@@ -427,35 +439,36 @@ Rehabilitasi ruang perpustakaan                                 [cap: BELUM DIIS
    Formulir penilaian kerusakan sesuai ketentuan Kementerian PUPR. PDF.
    form-evaluasi-perpustakaan.pdf                       [ Lihat ] [ Ganti ]
 
-3  Foto 6 sisi ruang *                                         4 dari 6 foto
-   JPG atau PNG, maksimal 5 MB. Foto harus punya lokasi (GPS).
+3  Foto 6 sisi ruang *                                    4 dari 6 sisi terisi
+   Keenam sisi wajib. JPG atau PNG, maksimal 5 MB. Foto harus punya lokasi (GPS).
    ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐
-   │ Foto 1 │ │ Foto 2 │ │ Foto 3 │ │ Foto 4 │ │ Foto 5 │ │ Foto 6 │
+   │1 Depan │ │2 Belak.│ │3 Kiri  │ │4 Kanan │ │5 Plafon│ │6 Lantai│
    │ (foto) │ │ (foto) │ │ (foto) │ │ (foto) │ │   +    │ │   +    │
    │-7.9651,│ │-7.9651,│ │-7.9652,│ │-7.9652,│ │ Ambil  │ │ Ambil  │
    │110.6021│ │110.6021│ │110.6021│ │110.6022│ │        │ │        │
    └────────┘ └────────┘ └────────┘ └────────┘ └────────┘ └────────┘
+   Belum ada: Plafon, Lantai.
 
                                                 Batal   [ Simpan data ]
 ```
 
 - [ada] Urutan ruang → Form Evaluasi → foto, nama "Form Evaluasi Tingkat Kerusakan", dan nomor foto 1–6 (`fotoKe`) dipertahankan. Di kalimat bantuan disebut juga "Form PUPR" karena itu sebutan yang dipakai sekolah.
 - [ubah] Kolom "Form Evaluasi Tingkat Kerusakan: Ya/Tidak" yang nonaktif dihapus; ada atau tidaknya berkas sudah terlihat dari bagian 2.
-- [ubah] Galeri foto menjadi enam kotak tetap. Nama sisi per kotak (Depan, Belakang, Kiri, Kanan, Plafon, Lantai) baru dipasang bila direktorat menyepakatinya (§9 butir 3); sebelum itu kotak berlabel Foto 1–6.
+- [ubah] (K2) Galeri bebas menjadi enam kotak tetap, satu per sisi, sesuai tabel §7.1. Mengetuk kotak kosong menampilkan petunjuk sisi itu sebelum kamera terbuka. Nama dan petunjuk sisi adalah usulan desain (≈) sampai direktorat mengesahkannya (§9 butir 1).
+- Baris "Belum ada: …" di bawah kotak menyebut sisi yang kosong dengan kata-kata, untuk pembaca layar dan layar sempit.
 - Ruang memakai `auro-combobox` dengan pencarian. Mengganti ruang sesudah ada foto memunculkan konfirmasi.
 - Ketuk foto terisi → pratinjau besar, koordinat, **Buka di Google Maps** [ada], **Ganti**, **Hapus** (dengan konfirmasi; "Sesudah disimpan, penghapusan foto tidak bisa dibatalkan." [ada]).
-- **Simpan data** memeriksa urutan yang sama dengan sekarang: ruang dipilih → Form Evaluasi ada → minimal 1 foto. Konfirmasi:
-  - kurang dari 6 foto: "Anda baru mengunggah {n} dari 6 foto yang dianjurkan. Tetap simpan?"
-  - 6 foto: "Simpan data rehabilitasi ini?"
+- **Simpan data** memeriksa: ruang dipilih → Form Evaluasi ada → **enam sisi terisi** [ubah]. Bila kurang, tidak ada dialog "tetap simpan"; ringkasan galat di atas formulir menyebut sisi yang kosong ("Foto belum lengkap. Belum ada: Plafon, Lantai.") dengan tautan ke tiap kotak. Bila lengkap, konfirmasi: "Simpan data rehabilitasi ini?"
+- Foto yang sudah terunggah tetap tersimpan di server walau menu belum bisa disimpan; kepala sekolah bisa keluar dan melanjutkan sisi lain nanti.
 - Di ponsel kotak tersusun 3 × 2 dan tombol **Simpan data** menempel di bawah layar.
 
 ### 6.8 USL-06 Ambil foto ruang (ponsel)
 
 ```
 ┌──────────────────────────────┐   ┌──────────────────────────────┐
-│ ← Foto 5 dari 6              │   │ ← Foto 5 dari 6              │
-│                              │   │                              │
-│                              │   │       (pratinjau foto)       │
+│ ← 5 Plafon · sisi 5 dari 6   │   │ ← 5 Plafon · sisi 5 dari 6   │
+│ Arahkan kamera ke plafon     │   │                              │
+│ atau atap di atas ruang.     │   │       (pratinjau foto)       │
 │     (tampilan kamera)        │   │                              │
 │                              │   │ -7.9651, 110.6021            │
 │                              │   │                              │
@@ -474,7 +487,7 @@ Rehabilitasi ruang perpustakaan                                 [cap: BELUM DIIS
 | Mengunggah | Kotak menampilkan progres ("Mengunggah 62%"). |
 | Unggah gagal | Kotak bertanda gagal + pesan dari server + **Coba lagi**. |
 
-Sesudah *Pakai foto ini*, kotak kosong berikutnya terbuka. Sesudah foto keenam, kembali ke USL-05.
+Sesudah *Pakai foto ini*, sisi kosong berikutnya terbuka dengan petunjuknya. Sesudah sisi keenam, kembali ke USL-05. Memilih berkas dari laptop dilakukan per kotak, satu berkas untuk satu sisi; unggah banyak berkas sekaligus tidak dipakai karena sisinya tidak bisa ditebak.
 
 ### 6.9 USL-07 Periksa kembali & kirim
 
@@ -521,7 +534,6 @@ Dikirim 16 Feb 2027 · tahap 2
   ● Dikirim sekolah
   ◐ Verifikasi dinas             3 dari 5 menu
   ○ Verifikasi pusat             0 dari 5 menu
-  ○ Pemeringkatan
   ○ Persetujuan Direktorat Teknis
 
 ┌ Perlu revisi (1) ─────────────────────────────────────────────────────────┐
@@ -539,10 +551,10 @@ Semua menu                               Terverifikasi pusat: 0 dari 5
 │ Pembangunan toilet 1               │ Terverifikasi      │ Menunggu        │
 ```
 
-- Lima langkah diturunkan dari data yang sudah ada: langkah 2 dan 3 dari jumlah `hasVervalDinas` dan `hasVervalPusat`; langkah 4 dari `flagSekolah = SudahPengurutan`; langkah 5 dari `SudahApproved`.
+- Empat langkah diturunkan dari data yang sudah ada: langkah 2 dan 3 dari jumlah `hasVervalDinas` dan `hasVervalPusat`; langkah 4 dari `flagSekolah = SudahApproved`. Tidak ada langkah pemeringkatan (K1). Dinas tetap muncul sebagai pemeriksa; yang dihapus hanya perangkingannya (≈, §9 butir 2).
 - "Terverifikasi pusat: n dari m" menggantikan kartu "Capaian Verifikasi per Menu Bantuan" dan batang persennya.
 - Panel revisi memakai isi `GET /api/sekolah/revisi` apa adanya: kode rincian, rincian, jenis, alasan, tenggat.
-- Menu berstatus `Tolak` tampil dengan cap **Ditolak** di kolom tahap yang menolaknya (≈ respons belum menyebut siapa yang menolak dan alasannya, §9 butir 5).
+- Menu berstatus `Tolak` tampil dengan cap **Ditolak** di kolom tahap yang menolaknya (≈ respons belum menyebut siapa yang menolak dan alasannya, §9 butir 3).
 - Garis tahap adalah `<ol>` berteks. Tanda ●◐○ hanya ilustrasi; di UI memakai ikon set.
 - Di ponsel tabel menjadi daftar kartu dengan dua baris status berlabel "Dinas" dan "Pusat".
 - Disetujui dan SK Penetapan Sasaran sah → beranda berganti ke S-01 tahap Persiapan (fondasi §6.1).
@@ -566,7 +578,7 @@ Halaman menu yang sama (USL-04 atau USL-05, atau USL-02 untuk tanah) dengan bann
 
 ### 6.12 USL-10 Profil sekolah & kondisi ruang
 
-Isi kartu "Profil Sekolah Lengkap" dan tabel kondisi ruang dari beranda sekarang, dipindah apa adanya: nama, NPSN, bentuk, status, telepon, email kepala sekolah, kepala sekolah, operator, desa, kecamatan, kabupaten/kota, provinsi; lalu tabel ruang per bangunan dengan kondisi dari Dapodik. Baca saja, dengan keterangan "dari Dapodik". Dipakai juga dari USL-00.
+Isi kartu "Profil Sekolah Lengkap" dan tabel kondisi ruang dari beranda sekarang, dipindah apa adanya: nama, NPSN, bentuk, status, telepon, email kepala sekolah, kepala sekolah, operator, desa, kecamatan, kabupaten/kota, provinsi; lalu tabel ruang per bangunan dengan kondisi dari Dapodik. Baca saja, dengan keterangan "dari Dapodik". Hanya untuk sekolah yang sudah masuk; tidak bisa dibuka dari USL-00 (K3).
 
 ## 7. Aturan & teks khusus fitur
 
@@ -576,9 +588,22 @@ Isi kartu "Profil Sekolah Lengkap" dan tabel kondisi ruang dari beranda sekarang
 |---|---|---|
 | Tanah bisa dipakai menu pembangunan | Sertifikat sudah diunggah (`hasSertifikat`) | [ada] |
 | Menu pembangunan tersimpan | Jenis pembangunan · tanah bersertifikat · bangunan Dapodik (jenis 2 dan 3) | [ada] |
-| Menu rehabilitasi tersimpan | Ruang Dapodik · Form Evaluasi Tingkat Kerusakan · minimal 1 foto ber-GPS (6 dianjurkan) | [ada] |
+| Menu rehabilitasi tersimpan | Ruang Dapodik · Form Evaluasi Tingkat Kerusakan · **6 foto ber-GPS, satu per sisi** | [ubah] K2; sekarang minimal 1 |
 | Usulan bisa dikirim | Tahap sekolah = tahap aktif · tidak ada revisi terbuka · server menerima | [ada] |
 | Usulan bisa dikirim, tambahan desain | Semua menu `hasUpload` · tidak ada galat validasi | (≈) memindahkan penolakan server ke depan |
+
+Sisi foto ruang (K2). Nomor mengikuti `fotoKe` yang sudah ada, sehingga tidak perlu kolom baru:
+
+| `fotoKe` | Sisi | Petunjuk di layar |
+|---|---|---|
+| 1 | Depan | Dinding tempat papan tulis atau sisi depan ruang. |
+| 2 | Belakang | Dinding di seberang sisi depan. |
+| 3 | Kiri | Dinding kiri, dilihat dari pintu masuk. |
+| 4 | Kanan | Dinding kanan, dilihat dari pintu masuk. |
+| 5 | Plafon | Plafon atau atap di atas ruang. |
+| 6 | Lantai | Lantai ruang. |
+
+Nama dan petunjuk sisi adalah usulan desain (≈). Untuk ruang tanpa papan tulis, "depan" berarti dinding yang berhadapan dengan pintu masuk.
 
 ### 7.2 Validasi isian
 
@@ -593,7 +618,7 @@ Isi kartu "Profil Sekolah Lengkap" dan tabel kondisi ruang dari beranda sekarang
 | Bangunan Dapodik | wajib untuk jenis 2 dan 3 | Pilih bangunan |
 | Ruang | wajib | Pilih ruang terlebih dahulu |
 | Form Evaluasi Tingkat Kerusakan | PDF (≈ batas ukuran belum ada di kode; usul 5 MB) | Form Evaluasi Tingkat Kerusakan wajib diunggah untuk ruang ini. / Hanya berkas PDF. |
-| Foto ruang | JPG/PNG, ≤ 5 MB, koordinat GPS di EXIF, minimal 1 | Minimal harus ada 1 foto. / {nama}: foto tidak memiliki koordinat GPS. |
+| Foto ruang | JPG/PNG, ≤ 5 MB, koordinat GPS di EXIF, **enam sisi wajib** | Foto belum lengkap. Belum ada: {daftar sisi}. / {nama}: foto tidak memiliki koordinat GPS. |
 
 Pesan mengikuti teks yang berjalan, dirapikan ejaannya. Validasi berkas berjalan saat berkas dipilih, sebelum unggah. Galat tampil di dekat kolomnya dan di ringkasan galat di atas formulir; sekarang semuanya berupa toast yang hilang sendiri.
 
@@ -603,9 +628,8 @@ Isian bisa diubah hanya bila `flagSekolah = SudahTerpilih` dan menu tidak `hasLo
 
 | Kode kunci | Kapan | Kalimat |
 |---|---|---|
-| `USULAN_TERKIRIM` | terkirim, tanpa revisi | Data sudah dikirim dan menunggu verifikasi. |
+| `USULAN_TERKIRIM` | terkirim (termasuk flag `SudahPengurutan`), tanpa revisi | Data sudah dikirim dan menunggu verifikasi. |
 | `TAHAP_BERBEDA` | tahap sekolah ≠ tahap aktif | Sekolah Anda sudah masuk usulan tahap {n}. Tahap yang sedang dibuka adalah tahap {m}. |
-| `SUDAH_PEMERINGKATAN` | `SudahPengurutan` | Data sudah masuk proses pemeringkatan. |
 | `SUDAH_DIREVISI` | revisi sudah disimpan | Revisi sudah disimpan. Data ini terkunci. |
 | `TENGGAT_REVISI_LEWAT` | lewat `deadlineRevisi` | Batas revisi {tanggal} sudah lewat. Hubungi {nama dinas}. |
 
@@ -618,9 +642,8 @@ Cap usulan di beranda dan USL-08, diturunkan dari data yang ada:
 | Keadaan data | Cap | Kalimat di beranda | Token |
 |---|---|---|---|
 | `SudahTerpilih`, belum terkirim | Belum dikirim | Sekolah Anda masuk calon penerima revitalisasi. Lengkapi dokumen berikut. (tahap 1: "Sekolah Anda sudah diusulkan dinas pendidikan. Lengkapi dokumen berikut.") | `status/neutral` |
-| Terkirim, verval berjalan | Verifikasi dinas / Verifikasi pusat | Data sudah dikirim dan menunggu verifikasi. | `status/info` |
+| Terkirim (`urutan > 0` atau `SudahPengurutan`), verval berjalan | Verifikasi dinas / Verifikasi pusat | Data sudah dikirim dan menunggu verifikasi. | `status/info` |
 | Ada revisi | Perlu revisi | {n} menu perlu direvisi sebelum {tenggat terdekat}. | `status/warning` |
-| `SudahPengurutan` | Pemeringkatan | Data sudah masuk proses pemeringkatan dan tidak bisa diubah. | `status/info` |
 | `SudahApproved` | Disetujui | Sekolah Anda disetujui Direktorat Teknis. | `status/success` |
 | Tahap berbeda | Terkunci | Sekolah Anda sudah masuk usulan tahap {n}. | `status/neutral` |
 
@@ -643,14 +666,15 @@ Cap menu:
 
 | Layar | Endpoint yang sudah ada |
 |---|---|
-| USL-00, USL-01, USL-10 | `GET /api/sso?code=`, `GET /api/config/tahap`, `GET /api/sekolah`, `GET /api/sekolah/validation/errors`, `GET /api/sekolah/revisi`, `GET /api/sekolah/bangunan`, `GET /api/sekolah/ruang` |
+| USL-00 | `GET /api/sso?code=` (jawaban galat; perlu kode dan data sekolah, §9 butir 3) |
+| USL-01, USL-10 | `GET /api/config/tahap`, `GET /api/sekolah`, `GET /api/sekolah/validation/errors`, `GET /api/sekolah/revisi`, `GET /api/sekolah/bangunan`, `GET /api/sekolah/ruang` |
 | USL-02 | `GET /api/sekolah/tanah`, `PUT /api/sekolah/tanah` (form-data), `GET`/`POST`/`DELETE /api/sekolah/tanah/{id}/foto` |
 | USL-03, USL-08 | `GET /api/sekolah/perencanaan` |
 | USL-04 | `GET`/`PUT /api/sekolah/pembangunan/{id}`, `GET /api/sekolah/tanah/sertifikat`, `GET /api/sekolah/bangunan` |
 | USL-05, USL-06 | `GET`/`PUT /api/sekolah/rehab/{id}`, `POST /api/sekolah/rehab/{id}/upload`, `POST /api/sekolah/rehab/{id}/image?fotoKe=`, `DELETE /api/sekolah/rehab/{id}/image/{fotoId}`, `GET /api/sekolah/ruang` |
 | USL-07 | `POST /api/sekolah/submit` |
 
-Daftar ini dibaca dari `services/sekolahApi.ts`. Tidak ada layar di file ini yang butuh endpoint baru; tambahan yang diminta dari BE didaftar di §9 butir 5.
+Daftar ini dibaca dari `services/sekolahApi.ts`. Tidak ada layar di file ini yang butuh endpoint baru. Perubahan perilaku yang diminta dari BE didaftar di §9 butir 3.
 
 ### 7.6 Nada teks
 
@@ -676,7 +700,7 @@ Nilai di bawah sama dengan `00-fondasi.md` §9 (v0.2). **Bila ada perbedaan, fon
 | `border/strong` | `#585e67` | Tepi input, radio, kotak foto kosong (garis putus) |
 | `focus/ring` | `#01426a`, 3 px, jarak putih 2 px | Semua elemen yang bisa difokus |
 | `status/neutral` | latar `#f7f7f7`, garis `#585e67` | Cap Belum diisi, Belum dikirim, Belum bersertifikat, Terkunci |
-| `status/info` | latar `#ebf3f9`, garis `#01426a` | Cap Tersimpan, Sedang diperiksa, Verifikasi dinas/pusat, Pemeringkatan; banner terkunci |
+| `status/info` | latar `#ebf3f9`, garis `#01426a` | Cap Tersimpan, Sedang diperiksa, Verifikasi dinas/pusat; banner terkunci |
 | `status/warning` | latar `#fff0b2`, garis `#585e67` | Cap Perlu revisi; banner mode revisi; jarak tanah tidak valid; galat validasi menu |
 | `status/success` | latar `#d6eac7`, garis `#447a1f` | Cap Terverifikasi, Siap, Disetujui, Lengkap (tanah) |
 | `status/danger` | latar `#fbc6c6`, garis `#e31f26` | Cap Ditolak; banner galat |
@@ -754,15 +778,15 @@ Luas dan jarak memakai angka tabular dan satuan dengan spasi (`3.500 m²`, `1,2 
 
 | State | Tampilan |
 |---|---|
-| Kosong | Latar `bg/subtle`, garis putus `border/strong`, ikon kamera 24 px, "Foto {n}" + "Ambil" |
+| Kosong | Latar `bg/subtle`, garis putus `border/strong`, ikon kamera 24 px, nomor dan nama sisi + "Ambil" |
 | Fokus | `focus/ring` |
 | Mengunggah | Pratinjau diredupkan, teks "Mengunggah 62%", `aria-live="polite"` tiap 25% |
-| Terisi | Pratinjau, "Foto {n}", koordinat `type/mono` |
+| Terisi | Pratinjau, nomor dan nama sisi, koordinat `type/mono` |
 | Tanpa GPS (hanya foto lahan) | Pratinjau + cap `status/warning` "Tanpa GPS" |
 | Gagal | Garis 2 px `#e31f26`, ikon galat, pesan `text/primary` di bawah kotak, Coba lagi |
 | Terkunci | Pratinjau, tanpa aksi ubah; ketuk tetap membuka pratinjau besar |
 
-Tiap kotak adalah `<button>` dengan nama aksesibel lengkap, mis. "Foto 5, belum ada, ambil foto" atau "Foto 1, lihat".
+Tiap kotak adalah `<button>` dengan nama aksesibel lengkap, mis. "Sisi 5, Plafon, belum ada foto, ambil foto" atau "Sisi 1, Depan, lihat foto". Kotak foto lahan (USL-02) tidak bernama sisi dan tetap bernomor.
 
 **Unggah berkas** (`FileUpload` fondasi)
 
@@ -801,29 +825,37 @@ Usulan untuk dipindah ke fondasi bila disetujui:
 
 | Usulan | Isi | Catatan |
 |---|---|---|
-| `PhotoSlot` / `PhotoSlotGroup` | Kotak foto bernomor dengan state §8.5 | Membungkus PhotoCapture. Bisa dipakai lagi di laporan berkala (S-09). |
+| `PhotoSlot` / `PhotoSlotGroup` | Kotak foto bernomor, bisa diberi nama dan petunjuk per kotak, dengan state §8.5 | Membungkus PhotoCapture. Bisa dipakai lagi di laporan berkala (S-09). |
 | `ReviewTrack` | Garis tahap pemeriksaan berurutan | Dipakai juga untuk adendum dan LPJ. |
 | `DapodikField` | Nilai baca saja + keterangan "dari Dapodik" | Menyeragamkan data yang tidak bisa diubah di Revit. |
 | `MapPointPicker` | Peta satu penanda + kolom lintang/bujur | Pemilih peta sudah ada di kode; yang ditambah kolom ketik. |
-| Cap "Tersimpan", "Belum diisi", "Perlu revisi", "Pemeringkatan" | Tambahan untuk §8.1 dan §8.6 fondasi | — |
+| Cap "Tersimpan", "Belum diisi", "Perlu revisi" | Tambahan untuk §8.1 dan §8.6 fondasi | — |
 | Kode kunci §7.3 | Tambahan untuk §8.4 fondasi | — |
 | Tahap "Pengusulan" di kartu tahap | Tahap sebelum Persiapan | Fondasi §8.6 belum punya cap untuk fase A. |
 | Layar `USL-00` – `USL-10` | Tambahan untuk screen inventory §7 fondasi | — |
 
 ## 9. Pertanyaan terbuka
 
-1. **Longlist = peran `sekolahpilih`?** Desain ini menganggap "masuk longlist" sama dengan PeranId `93001901` dan `flagSekolah` salah satu dari empat nilai. Benarkah, atau longlist adalah daftar lain?
-2. **Sekolah di luar longlist:** sekarang tetap bisa masuk dan melihat beranda baca saja. Cukup USL-00 + profil sekolah, atau ada yang perlu tetap bisa mereka lihat?
-3. **Enam sisi foto:** apakah tiap nomor foto punya nama sisi (Depan, Belakang, Kiri, Kanan, Plafon, Lantai)? Dan apakah enam foto diwajibkan? Sekarang minimal 1.
-4. **Lima status tanah** (Milik, Hak Guna Pakai, Sewa, Hibah, Bukan Milik): apakah "Sewa" dan "Bukan Milik" boleh dipakai untuk pembangunan asalkan ada sertifikat? Dokumen apa yang diunggah untuk "Hibah" yang belum bersertifikat?
-5. **Tambahan yang diminta dari BE:** (a) kode kunci per menu (§7.3); (b) ID menu pada tiap kalimat di `validation/errors`; (c) siapa yang menolak dan alasannya untuk status `Tolak`; (d) tanggal kirim usulan; (e) `PeranId` atau flag yang cukup untuk USL-00 tanpa memuat beranda.
+Tiga pertanyaan v0.2 sudah dijawab (§2.3): longlist sama dengan peran `sekolahpilih` tanpa perangkingan dinas; enam foto wajib dan bernama sisi; sekolah di luar longlist ditolak saat masuk.
+
+1. **Nama dan petunjuk enam sisi** (§7.1): apakah Depan, Belakang, Kiri, Kanan, Plafon, Lantai sudah sesuai juknis, atau direktorat punya daftar sendiri?
+2. **Peran dinas sesudah perangkingan dihapus:** desain ini tetap menampilkan "Verifikasi dinas" karena `hasVervalDinas` masih ada. Apakah dinas masih memverifikasi, atau usulan langsung ke pusat? Bila langsung, langkah dan kolom Dinas di USL-08 dihapus.
+3. **Perubahan yang diminta dari BE:**
+   (a) `GET /api/sso` menolak sekolah di luar longlist tanpa memberi token, dengan kode galat, nama sekolah, NPSN, dan nama dinas (K3);
+   (b) simpan rehabilitasi dan kirim usulan menolak bila foto kurang dari enam (K2);
+   (c) kode kunci per menu (§7.3);
+   (d) ID menu pada tiap kalimat di `validation/errors`;
+   (e) siapa yang menolak dan alasannya untuk status `Tolak`;
+   (f) tanggal kirim usulan.
+4. **Menu rehabilitasi yang sudah tersimpan dengan kurang dari enam foto** sebelum aturan K2 berlaku: dibiarkan, atau kembali berstatus belum lengkap? Usul: kembali belum lengkap selama usulan belum dikirim; yang sudah terkirim dibiarkan.
+5. **Lima status tanah** (Milik, Hak Guna Pakai, Sewa, Hibah, Bukan Milik): apakah "Sewa" dan "Bukan Milik" boleh dipakai untuk pembangunan asalkan ada sertifikat? Dokumen apa yang diunggah untuk "Hibah" yang belum bersertifikat?
 6. **Jarak tanah** (`validJarak`): berapa batasnya, dan apakah BE menolak simpan atau hanya menandai?
 7. **Update data dari Dapodik:** apakah akan ada endpoint tarik ulang? Bila ya, tombolnya kembali ke USL-02 dan USL-05.
 8. **Batalkan kirim:** apakah sekolah boleh menarik kembali usulan yang sudah dikirim sebelum diverifikasi?
-9. **Tenggat kirim:** kode tidak punya tanggal tutup pengusulan, hanya tahap. Apakah ada tanggal yang perlu ditampilkan?
-10. **Revisi sekali simpan:** bila sekolah salah lagi saat revisi, siapa yang membuka kunci? (fondasi A-03 "Buka kunci" baru untuk fase pelaksanaan)
-11. **Revisi data tanah:** permintaan revisi di kode menunjuk rincian menu. Apakah tanah bisa diminta direvisi sendiri?
-12. **Kode galat fitur 01.** AUTH-04 punya `SSO_SEKOLAH_TIDAK_TERDAFTAR`; apakah itu digabung dengan USL-00 atau tetap terpisah (sekolah tidak ada di Revit sama sekali)?
+9. **Kode galat fitur 01.** AUTH-04 punya `SSO_SEKOLAH_TIDAK_TERDAFTAR` ("belum terdaftar di Revit untuk tahun program"). Usul: diganti `SSO_TIDAK_MASUK_LONGLIST` dengan teks USL-00, supaya hanya ada satu halaman untuk kasus ini. Fitur 01 belum diubah.
+10. **Tenggat kirim:** kode tidak punya tanggal tutup pengusulan, hanya tahap. Apakah ada tanggal yang perlu ditampilkan?
+11. **Revisi sekali simpan:** bila sekolah salah lagi saat revisi, siapa yang membuka kunci? (fondasi A-03 "Buka kunci" baru untuk fase pelaksanaan)
+12. **Revisi data tanah:** permintaan revisi di kode menunjuk rincian menu. Apakah tanah bisa diminta direvisi sendiri?
 13. **Kepala lembaga PAUD/Kesetaraan:** label "sekolah" menjadi "lembaga" (fondasi §16 butir 6); apakah daftar ruang dan bangunan mereka tersedia dengan bentuk yang sama?
 
 ## 10. Tugas uji pengguna
@@ -835,11 +867,11 @@ Prototipe klik, diuji di ponsel Android. 5 kepala sekolah per putaran dari minim
 | 1 | "Sekolah Anda diminta dinas melengkapi usulan di Revit. Cari tahu apa saja yang harus Anda isi." | Memahami beranda dan urutan tanah → menu → kirim | Menyebut tiga langkah; waktu; SEQ 1–7 |
 | 2 | "Lengkapi data Tanah/Lahan 2 dengan sertifikat ini." (satu kali dengan berkas 8 MB) | Ubah, status tanah, unggah, pesan ukuran | Berhasil; jumlah galat; memahami pesan |
 | 3 | "Ruang UKS akan dibangun di lahan kosong sebelah kantor. Isi menunya." | Jenis pembangunan, reaksi terhadap tanah yang belum bisa dipilih | Berhasil tanpa bantuan; salah pilih jenis |
-| 4 | "Ambil foto ruang perpustakaan untuk usulan rehabilitasi." | Enam kotak, izin lokasi, ambil ulang | Jumlah foto ditolak; waktu per foto; jumlah foto saat simpan |
+| 4 | "Ambil foto ruang perpustakaan untuk usulan rehabilitasi." | Enam sisi bernama, petunjuk sisi, izin lokasi, ambil ulang | Sisi yang salah difoto; jumlah foto ditolak; waktu sampai enam sisi lengkap |
 | 5 | "Kirim usulan Anda." lalu "Apakah dinas sudah bisa melihat usulan Anda?" (ditanyakan sebelum dan sesudah kirim) | Beda tersimpan dan dikirim | Jawaban benar di kedua titik |
 | 6 | "Ada menu yang diminta direvisi. Cari tahu yang mana, mengapa, dan perbaiki." | USL-08, USL-09, pemahaman "terkunci permanen" | Menemukan alasan; menyebut akibat simpan revisi |
 
-Tambahan satu sesi singkat untuk USL-00 dengan 3 kepala sekolah: "Apa arti halaman ini, dan apa yang akan Anda lakukan?"
+Tambahan satu sesi singkat untuk USL-00 dengan 3 kepala sekolah: "Apa arti halaman ini, dan apa yang akan Anda lakukan?" Yang diamati: apakah mereka mengira akun SSO-nya rusak.
 
 Temuan dicatat dengan keparahan Kritis/Mayor/Minor/Kosmetik dan ID layar. Etika dan persetujuan mengikuti fondasi §14.
 
@@ -849,8 +881,9 @@ Temuan dicatat dengan keparahan Kritis/Mayor/Minor/Kosmetik dan ID layar. Etika 
 |---|---|
 | Sepuluh butir permintaan terpetakan ke layar (§1, §5) | ✔ |
 | Alur berjalan di `revit-fe-react` dibaca dan dicatat (§2.2); tiap layar menyebut asalnya (§5) | ✔, hanya FE; `revit-be` belum dibaca |
-| Aturan yang berjalan dipertahankan: PeranId, `flagSekolah`, tahap, 5 status tanah, 3 jenis pembangunan, ruang Dapodik, Form Evaluasi PDF, foto ber-GPS min. 1, simpan dengan konfirmasi, kirim sekali, revisi sekali simpan | ✔ |
-| Tidak ada layar yang butuh endpoint baru; tambahan BE didaftar sebagai pertanyaan (§7.5, §9 butir 5) | ✔ |
+| Aturan yang berjalan dipertahankan: PeranId, `flagSekolah`, tahap, 5 status tanah, 3 jenis pembangunan, ruang Dapodik, Form Evaluasi PDF, foto ber-GPS, simpan dengan konfirmasi, kirim sekali, revisi sekali simpan | ✔ |
+| Tiga keputusan 7 Des 2026 diterapkan: tanpa pemeringkatan, enam foto wajib bernama sisi, ditolak saat masuk (§2.3) | ✔ |
+| Tidak ada layar yang butuh endpoint baru; perubahan perilaku BE didaftar (§7.5, §9 butir 3) | ✔ |
 | Flow punya jalur gagal: tidak masuk longlist, tahap berbeda, gagal memuat, izin lokasi ditolak, lokasi gagal, foto tanpa GPS, unggah gagal, kirim ditolak server, tenggat revisi lewat (§4) | ✔ |
 | Semua layar punya state memuat, kosong, galat, sukses, terkunci (§5) | ✔ |
 | Satu tombol utama per layar | ✔ |

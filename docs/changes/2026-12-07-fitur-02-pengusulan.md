@@ -1,7 +1,7 @@
 # Desain fitur 02: pengusulan oleh sekolah
 
 Tanggal: 2026-12-07
-Status: selesai untuk dokumen (v0.2, lihat bagian pembaruan di bawah); mockup high-fi, prototipe, dan pembaruan fondasi belum dikerjakan
+Status: selesai untuk dokumen (v0.3, lihat dua bagian pembaruan di bawah); mockup high-fi, prototipe, dan pembaruan fondasi belum dikerjakan
 Lingkup: `design/fitur-02-pengusulan.md` (baru), `README.md`
 Branch: `docs/fitur-02-pengusulan` (dibuat dari `docs/fondasi-auro-alaska`, karena fondasi v0.2 belum masuk `main`)
 
@@ -77,10 +77,29 @@ Empat temuan di kode yang bukan bagian desain dicatat di §2.2 untuk tim FE dan 
 
 Batasan: `revit-be` tidak dibaca, dan aplikasi tidak dijalankan; semua aturan diturunkan dari kode FE. Halaman dinas dan direktorat untuk verval tidak dibaca.
 
+## Pembaruan v0.3: tiga keputusan pemilik produk
+
+Tiga pertanyaan terbuka v0.2 dijawab pada 7 Des 2026 dan diterapkan di file fitur (§2.3 di sana).
+
+| Keputusan | Sebelum (v0.2, mengikuti kode) | Sesudah (v0.3) |
+|---|---|---|
+| Longlist sama dengan peran `sekolahpilih`; tidak ada perangkingan oleh dinas | Lima langkah verval termasuk "Pemeringkatan"; cap dan kode kunci untuk `SudahPengurutan` | Empat langkah: dikirim, verifikasi dinas, verifikasi pusat, persetujuan Direktorat Teknis. `SudahPengurutan` diperlakukan sebagai "terkirim". Cap "Pemeringkatan" dan kode `SUDAH_PEMERINGKATAN` dihapus. |
+| Enam foto ruang wajib dan diberi keterangan sisi | Minimal 1 foto, enam dianjurkan, kotak berlabel Foto 1–6 | Enam sisi wajib: Depan, Belakang, Kiri, Kanan, Plafon, Lantai (dipetakan ke `fotoKe` 1–6), masing-masing dengan petunjuk. Simpan ditolak bila ada sisi kosong, dengan daftar sisi yang kurang. |
+| Sekolah di luar longlist ditolak saat masuk | USL-00 sebagai halaman penjelasan sesudah masuk, dengan tautan ke profil sekolah | USL-00 menjadi halaman penolakan di sisi halaman masuk: tanpa sesi, tanpa profil, tombol kembali ke halaman masuk. |
+
+Dua hal yang saya putuskan sendiri saat menerapkan dan perlu dikonfirmasi:
+
+- Nama dan petunjuk enam sisi adalah usulan desain; keputusan hanya menyebut "diberi informasi sisi" (§9 butir 1 file fitur).
+- "Verifikasi dinas" tetap ditampilkan. Keputusan menghapus perangkingan oleh dinas, dan saya menafsirkan verifikasi dinas tetap ada karena kolom `hasVervalDinas` masih dikirim (§9 butir 2).
+
+Ketiga keputusan mengubah perilaku yang berjalan, jadi butuh perubahan di `revit-be` dan `revit-fe-react`: `GET /api/sso` menolak sekolah di luar longlist tanpa token, dan simpan rehabilitasi menolak bila foto kurang dari enam. Keduanya didaftar di §9 butir 3 file fitur dan **belum dikerjakan**.
+
+Fitur 01 tidak diubah. Kode `SSO_SEKOLAH_TIDAK_TERDAFTAR` di AUTH-04 sekarang tumpang tindih dengan USL-00 (§9 butir 9).
+
 ## Tindak lanjut
 
-1. Jawab pertanyaan terbuka §9 file fitur, terutama: apakah longlist sama dengan peran `sekolahpilih`, apakah enam foto diwajibkan dan bernama sisi, dan tambahan data yang diminta dari BE (butir 5).
-2. Selaraskan USL-00 dengan AUTH-04 di fitur 01 (§9 butir 12).
+1. Jawab pertanyaan terbuka §9 file fitur, terutama: nama enam sisi (butir 1), apakah dinas masih memverifikasi (butir 2), dan perubahan yang diminta dari BE (butir 3).
+2. Selaraskan USL-00 dengan AUTH-04 di fitur 01 (§9 butir 9).
 3. Setelah disetujui, pindahkan usulan §8.9 ke fondasi (§7, §8.1, §8.4, §8.6, §9.6).
 4. Mockup high-fi untuk USL-01, USL-05, USL-06, USL-08 di ponsel.
 
