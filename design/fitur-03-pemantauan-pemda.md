@@ -74,6 +74,7 @@ Juknis tahun program 2027 belum ditemukan. `revit-be` tidak dibaca dan aplikasin
 | K8 (8 Des 2026) | Istilah mengikuti yang sudah ada di aplikasi, supaya cocok dengan BE. | Keterangan kartu Total Sekolah kembali "Sekolah diusulkan" (teks dan arti `statistics.totalSekolah` sekarang). "Sekolah sasaran" tidak dipakai. | Tidak ada. |
 | K9 (8 Des 2026) | Sekolah disebut "Tertinggal" bila 7 hari tanpa unggahan. Sementara, sampai ada tenggat resmi. | Cap "Tertinggal" di panel Sekolah yang Perlu Ditindaklanjuti. | Ambang disimpan sebagai satu konstanta atau konfigurasi, supaya mudah diganti. |
 | K10 (8 Des 2026) | Istilah verifikasi diseragamkan. Dipakai **"Verval Pusat"**: istilah yang sudah tampil di Monitoring Berkas dan halaman sekolah, dan sama dengan nama data `hasVervalPusat`. | Kolom tingkat sekolah di PMD-02 bernama "Verval Pusat"; di beranda "Status persetujuan direktorat" menjadi "Status verval pusat"; keterangan revisi "Pusat meminta revisi {n} menu". | Teks beranda diganti. |
+| K15 (8 Des 2026, dari fitur 04) | Menu yang lewat tenggat revisi tanpa unggah ulang terkunci dan otomatis ditolak. Di PMD-03: banner revisi menyebut akibatnya; keadaan baru dengan cap "1 Menu Ditolak", banner galat, dan baris "Ditolak · lewat tenggat" (mockup `PMD-03b`). Dinas tetap hanya membaca. | | |
 
 K4 menegaskan K1 fitur 02 (sekolah tidak diperingkat dinas) dan melangkah lebih jauh: dinas juga tidak memilih sekolah.
 
@@ -126,7 +127,7 @@ State "gagal memuat" dan "memuat" untuk Monitoring Berkas belum ada di kode kare
 |---|---|---|---|
 | PMD-01 | Beranda | `/dinas/beranda` | memuat (skeleton), gagal memuat, tidak ada data, isi; per jenjang kosong; tidak ada sekolah yang perlu ditindaklanjuti; log aktivitas kosong |
 | PMD-02 | Monitoring Berkas | `/dinas/monitoring-berkas` | isi dengan semua baris tertutup, satu atau lebih baris terbuka, sekolah tanpa menu, filter tanpa hasil; (≈) memuat, gagal memuat |
-| PMD-03 | Detail sekolah | `/dinas/perencanaan/:id` | memuat, data tidak ada, isi; dengan/tanpa banner revisi; baris menu biasa, perlu revisi, galat; filter tanpa hasil |
+| PMD-03 | Detail sekolah | `/dinas/perencanaan/:id` | memuat, data tidak ada, isi; dengan/tanpa banner revisi; baris menu biasa, perlu revisi, galat; filter tanpa hasil, ditolak karena lewat tenggat (K15) |
 | PMD-04 | Detail Rehabilitasi | `/dinas/perencanaan/rehab/:id` | memuat, data tidak ada, isi; dengan/tanpa Form PUPR; penampil foto |
 | PMD-05 | Detail Pembangunan | `/dinas/perencanaan/pembangunan/:id` | memuat, data tidak ada, isi; dengan/tanpa Informasi Bangunan; penampil foto |
 

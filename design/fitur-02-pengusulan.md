@@ -84,6 +84,7 @@ Tiga hal ini diputuskan langsung dan menjadi **satu-satunya** perubahan perilaku
 | K1 | Longlist sama dengan peran `sekolahpilih`. Kali ini sekolah tidak melalui perangkingan oleh dinas. | Tidak ada tampilan "pemeringkatan". Dua kalimat yang menyebutnya diganti (§7.2). Susunan halaman tidak berubah. | `SudahPengurutan`, bila masih dikirim BE, ditampilkan sebagai "sudah dikirim". |
 | K2 | Foto ruang wajib enam dan diberi informasi sisi. | Galeri foto di Detail Rehab tetap di tempatnya; tiap foto diberi nama sisi, dan ada daftar sisi yang belum ada (§6.5). | Aturan "minimal 1, kurang dari 6 diberi peringatan" menjadi "wajib 6". Perlu validasi yang sama di BE. |
 | K3 | Sekolah di luar longlist ditolak saat login. | Halaman penolakan di sisi halaman masuk (§6.6). | `GET /api/sso` tidak memberi token dan mengembalikan kode galat. |
+| K15 (8 Des 2026, dari fitur 04) | Menu yang lewat tenggat revisi tanpa unggah ulang terkunci dan otomatis ditolak. | Kartu "Permintaan Revisi Data" (USL-01) dan banner "Informasi Revisi Data" (USL-02) menyebut akibatnya; tenggat di kartu menjadi cap dengan jam dan sisa hari; keadaan baru tabel menu: baris "Ditolak · lewat tenggat" dengan banner galat (mockup `USL-02c`). Halaman detail menu itu tampil terkunci seperti "Data Terkunci". | Server yang menolak; FE hanya menampilkan. Perlu penanda sebab di data menu (fitur 04 §6.4a). |
 
 ## 3. Keputusan desain (dan alasannya)
 
@@ -130,7 +131,7 @@ flowchart TD
 |---|---|---|---|
 | USL-00 | Ditolak: sekolah tidak masuk longlist | sisi `/login` (K3) | tidak masuk longlist |
 | USL-01 | Beranda | `/sekolahpilih/beranda` | memuat (skeleton), gagal memuat, data terkunci (tahap), informasi per `flagSekolah`, data telah dikirim, ada permintaan revisi, ada galat validasi |
-| USL-02 | Kelengkapan Dokumen | `/sekolahpilih/dokumen` | memuat, gagal memuat + Coba Lagi; ringkasan terbuka/tertutup (ponsel); tanah: lihat, ubah, menyimpan, mengunggah foto, GPS tidak aktif; tabel: filter tanpa hasil, tidak ada data, baris bisa direvisi; submit: belum, sudah dikirim, tidak tampil |
+| USL-02 | Kelengkapan Dokumen | `/sekolahpilih/dokumen` | memuat, gagal memuat + Coba Lagi; ringkasan terbuka/tertutup (ponsel); tanah: lihat, ubah, menyimpan, mengunggah foto, GPS tidak aktif; tabel: filter tanpa hasil, tidak ada data, baris bisa direvisi; submit: belum, sudah dikirim, tidak tampil; satu menu ditolak karena lewat tenggat (K15) |
 | USL-03 | Detail Pembangunan | `/sekolahpilih/dokumen/pembangunan/:id` | memuat, data belum tersedia, isi, belum ada tanah bersertifikat, menyimpan, data terkunci, mode revisi |
 | USL-04 | Detail Rehab | `/sekolahpilih/dokumen/rehab/:id` | memuat, memuat data ruang, belum pilih ruang, Form Evaluasi belum/sudah, foto 0–6, GPS tidak aktif, mengunggah, foto ditolak, data terkunci, mode revisi |
 | USL-05 | Dialog | di atas USL-02/03/04 | Konfirmasi Pengiriman Data; Konfirmasi Penyimpanan; Revisi Berhasil Disimpan; Konfirmasi Hapus Foto; pemilih peta; penampil foto; penampil PDF |

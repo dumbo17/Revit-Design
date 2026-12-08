@@ -1,6 +1,6 @@
 # Fitur 04: Verifikasi dan Rekap oleh Direktorat (tahap Pengusulan)
 
-> **Status:** draf desain v0.2 (2026-12-08) · **Fondasi:** `00-fondasi.md` v0.2 · **Rujukan PRD:** §8.1 fase A (A3 verifikasi + revisi), §9 baris Direktorat, §13 monitoring · **Dasar:** `revit-fe-react` commit `96cf4a7`, peran `admin` (Admin Direktorat) dan `teknis`
+> **Status:** draf desain v0.3 (2026-12-08) · **Fondasi:** `00-fondasi.md` v0.2 · **Rujukan PRD:** §8.1 fase A (A3 verifikasi + revisi), §9 baris Direktorat, §13 monitoring · **Dasar:** `revit-fe-react` commit `96cf4a7`, peran `admin` (Admin Direktorat) dan `teknis`
 >
 > **Aturan file ini:** halaman yang sudah ada di `revit-fe-react` dipertahankan tata letak, isi, dan alurnya; yang diubah tampilannya. **Yang ditambah** hanya yang diminta pemilik produk pada 8 Des 2026 (K11–K17, §2.3) dan ditandai **baru** di tiap tabel.
 >
@@ -128,9 +128,11 @@ flowchart TD
 | DIR-01 | Beranda | `/admin/beranda` | memuat, gagal memuat, isi; hasil cari sekolah (ada, tidak ditemukan); tidak ada revisi yang jatuh tempo |
 | DIR-02 | Verifikasi | `/admin/verifikasi` | tahap belum dipilih; wilayah belum dipilih; memuat; isi; tanpa hasil |
 | DIR-03 | Verifikasi sekolah | `/admin/verifikasi/:id` | memuat; isi; menu: belum dinilai, Disetujui, Ditolak + catatan, Ditolak · lewat tenggat (K15), Dalam Revisi, Belum Upload; sesudah disimpan (terkunci); "Sekolah Tidak Layak" (teks aplikasi, §9 butir 8) |
+| DIR-03a | Dialog Setujui | — | konfirmasi, memproses |
 | DIR-03b | Dialog Tolak | — | kosong, galat alasan kosong, memproses |
 | DIR-03c | Dialog Catatan Revisi | — | isian kosong, terisi, menyimpan; riwayat memuat, kosong, ada |
 | DIR-03d | Dialog Simpan Hasil Verifikasi | — | konfirmasi, memproses |
+| DIR-03e | Verifikasi sekolah, hasil tersimpan | `/admin/verifikasi/:id` | sekolah ditolak (digambar); sekolah disetujui: sama tanpa banner |
 | DIR-04 | Monitoring Pengusulan | `/admin/monitoring/pengusulan` | memuat, isi, provinsi terbuka, cari tanpa hasil |
 | DIR-05 | Monitoring Berkas | `/admin/monitoring/berkas` | memuat, isi, provinsi dan kabupaten terbuka, kosong ("Belum ada sekolah diusulkan") |
 | DIR-06 | Monitoring Verifikasi | `/admin/monitoring/verifikasi` | memuat, isi, provinsi terbuka, tersaring |
@@ -378,7 +380,7 @@ Yang dikirim ke server (≈, nama mengikuti BE): jenis rekap, format (`pdf`/`xls
 | Menu | — | "Rekap" di bawah Monitoring | K13 |
 | Tombol per menu | "Layak", "Tidak Layak" | "Setujui", "Tolak" | K17 |
 | Cap dan tombol ubah | "Layak", "Tidak Layak", "Layak/Tidak Layak - Klik untuk Ubah" | "Disetujui", "Ditolak", "Disetujui/Ditolak - Klik untuk Ubah" | K17 |
-| Dialog setuju | "Layak" / "Apakah menu … akan layak?" / "Ya, Layak" | "Setujui" / "Apakah menu … akan disetujui?" / "Ya, Setujui" | K17; tidak digambar, polanya sama dengan DIR-03b tanpa isian |
+| Dialog setuju | "Layak" / "Apakah menu … akan layak?" / "Ya, Layak" | "Setujui" / "Apakah menu … akan disetujui?" / "Ya, Setujui" | K17; DIR-03a |
 | DIR-03b | "Tidak Layak" / "Apakah menu … akan tidak layak?" / "Alasan Tidak Layak *" / "Ya, Tidak Layak" | "Tolak" / "Apakah menu … akan ditolak?" / "Alasan Penolakan *" / "Ya, Tolak" | K17 |
 | Catatan di kotak menu | "Catatan Tidak Layak:" | "Catatan Penolakan:" | K17 |
 | Toast hasil | "Menu … layak / tidak layak" | "Menu … disetujui / ditolak" (≈) | K17 |
@@ -388,6 +390,8 @@ Yang dikirim ke server (≈, nama mengikuti BE): jenis rekap, format (`pdf`/`xls
 | DIR-03 menu ditolak otomatis | — | cap "Ditolak · lewat tenggat"; catatan "Ditolak otomatis. Tenggat revisi ke-{n}, … lewat tanpa unggah ulang. Menu terkunci untuk sekolah." (≈) | K15 |
 | DIR-01 Tenggat Revisi Terdekat | — | "212 menu jatuh tempo dalam 2 hari. Menu yang lewat tenggat terkunci dan otomatis Ditolak" | K15 |
 | DIR-07c | — | kartu "Ditolak Otomatis"; pilihan saring "Ditolak otomatis (lewat tenggat)" | K15 |
+| DIR-03e banner | "Sekolah Tidak Layak" / "Alasan Penolakan:" | "Sekolah Ditolak" / "Alasan Penolakan:" | K17 |
+| DIR-03e sesudah disimpan | tombol ubah tetap tampil tetapi mati | teks "Terkunci" + ikon gembok menggantikan tombol ubah; cap "Sudah Verval · Ditolak" di kepala; "Hasil verifikasi sudah disimpan pada … Keputusan tiap item terkunci."; "Item ini belum diunggah dan tidak ikut dinilai." (≈) | Yang tidak bisa ditekan tidak berbentuk tombol |
 | DIR-08b, DIR-08c | — | "Menyiapkan berkas…", "Berkas gagal disiapkan", "Batalkan", "Ubah Pilihan", "Coba Lagi" | K16 |
 
 Teks lain tidak diubah, termasuk "Dashboard Teknis", "Verifikasi Teknis", "Sts Verval", "Deadline", "Refresh", "Reset Filter". Sesudah K17 tidak ada lagi "Layak/Tidak Layak" di layar peran ini; halaman sekolah dan dinas sudah memakai "Disetujui" (fitur 03 PMD-01).
@@ -521,11 +525,11 @@ Sama dengan fitur 02 §8.8, ditambah: diagram lingkaran, kartu bergradien hijau/
 5. **Dialog "Tambah Catatan"** ada di kode tetapi tidak menyimpan ke server. Dihapus, atau disambung sebagai catatan bebas per menu?
 6. **Alasan Penolakan berupa teks bebas.** Rekap "per sebab" baru mungkin bila verifikator memilih dari daftar sebab (lahan, sertifikat, foto, …) lalu menambah keterangan. Itu perubahan alur; tidak dimasukkan.
 7. **Rekap sekolah yang belum pernah login** menjelaskan sebagian "belum unggah". Datanya ada di sisi SSO Dapodik; bisa diambil?
-8. ~~"Disetujui/Ditolak" dan "Layak/Tidak Layak" diseragamkan?~~ **Dijawab K17: mengikuti BE, jadi "Disetujui/Ditolak".** Sisanya: "Sekolah Tidak Layak" (keadaan sesudah hasil disimpan dengan semua menu ditolak) dan halaman sekolah di fitur 02 perlu disisir dengan aturan yang sama.
+8. ~~"Disetujui/Ditolak" dan "Layak/Tidak Layak" diseragamkan?~~ **Dijawab K17: mengikuti BE, jadi "Disetujui/Ditolak".** "Sekolah Tidak Layak" menjadi "Sekolah Ditolak" (DIR-03e). Sisanya: aturan kapan sekolah berstatus ditolak (semua menu ditolak, atau cukup satu?) dan dari mana "Alasan Penolakan" tingkat sekolah diisi; kode hanya menampilkannya.
 9. **Tenggat revisi paling lama 7 hari** (dari kode). Masih berlaku? ~~Apa yang terjadi saat tenggat lewat?~~ **Dijawab K15: terkunci dan otomatis Ditolak.** Sisanya: bolehkah verifikator membuka kembali menu yang ditolak otomatis (digambar boleh, lewat "Klik untuk Ubah"), dan apakah sekolah diberi pengingat sebelum tenggat?
 10. **Peran `teknis` dan `ppk`** memakai halaman yang hampir sama. Dokumen tersendiri, atau cukup catatan beda menu?
 11. **Mode gelap**, **komponen Auro atau token saja**, **teks berbahasa Inggris** ("Export", "Refresh", "Deadline", "Reset Filter", "Sign Out"): sama dengan fitur 02 §9.
-12. **Sisi sekolah dan dinas untuk K15:** halaman unggah sekolah (fitur 02) perlu menampilkan tenggat, peringatan akibatnya, dan keadaan "Ditolak · lewat tenggat"; detail sekolah di dinas (fitur 03 PMD-03) perlu cap yang sama. Belum digambar.
+12. **Sisi sekolah dan dinas untuk K15:** halaman unggah sekolah (fitur 02) perlu menampilkan tenggat, peringatan akibatnya, dan keadaan "Ditolak · lewat tenggat"; detail sekolah di dinas (fitur 03 PMD-03) perlu cap yang sama. **Sudah digambar:** fitur 02 `USL-01`, `USL-02b`, `USL-02c`; fitur 03 `PMD-03`, `PMD-03b`. Sisanya: halaman detail menu sekolah (USL-03/04) dalam keadaan ditolak belum digambar; polanya "Data Terkunci".
 
 ## 10. Tugas uji pengguna
 
@@ -552,7 +556,7 @@ Sama dengan fitur 02 §8.8, ditambah: diagram lingkaran, kartu bergradien hijau/
 | K12: Setujui, Tolak + alasan, catatan, Revisi + tenggat, ubah keputusan, simpan hasil | ✔ |
 | K13: enam rekap; tiga digambar | ✔ sebagian: tab 4–6 belum digambar |
 | K14: dialog ekspor, tata letak PDF dan Excel | ✔ |
-| K15: menu ditolak otomatis, peringatan akibat, hitungan di rekap | ✔ di peran direktorat; sisi sekolah dan dinas belum (§9 butir 12) |
+| K15: menu ditolak otomatis, peringatan akibat, hitungan di rekap | ✔ direktorat, sekolah (tabel menu), dinas (detail sekolah) |
 | K16: state menyiapkan dan gagal | ✔ |
 | K17: "Disetujui/Ditolak", "Setujui/Tolak" di semua layar fitur ini | ✔ |
 | Semua state per layar | Sebagian: memuat dan gagal belum digambar untuk fitur ini |
@@ -565,4 +569,4 @@ Sama dengan fitur 02 §8.8, ditambah: diagram lingkaran, kartu bergradien hijau/
 | Data untuk bagian baru | Belum: lihat §6.2 dan §6.6 |
 | Layar ponsel | Belum: peran ini bekerja di laptop; tabel digulir mendatar seperti fitur 03 |
 | Mode gelap | Belum: menunggu fondasi |
-| Mockup high-fi | ✔ `mockup/src/fitur-04-pengusulan-direktorat/` (18 layar) |
+| Mockup high-fi | ✔ `mockup/src/fitur-04-pengusulan-direktorat/` (20 layar) |
