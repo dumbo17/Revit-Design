@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>DIR-03 Dialog Tidak Layak · alasan kosong, sesudah mencoba simpan</title>
+<title>DIR-08 Dialog Export · berkas gagal disiapkan</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -237,24 +237,18 @@ a:hover{color:#01426a}
 </style>
 </helmet>
 <div class="rv">
-<div class="tirai" style="min-height: 660px">
+<div class="tirai" style="min-height: 580px">
   <div class="dialog col g5" style="max-width: 640px" role="dialog" aria-modal="true" aria-labelledby="jd">
 
-    <h1 class="h2 st" id="jd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>Tidak Layak</h1>
-    <p>Apakah menu Rehabilitasi ruang kelas ke-2 akan tidak layak?</p>
-    <div class="sub col"><span class="h3">Rehabilitasi ruang kelas</span><span class="sm mut">Item #2 · SDN 2 Wonosari · NPSN 20312345</span></div>
-    <div class="fld">
-      <label class="lbl" for="alasan">Alasan Tidak Layak *</label>
-      <textarea class="txa inp galat" id="alasan" style="height: 112px" aria-invalid="true" aria-describedby="alasan-galat alasan-bantuan" placeholder="Masukkan alasan mengapa item ini tidak layak..."></textarea>
-      <p class="sm st" id="alasan-galat" role="alert" style="color: var(--action-danger)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"></path></svg><span style="color: var(--text-primary)">Alasan penolakan harus diisi</span></p>
-      <p class="sm mut" id="alasan-bantuan">Alasan ini dibaca sekolah dan dinas. Tulis apa yang tidak memenuhi syarat.</p>
-    </div>
-    <div class="row end g4 wrap"><a class="btn btn-s" href="fitur-04-pengusulan-direktorat__DIR-03-verifikasi-sekolah.dc.html">Batal</a><button class="btn btn-d" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>Ya, Tidak Layak</button></div>
+    <div class="col g1"><h1 class="h2 st" id="jd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"></path></svg>Export Rekap</h1><p class="mut">Sekolah Belum Unggah Berkas per Provinsi dan Kabupaten/Kota</p></div>
+    <div class="bn bn-e" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"></path></svg><div class="col"><span class="h3">Berkas gagal disiapkan</span><span class="sm">Server tidak menyelesaikan permintaan. Pilihan Anda masih tersimpan. Coba lagi, atau pilih tingkat rincian yang lebih ringkas.</span></div></div>
+    <div class="sub col g2"><span class="h3 sm">Pilihan Anda</span><div class="row g2 wrap"><span class="cap">PDF</span><span class="cap">Sampai kabupaten/kota</span><span class="cap">Tahap 1</span><span class="cap">Semua Provinsi</span><span class="cap">Semua Jenjang</span></div><span class="sm mono">Revit_Rekap-Belum-Unggah_Tahap-1_Nasional_2026-12-08_1042.pdf</span></div>
+    <div class="row end g4 wrap"><a class="btn btn-s" href="fitur-04-pengusulan-direktorat__DIR-08-dialog-ekspor.dc.html">Ubah Pilihan</a><a class="btn btn-p" href="fitur-04-pengusulan-direktorat__DIR-08b-dialog-ekspor-menyiapkan.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"></path><path d="M20 4v5h-5"></path></svg>Coba Lagi</a></div>
   </div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":660}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":580}}'>
 class Component extends DCLogic {
 renderVals() {
 return {};

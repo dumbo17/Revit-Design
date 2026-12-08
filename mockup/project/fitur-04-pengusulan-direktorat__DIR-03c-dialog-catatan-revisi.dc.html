@@ -237,7 +237,7 @@ a:hover{color:#01426a}
 </style>
 </helmet>
 <div class="rv">
-<div class="tirai" style="min-height: 1080px">
+<div class="tirai" style="min-height: 1100px">
   <div class="dialog col g5" style="max-width: 720px" role="dialog" aria-modal="true" aria-labelledby="jd">
 
     <div class="col g1"><h1 class="h2 st" id="jd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16z"></path></svg>Catatan Revisi</h1><p class="mut">Rehabilitasi ruang perpustakaan - Item #1</p></div>
@@ -245,8 +245,9 @@ a:hover{color:#01426a}
       <h2 class="h3">Tambah Catatan Revisi Baru</h2>
       <div class="fld"><label class="lbl" for="cr">Catatan</label><textarea class="txa" id="cr" placeholder="Tulis catatan revisi di sini...">Koordinat foto ruang berjarak 1,2 km dari titik sekolah. Ambil ulang foto di lokasi ruang.</textarea></div>
       <div class="fld"><label class="lbl" for="dl">Deadline</label>
-        <input class="inp" id="dl" type="text" value="11/12/2026 16.00" aria-describedby="dl-bantuan" style="max-width: 280px">
+        <input class="inp" id="dl" type="text" value="11/12/2026 16.00" aria-describedby="dl-bantuan dl-akibat" style="max-width: 280px">
         <p class="sm mut" id="dl-bantuan">Paling lama 7 hari dari sekarang (sampai 15 Desember 2026 10.42). Pilihan jam per 30 menit.</p>
+        <p class="sm st" id="dl-akibat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Bila tenggat lewat tanpa unggah ulang, menu terkunci dan otomatis Ditolak.</span></p>
         <div class="row g2 wrap" role="group" aria-label="Pilihan cepat tenggat"><button class="btn btn-s sm" type="button">1 hari</button><button class="btn btn-s sm" type="button" aria-pressed="true">3 hari</button><button class="btn btn-s sm" type="button">5 hari</button><button class="btn btn-s sm" type="button">7 hari</button></div>
       </div>
       <div class="row end"><button class="btn btn-p" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l3 3 5-6"></path></svg>Simpan Catatan Revisi</button></div>
@@ -260,7 +261,7 @@ a:hover{color:#01426a}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
 class Component extends DCLogic {
 renderVals() {
 return {};

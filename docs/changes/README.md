@@ -11,3 +11,4 @@
 | 2026-12-08 | Fitur 03 v0.3: detail sekolah dan persen verifikasi direktorat di Monitoring Berkas (K5), beranda disesuaikan (K6), verifikasi dinas dihapus (K7) | [2026-12-08-fitur-03-detail-dan-beranda.md](2026-12-08-fitur-03-detail-dan-beranda.md) |
 | 2026-12-08 | Fitur 03 v0.4: istilah mengikuti aplikasi (K8), Tertinggal 7 hari (K9), satu istilah "Verval Pusat" (K10) | [2026-12-08-fitur-03-istilah-dan-ambang.md](2026-12-08-fitur-03-istilah-dan-ambang.md) |
 | 2026-12-08 | Desain dan mockup fitur 04: verifikasi dan rekap oleh direktorat pada tahap pengusulan (K11–K14) | [2026-12-08-fitur-04-pengusulan-direktorat.md](2026-12-08-fitur-04-pengusulan-direktorat.md) |
+| 2026-12-08 | Fitur 04 v0.2: lewat tenggat otomatis Ditolak, ekspor di server, istilah "Disetujui/Ditolak" (K15–K17) | [2026-12-08-fitur-04-tenggat-ekspor-istilah.md](2026-12-08-fitur-04-tenggat-ekspor-istilah.md) |
