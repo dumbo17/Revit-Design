@@ -200,6 +200,40 @@ a:hover{color:#01426a}
 .st.biru svg{color:var(--text-link)}
 .tbl.dalam{background:#ffffff;border:1px solid var(--border-subtle)}
 .tbl.dalam td,.tbl tr.grup .tbl.dalam td,.tbl tbody tr.grup:hover .tbl.dalam td{padding:4px 16px;background:#ffffff}
+
+/* Fitur 04: tabel pohon wilayah, batang bertumpuk, isian panjang, pratinjau berkas ekspor */
+.tbl td.l1{padding-left:44px}
+.tbl td.l2{padding-left:76px}
+.tbl tr.jml td,.tbl tbody tr.jml:hover td{background:var(--bg-subtle);font-weight:700;border-top:2px solid var(--border-strong)}
+.tumpuk{display:flex;height:16px;border-radius:2px;overflow:hidden;background:var(--bg-hover)}
+.tumpuk>span{display:block;height:100%}
+.tumpuk>span+span{border-left:2px solid #ffffff}
+.w-ok{background:var(--status-success)}.w-biru{background:var(--text-link)}.w-abu{background:var(--border-strong)}.w-galat{background:var(--action-danger)}.w-utama{background:var(--action-primary)}
+.ktk{display:inline-block;width:12px;height:12px;border-radius:2px;flex:none}
+.txa{width:100%;min-height:96px;padding:12px;border:1px solid var(--border-strong);border-radius:4px;background:#ffffff;font:inherit;color:var(--text-primary);resize:vertical}
+.item{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--border-subtle);border-left:4px solid var(--border-subtle);border-radius:4px}
+.item.ok{border-left-color:var(--status-success)}
+.item.tolak{border-left-color:var(--action-danger)}
+.item.rev{border-left-color:var(--border-strong);background:var(--status-warning-bg)}
+.lipat{border:1px solid var(--border-subtle);border-radius:4px}
+.lipat>summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px;cursor:pointer;list-style:none;font-weight:700}
+.lipat>summary::-webkit-details-marker{display:none}
+.lipat[open]>summary{border-bottom:1px solid var(--border-subtle)}
+.kertas{display:flex;flex-direction:column;gap:12px;height:100%;padding:36px 44px;background:#ffffff;font-size:11px;line-height:15px;color:#000000}
+.kertas table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.kertas th,.kertas td{padding:4px 6px;border:1px solid #585e67;text-align:left}
+.kertas th{background:#f2f2f2;font-weight:700}
+.kertas .kanan{text-align:right}
+.kertas tr.sub td{background:#f7f7f7;font-weight:700}
+.lembar{display:grid;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:16px;border-top:1px solid var(--border-subtle);border-left:1px solid var(--border-subtle)}
+.lembar>span{padding:4px 8px;border-right:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffff}
+.lembar>.kol,.lembar>.brs{background:var(--bg-hover);color:var(--text-secondary);text-align:center}
+.lembar>.kep{background:var(--action-primary);color:#ffffff;font-weight:700}
+.lembar>.jdl{font-weight:700}
+.lembar>.r{text-align:right}
+.lembar>.tot{background:var(--bg-subtle);font-weight:700}
+.btn[aria-pressed=true]{background:var(--status-info-bg);box-shadow:inset 0 0 0 1px var(--action-primary)}
+.thb svg{flex:none}
 </style>
 </helmet>
 <div class="rv" style="width: 390px; height: 1220px; overflow: hidden">

@@ -45,7 +45,7 @@ Baris pertama adalah keterangan layar, sisanya markup isi layar.
 | `judul` | ya | Nama bingkai di kanvas: kode layar, nama, lalu state |
 | `w`, `h` | ya | Ukuran bingkai dalam px. Halaman desktop 1440; ponsel 390 × 844 |
 | `jenis` | tidak | `"tetap"` untuk bingkai berukuran pasti (ponsel). Tanpa kunci ini layar dianggap halaman yang lebarnya mengikuti jendela |
-| `kerangka` | tidak | Bungkus dari `src/_kerangka/`: `aplikasi` (sidebar dan bilah atas peran sekolah), `dinas` (sidebar peran dinas), atau `masuk` (kepala dan kaki halaman masuk) |
+| `kerangka` | tidak | Bungkus dari `src/_kerangka/`: `aplikasi` (sidebar dan bilah atas peran sekolah), `dinas` (sidebar peran dinas), `direktorat` (sidebar peran admin direktorat, menu bertingkat), atau `masuk` (kepala dan kaki halaman masuk) |
 | kunci lain | tidak | Mengisi `[[kunci]]` di kerangka, mis. `judul_halaman`; `aktif` menandai butir menu yang aktif |
 
 Tiga singkatan yang diurai skrip:
