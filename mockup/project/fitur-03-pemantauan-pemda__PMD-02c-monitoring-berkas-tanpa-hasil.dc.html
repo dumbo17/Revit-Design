@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>PMD-03 Detail Sekolah Usulan · data tidak ditemukan</title>
+<title>PMD-02 Monitoring Berkas · filter tanpa hasil</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -197,6 +197,9 @@ a:hover{color:#01426a}
 .sk{display:block;max-width:100%;border-radius:2px;background:#e4e8ec}
 .putar{display:inline-flex;animation:putar 1s linear infinite}
 @keyframes putar{to{transform:rotate(360deg)}}
+.st.biru svg{color:var(--text-link)}
+.tbl.dalam{background:#ffffff;border:1px solid var(--border-subtle)}
+.tbl.dalam td,.tbl tr.grup .tbl.dalam td,.tbl tbody tr.grup:hover .tbl.dalam td{padding:4px 16px;background:#ffffff}
 </style>
 </helmet>
 <div class="rv">
@@ -207,20 +210,8 @@ a:hover{color:#01426a}
       <div class="col"><span class="h3">Revitalisasi Sekolah</span><span class="sm mut">Kemendikdasmen</span></div>
     </div>
     <div class="nav col">
-      <a href="fitur-03-pengusulan-pemda__PMD-01-beranda.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"></path></svg>Beranda</a>
-      <div class="grup col">
-        <button class="induk" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>Perencanaan Thp 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-        <div class="anak">
-          <a href="fitur-03-pengusulan-pemda__PMD-02-pengusulan-prioritas.dc.html" aria-current="page">Pengusulan Prioritas</a>
-          <a href="fitur-03-pengusulan-pemda__PMD-04a-pemeringkatan-sekolah.dc.html">Pemeringkatan Sekolah</a>
-        </div>
-      </div>
-      <div class="grup col">
-        <button class="induk" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>Perencanaan Thp 2<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-        <div class="anak">
-          <a href="fitur-03-pengusulan-pemda__PMD-05-daftar-sekolah.dc.html">Daftar Sekolah</a>
-        </div>
-      </div>
+      <a href="fitur-03-pemantauan-pemda__PMD-01-beranda.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"></path></svg>Beranda</a>
+      <a href="fitur-03-pemantauan-pemda__PMD-02-monitoring-berkas.dc.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"></path></svg>Monitoring Berkas</a>
       <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg>Pengguna</a>
       <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>Pengaturan</a>
       <hr class="hr" style="margin: 16px 0">
@@ -236,9 +227,34 @@ a:hover{color:#01426a}
       <button class="btn btn-g" type="button" aria-haspopup="menu"><span class="avatar">BS</span>Bambang Sutrisno<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
     </header>
     <main class="isi">
-<section class="bn bn-e col g4" role="alert" style="max-width: 640px">
-  <div class="row top-a g3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"></path></svg><div class="col g1"><h1 class="h3">Error</h1><p>Data sekolah tidak ditemukan</p></div></div>
-  <div><a class="btn btn-s" href="fitur-03-pengusulan-pemda__PMD-02-pengusulan-prioritas.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Kembali</a></div>
+<div class="col g1">
+  <h1 class="h1">Monitoring Berkas</h1>
+  <p class="mut">Pantau progres kelengkapan dokumen sekolah</p>
+</div>
+
+<section class="row g5 wrap" style="align-items: stretch">
+  <div class="panel angka-k  row g4 grow" style="flex-basis: 200px"><span class="mut"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"></path></svg></span><div class="col"><span class="disp">8</span><span class="sm mut">Total Sekolah</span></div></div>
+  <div class="panel angka-k info row g4 grow" style="flex-basis: 200px"><span class="mut"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l3 3 5-6"></path></svg></span><div class="col"><span class="disp">2</span><span class="sm mut">Dokumen Lengkap</span></div></div>
+  <div class="panel angka-k belum row g4 grow" style="flex-basis: 200px"><span class="mut"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><div class="col"><span class="disp">6</span><span class="sm mut">Belum Lengkap</span></div></div>
+  <div class="panel angka-k belum row g4 grow" style="flex-basis: 200px"><span class="mut"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"></path></svg></span><div class="col"><span class="disp">0</span><span class="sm mut">Perlu Revisi</span></div></div>
+</section>
+
+<section class="panel col g5">
+  <div class="col g1"><h2 class="h2">Daftar Sekolah</h2><p class="sm mut">Status kelengkapan dokumen per sekolah</p></div>
+  <div class="row g4 wrap">
+    <input class="inp grow" style="flex-basis: 280px" type="search" aria-label="Cari sekolah atau NPSN" value="bantul">
+    <select class="inp" style="width: 180px" aria-label="Jenjang"><option>SMA</option><option>PAUD</option><option>SD</option><option>SMP</option><option>SMA</option><option>SMK</option><option>SLB</option></select>
+    <select class="inp" style="width: 200px" aria-label="Kabupaten/Kota"><option>Semua Kabupaten</option><option>Kab. Gunungkidul</option></select>
+    <button class="btn btn-s" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"></path></svg>Export</button>
+  </div>
+  <div class="scroll">
+    <table class="tbl" style="min-width: 880px">
+      <thead><tr><th scope="col"><span class="sr">Rincian</span></th><th scope="col">NPSN</th><th scope="col">Nama Sekolah</th><th scope="col">Jenjang</th><th scope="col">Kabupaten/Kota</th><th scope="col" class="kanan">Jml Volume Pembangunan</th><th scope="col" class="kanan">Jml Volume Rehab</th><th scope="col">Progress Berkas</th></tr></thead>
+      <tbody>
+        <tr><td colspan="8" class="mut" style="height: 96px; text-align: center">Tidak ada data yang ditemukan</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
     </main>

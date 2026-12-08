@@ -15,12 +15,12 @@
    "x": 0,
    "y": 0,
    "w": 880,
-   "h": 1992,
+   "h": 1452,
    "title": "Peta mockup"
   },
   "fitur-01-login__AUTH-01a-masuk-sekolah.dc.html": {
    "x": 0,
-   "y": 2412,
+   "y": 1872,
    "w": 1440,
    "h": 800,
    "title": "AUTH-01 Masuk · Sekolah",
@@ -28,7 +28,7 @@
   },
   "fitur-01-login__AUTH-01b-masuk-dinas-pusat.dc.html": {
    "x": 1520,
-   "y": 2412,
+   "y": 1872,
    "w": 1440,
    "h": 1080,
    "title": "AUTH-01 Masuk · Dinas & Pusat · kredensial salah",
@@ -36,14 +36,14 @@
   },
   "fitur-01-login__AUTH-01c-masuk-ponsel.dc.html": {
    "x": 3040,
-   "y": 2412,
+   "y": 1872,
    "w": 390,
    "h": 844,
    "title": "AUTH-01 Masuk · Sekolah · ponsel"
   },
   "fitur-01-login__AUTH-04-tidak-dapat-masuk-sso.dc.html": {
    "x": 3510,
-   "y": 2412,
+   "y": 1872,
    "w": 1440,
    "h": 800,
    "title": "AUTH-04 Tidak dapat masuk lewat SSO · bukan kepala sekolah",
@@ -51,7 +51,7 @@
   },
   "fitur-01-login__AUTH-05d-registrasi-bidang.dc.html": {
    "x": 5030,
-   "y": 2412,
+   "y": 1872,
    "w": 1440,
    "h": 800,
    "title": "AUTH-05d Registrasi dinas · bidang dan surat tugas",
@@ -59,7 +59,7 @@
   },
   "fitur-01-login__AUTH-07-lupa-password.dc.html": {
    "x": 6550,
-   "y": 2412,
+   "y": 1872,
    "w": 1440,
    "h": 800,
    "title": "AUTH-07 Lupa password",
@@ -67,7 +67,7 @@
   },
   "fitur-02-pengusulan__USL-00-ditolak-longlist.dc.html": {
    "x": 0,
-   "y": 3912,
+   "y": 3372,
    "w": 1440,
    "h": 760,
    "title": "USL-00 Ditolak · sekolah tidak masuk longlist",
@@ -75,7 +75,7 @@
   },
   "fitur-02-pengusulan__USL-01-beranda.dc.html": {
    "x": 1520,
-   "y": 3912,
+   "y": 3372,
    "w": 1440,
    "h": 1720,
    "title": "USL-01 Beranda · ada permintaan revisi",
@@ -83,7 +83,7 @@
   },
   "fitur-02-pengusulan__USL-02a-kelengkapan-dokumen.dc.html": {
    "x": 3040,
-   "y": 3912,
+   "y": 3372,
    "w": 1440,
    "h": 2140,
    "title": "USL-02 Kelengkapan Dokumen · belum dikirim",
@@ -91,7 +91,7 @@
   },
   "fitur-02-pengusulan__USL-02b-tabel-menu-revisi.dc.html": {
    "x": 4560,
-   "y": 3912,
+   "y": 3372,
    "w": 1440,
    "h": 920,
    "title": "USL-02 Kelengkapan Dokumen · tabel menu saat ada revisi",
@@ -99,7 +99,7 @@
   },
   "fitur-02-pengusulan__USL-03-detail-pembangunan.dc.html": {
    "x": 6080,
-   "y": 3912,
+   "y": 3372,
    "w": 1440,
    "h": 1280,
    "title": "USL-03 Detail Pembangunan · isi",
@@ -107,7 +107,7 @@
   },
   "fitur-02-pengusulan__USL-04-detail-rehab.dc.html": {
    "x": 7600,
-   "y": 3912,
+   "y": 3372,
    "w": 1440,
    "h": 1400,
    "title": "USL-04 Detail Rehab · empat dari enam sisi",
@@ -115,178 +115,82 @@
   },
   "fitur-02-pengusulan__USL-05-dialog-konfirmasi-kirim.dc.html": {
    "x": 9120,
-   "y": 3912,
+   "y": 3372,
    "w": 1440,
    "h": 860,
    "title": "USL-05 Dialog Konfirmasi Pengiriman Data · belum dicentang",
    "expand": "fill"
   },
-  "fitur-03-pengusulan-pemda__PMD-01-beranda.dc.html": {
+  "fitur-03-pemantauan-pemda__PMD-01-beranda.dc.html": {
    "x": 0,
-   "y": 6472,
+   "y": 5932,
    "w": 1440,
    "h": 1300,
    "title": "PMD-01 Beranda · isi",
    "expand": "fill"
   },
-  "fitur-03-pengusulan-pemda__PMD-01b-beranda-memuat.dc.html": {
+  "fitur-03-pemantauan-pemda__PMD-01b-beranda-memuat.dc.html": {
    "x": 1520,
-   "y": 6472,
+   "y": 5932,
    "w": 1440,
    "h": 1300,
    "title": "PMD-01 Beranda · memuat",
    "expand": "fill"
   },
-  "fitur-03-pengusulan-pemda__PMD-01c-beranda-gagal.dc.html": {
+  "fitur-03-pemantauan-pemda__PMD-01c-beranda-gagal.dc.html": {
    "x": 3040,
-   "y": 6472,
+   "y": 5932,
    "w": 1440,
    "h": 760,
    "title": "PMD-01 Beranda · gagal memuat",
    "expand": "fill"
   },
-  "fitur-03-pengusulan-pemda__PMD-02-pengusulan-prioritas.dc.html": {
+  "fitur-03-pemantauan-pemda__PMD-02-monitoring-berkas.dc.html": {
    "x": 4560,
-   "y": 6472,
+   "y": 5932,
    "w": 1440,
-   "h": 1300,
-   "title": "PMD-02 Pengusulan Prioritas Awal · SD, ada baris terkunci dan terpilih",
+   "h": 1060,
+   "title": "PMD-02 Monitoring Berkas · semua baris tertutup",
    "expand": "fill"
   },
-  "fitur-03-pengusulan-pemda__PMD-02b-pengusulan-tanpa-hasil.dc.html": {
+  "fitur-03-pemantauan-pemda__PMD-02b-monitoring-berkas-terbuka.dc.html": {
    "x": 6080,
-   "y": 6472,
+   "y": 5932,
    "w": 1440,
-   "h": 900,
-   "title": "PMD-02 Pengusulan Prioritas Awal · filter tanpa hasil",
+   "h": 1660,
+   "title": "PMD-02 Monitoring Berkas · dua baris terbuka, satu tanpa menu",
    "expand": "fill"
   },
-  "fitur-03-pengusulan-pemda__PMD-02c-pengusulan-ponsel.dc.html": {
+  "fitur-03-pemantauan-pemda__PMD-02c-monitoring-berkas-tanpa-hasil.dc.html": {
    "x": 7600,
-   "y": 6472,
+   "y": 5932,
+   "w": 1440,
+   "h": 760,
+   "title": "PMD-02 Monitoring Berkas · filter tanpa hasil",
+   "expand": "fill"
+  },
+  "fitur-03-pemantauan-pemda__PMD-02d-monitoring-berkas-memuat.dc.html": {
+   "x": 9120,
+   "y": 5932,
+   "w": 1440,
+   "h": 880,
+   "title": "PMD-02 Monitoring Berkas · memuat (usulan)",
+   "expand": "fill"
+  },
+  "fitur-03-pemantauan-pemda__PMD-02e-monitoring-berkas-gagal.dc.html": {
+   "x": 10640,
+   "y": 5932,
+   "w": 1440,
+   "h": 760,
+   "title": "PMD-02 Monitoring Berkas · gagal memuat (usulan)",
+   "expand": "fill"
+  },
+  "fitur-03-pemantauan-pemda__PMD-02f-monitoring-berkas-ponsel.dc.html": {
+   "x": 12160,
+   "y": 5932,
    "w": 390,
-   "h": 1700,
-   "title": "PMD-02 Pengusulan Prioritas Awal · ponsel, menu tertutup"
-  },
-  "fitur-03-pengusulan-pemda__PMD-03-detail-sekolah-usulan.dc.html": {
-   "x": 8070,
-   "y": 6472,
-   "w": 1440,
-   "h": 3040,
-   "title": "PMD-03 Detail Sekolah Usulan · tabel rehabilitasi terbuka",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-03b-detail-sekolah-galat.dc.html": {
-   "x": 9590,
-   "y": 6472,
-   "w": 1440,
-   "h": 760,
-   "title": "PMD-03 Detail Sekolah Usulan · data tidak ditemukan",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-03c-detail-sekolah-tanpa-tanah.dc.html": {
-   "x": 11110,
-   "y": 6472,
-   "w": 1440,
-   "h": 1920,
-   "title": "PMD-03 Detail Sekolah Usulan · tanpa riwayat dan tanah, tabel pembangunan terbuka",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-04a-pemeringkatan-sekolah.dc.html": {
-   "x": 12630,
-   "y": 6472,
-   "w": 1440,
-   "h": 1380,
-   "title": "PMD-04 Pemeringkatan Sekolah · SD, sesudah dialog ditutup",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-04b-dialog-peringatan.dc.html": {
-   "x": 14150,
-   "y": 6472,
-   "w": 1440,
-   "h": 760,
-   "title": "PMD-09b Dialog Pemeringkatan & Unggah Berkas · saat halaman dibuka",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-05-daftar-sekolah.dc.html": {
-   "x": 15670,
-   "y": 6472,
-   "w": 1440,
-   "h": 1440,
-   "title": "PMD-05 Daftar Sekolah · SD, tahap 2",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-06-detail-sekolah.dc.html": {
-   "x": 17190,
-   "y": 6472,
-   "w": 1440,
-   "h": 2320,
-   "title": "PMD-06 Detail sekolah · ada revisi dan galat",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-07-detail-rehabilitasi.dc.html": {
-   "x": 18710,
-   "y": 6472,
-   "w": 1440,
-   "h": 1420,
-   "title": "PMD-07 Detail Rehabilitasi · baca saja, enam foto",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-07b-detail-rehabilitasi-kosong.dc.html": {
-   "x": 20230,
-   "y": 6472,
-   "w": 1440,
-   "h": 760,
-   "title": "PMD-07 Detail Rehabilitasi · tanpa Form PUPR dan tanpa foto",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-08-detail-pembangunan.dc.html": {
-   "x": 21750,
-   "y": 6472,
-   "w": 1440,
-   "h": 1680,
-   "title": "PMD-08 Detail Pembangunan · baca saja, bangunan berlantai",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-08b-detail-pembangunan-lahan-kosong.dc.html": {
-   "x": 23270,
-   "y": 6472,
-   "w": 1440,
-   "h": 800,
-   "title": "PMD-08 Detail Pembangunan · lahan kosong, tanpa bangunan dan foto",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-09a-dialog-batalkan-pengajuan.dc.html": {
-   "x": 24790,
-   "y": 6472,
-   "w": 1440,
-   "h": 760,
-   "title": "PMD-09a Dialog Batalkan Pengajuan Sekolah?",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-09c-dialog-penampil-pdf.dc.html": {
-   "x": 26310,
-   "y": 6472,
-   "w": 1440,
-   "h": 980,
-   "title": "PMD-09c Penampil PDF sertifikat tanah",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-09d-dialog-penampil-foto.dc.html": {
-   "x": 27830,
-   "y": 6472,
-   "w": 1440,
-   "h": 980,
-   "title": "PMD-09d Penampil foto ruang",
-   "expand": "fill"
-  },
-  "fitur-03-pengusulan-pemda__PMD-09e-dialog-pratinjau-berkas.dc.html": {
-   "x": 29350,
-   "y": 6472,
-   "w": 1440,
-   "h": 900,
-   "title": "PMD-09e Pratinjau berkas",
-   "expand": "fill"
+   "h": 1200,
+   "title": "PMD-02 Monitoring Berkas · ponsel, menu tertutup"
   }
  },
  "order": [
@@ -304,49 +208,37 @@
   "fitur-02-pengusulan__USL-03-detail-pembangunan.dc.html",
   "fitur-02-pengusulan__USL-04-detail-rehab.dc.html",
   "fitur-02-pengusulan__USL-05-dialog-konfirmasi-kirim.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-01-beranda.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-01b-beranda-memuat.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-01c-beranda-gagal.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-02-pengusulan-prioritas.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-02b-pengusulan-tanpa-hasil.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-02c-pengusulan-ponsel.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-03-detail-sekolah-usulan.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-03b-detail-sekolah-galat.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-03c-detail-sekolah-tanpa-tanah.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-04a-pemeringkatan-sekolah.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-04b-dialog-peringatan.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-05-daftar-sekolah.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-06-detail-sekolah.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-07-detail-rehabilitasi.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-07b-detail-rehabilitasi-kosong.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-08-detail-pembangunan.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-08b-detail-pembangunan-lahan-kosong.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-09a-dialog-batalkan-pengajuan.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-09c-dialog-penampil-pdf.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-09d-dialog-penampil-foto.dc.html",
-  "fitur-03-pengusulan-pemda__PMD-09e-dialog-pratinjau-berkas.dc.html"
+  "fitur-03-pemantauan-pemda__PMD-01-beranda.dc.html",
+  "fitur-03-pemantauan-pemda__PMD-01b-beranda-memuat.dc.html",
+  "fitur-03-pemantauan-pemda__PMD-01c-beranda-gagal.dc.html",
+  "fitur-03-pemantauan-pemda__PMD-02-monitoring-berkas.dc.html",
+  "fitur-03-pemantauan-pemda__PMD-02b-monitoring-berkas-terbuka.dc.html",
+  "fitur-03-pemantauan-pemda__PMD-02c-monitoring-berkas-tanpa-hasil.dc.html",
+  "fitur-03-pemantauan-pemda__PMD-02d-monitoring-berkas-memuat.dc.html",
+  "fitur-03-pemantauan-pemda__PMD-02e-monitoring-berkas-gagal.dc.html",
+  "fitur-03-pemantauan-pemda__PMD-02f-monitoring-berkas-ponsel.dc.html"
  ],
  "notes": {
   "judul-fitur-01-login": {
    "x": 0,
-   "y": 2112,
+   "y": 1572,
    "text": "Fitur 01: Masuk, Registrasi Dinas, Lupa Password, SSO Dapodik",
    "kind": "title1",
    "maxW": 7990
   },
   "judul-fitur-02-pengusulan": {
    "x": 0,
-   "y": 3612,
+   "y": 3072,
    "text": "Fitur 02: Pengusulan oleh Sekolah (tampilan baru untuk alur yang sudah ada)",
    "kind": "title1",
    "maxW": 10560
   },
-  "judul-fitur-03-pengusulan-pemda": {
+  "judul-fitur-03-pemantauan-pemda": {
    "x": 0,
-   "y": 6172,
-   "text": "Fitur 03: Pengusulan oleh Pemda (tampilan baru untuk alur yang sudah ada)",
+   "y": 5632,
+   "text": "Fitur 03: Pemantauan Berkas oleh Pemda (tampilan baru untuk halaman yang sudah ada)",
    "kind": "title1",
-   "maxW": 30790
+   "maxW": 12550
   }
  }
 }

@@ -9,7 +9,7 @@ Dokumen desain UX/UI **Revit** (Revitalisasi Satuan Pendidikan, Kemendikdasmen).
 | [`design/00-fondasi.md`](design/00-fondasi.md) | Asumsi, design brief, referensi, prinsip, arsitektur informasi, alur besar, pola UX, design system berbasis Auro tema Alaska (warna, tipografi, spasi, komponen), aksesibilitas | Draf v0.2 |
 | [`design/fitur-01-login.md`](design/fitur-01-login.md) | Masuk, SSO Dapodik kepala sekolah, registrasi dinas, lupa password | Draf v0.2 |
 | [`design/fitur-02-pengusulan.md`](design/fitur-02-pengusulan.md) | Pengusulan oleh sekolah: tampilan baru untuk halaman peran `sekolahpilih` di `revit-fe-react` (Beranda, Kelengkapan Dokumen, Detail Pembangunan, Detail Rehab), tanpa mengubah tata letak dan alur; ditambah halaman penolakan saat login | Draf v0.4 |
-| [`design/fitur-03-pengusulan-pemda.md`](design/fitur-03-pengusulan-pemda.md) | Pengusulan oleh pemda: tampilan baru untuk halaman peran `dinas` di `revit-fe-react` (Beranda, Pengusulan Prioritas, Detail Sekolah Usulan, Pemeringkatan Sekolah, Daftar Sekolah, detail kebutuhan, detail rehabilitasi dan pembangunan baca saja), tanpa mengubah tata letak dan alur | Draf v0.1 |
+| [`design/fitur-03-pemantauan-pemda.md`](design/fitur-03-pemantauan-pemda.md) | Pemantauan berkas oleh pemda: tampilan baru untuk Beranda dan Monitoring Berkas peran `dinas` di `revit-fe-react`. Dinas tidak lagi mengusulkan atau memeringkat sekolah (keputusan K4) | Draf v0.2 |
 | [`design/referensi/auro-alaska.md`](design/referensi/auro-alaska.md) | Rujukan Auro Design System tema Alaska: token, aturan tema, tipografi, contoh kode. Bahan sumber untuk §9 fondasi, tidak ikut digabung oleh `gabung.sh` | Rujukan |
 
 Rencana file fitur berikutnya (mengikuti fase PRD):
@@ -26,7 +26,7 @@ Rencana file fitur berikutnya (mengikuti fase PRD):
 | 11 | Monitoring & dashboard | §13 |
 | 12 | Admin: penugasan, konfigurasi jenjang | B0b, §4 |
 
-Nomor 02 dan 03 semula direncanakan untuk fase berikutnya. Pengusulan oleh sekolah dan oleh pemda (fase A) terjadi lebih dulu, jadi rencana di atas bergeser dua nomor.
+Nomor 02 dan 03 semula direncanakan untuk fase berikutnya. Pengusulan oleh sekolah dan pemantauannya oleh pemda (fase A) terjadi lebih dulu, jadi rencana di atas bergeser dua nomor.
 
 ## Aturan
 

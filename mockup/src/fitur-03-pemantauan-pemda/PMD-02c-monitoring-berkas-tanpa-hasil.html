@@ -1,0 +1,30 @@
+<!--mockup {"kerangka": "dinas", "aktif": "monitoring", "w": 1440, "judul": "PMD-02 Monitoring Berkas · filter tanpa hasil", "h": 760} -->
+<div class="col g1">
+  <h1 class="h1">Monitoring Berkas</h1>
+  <p class="mut">Pantau progres kelengkapan dokumen sekolah</p>
+</div>
+
+<section class="row g5 wrap" style="align-items: stretch">
+  <div class="panel angka-k  row g4 grow" style="flex-basis: 200px"><span class="mut"><i-kon n="dokumen" s="20"></i-kon></span><div class="col"><span class="disp">8</span><span class="sm mut">Total Sekolah</span></div></div>
+  <div class="panel angka-k info row g4 grow" style="flex-basis: 200px"><span class="mut"><i-kon n="cek-lingkar" s="20"></i-kon></span><div class="col"><span class="disp">2</span><span class="sm mut">Dokumen Lengkap</span></div></div>
+  <div class="panel angka-k belum row g4 grow" style="flex-basis: 200px"><span class="mut"><i-kon n="jam" s="20"></i-kon></span><div class="col"><span class="disp">6</span><span class="sm mut">Belum Lengkap</span></div></div>
+  <div class="panel angka-k belum row g4 grow" style="flex-basis: 200px"><span class="mut"><i-kon n="peringatan" s="20"></i-kon></span><div class="col"><span class="disp">0</span><span class="sm mut">Perlu Revisi</span></div></div>
+</section>
+
+<section class="panel col g5">
+  <div class="col g1"><h2 class="h2">Daftar Sekolah</h2><p class="sm mut">Status kelengkapan dokumen per sekolah</p></div>
+  <div class="row g4 wrap">
+    <input class="inp grow" style="flex-basis: 280px" type="search" aria-label="Cari sekolah atau NPSN" value="bantul">
+    <select class="inp" style="width: 180px" aria-label="Jenjang"><option>SMA</option><option>PAUD</option><option>SD</option><option>SMP</option><option>SMA</option><option>SMK</option><option>SLB</option></select>
+    <select class="inp" style="width: 200px" aria-label="Kabupaten/Kota"><option>Semua Kabupaten</option><option>Kab. Gunungkidul</option></select>
+    <button class="btn btn-s" type="button"><i-kon n="unduh" s="16"></i-kon>Export</button>
+  </div>
+  <div class="scroll">
+    <table class="tbl" style="min-width: 880px">
+      <thead><tr><th scope="col"><span class="sr">Rincian</span></th><th scope="col">NPSN</th><th scope="col">Nama Sekolah</th><th scope="col">Jenjang</th><th scope="col">Kabupaten/Kota</th><th scope="col" class="kanan">Jml Volume Pembangunan</th><th scope="col" class="kanan">Jml Volume Rehab</th><th scope="col">Progress Berkas</th></tr></thead>
+      <tbody>
+        <tr><td colspan="8" class="mut" style="height: 96px; text-align: center">Tidak ada data yang ditemukan</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

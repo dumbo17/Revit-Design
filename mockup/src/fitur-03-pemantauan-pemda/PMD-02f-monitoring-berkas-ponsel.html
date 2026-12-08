@@ -1,0 +1,32 @@
+<!--mockup {"judul": "PMD-02 Monitoring Berkas · ponsel, menu tertutup", "w": 390, "h": 1200, "jenis": "tetap"} -->
+<div class="col">
+  <header class="row g2" style="padding: 8px 8px 8px 4px; border-bottom: 1px solid var(--border-subtle)">
+    <button class="icb" type="button" aria-label="Buka menu" aria-expanded="false"><i-kon n="menu" s="24"></i-kon></button>
+    <span class="grow"></span>
+    <button class="icb" type="button" aria-label="Ganti tema"><i-kon n="matahari" s="20"></i-kon></button>
+    <button class="icb" type="button" aria-haspopup="menu" aria-label="Akun Bambang Sutrisno"><span class="avatar">BS</span></button>
+  </header>
+  <main class="col g5" style="padding: 24px 16px">
+    <div class="col g1">
+  <h1 class="h1">Monitoring Berkas</h1>
+  <p class="mut">Pantau progres kelengkapan dokumen sekolah</p>
+</div>
+    <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+      <div class="panel angka-k  col g1" style="padding: 12px 16px"><span class="mut"><i-kon n="dokumen" s="20"></i-kon></span><span class="disp">8</span><span class="sm mut">Total Sekolah</span></div><div class="panel angka-k info col g1" style="padding: 12px 16px"><span class="mut"><i-kon n="cek-lingkar" s="20"></i-kon></span><span class="disp">2</span><span class="sm mut">Dokumen Lengkap</span></div><div class="panel angka-k belum col g1" style="padding: 12px 16px"><span class="mut"><i-kon n="jam" s="20"></i-kon></span><span class="disp">6</span><span class="sm mut">Belum Lengkap</span></div><div class="panel angka-k belum col g1" style="padding: 12px 16px"><span class="mut"><i-kon n="peringatan" s="20"></i-kon></span><span class="disp">0</span><span class="sm mut">Perlu Revisi</span></div>
+    </section>
+    <section class="panel col g4" style="padding: 16px">
+      <div class="col g1"><h2 class="h2">Daftar Sekolah</h2><p class="sm mut">Status kelengkapan dokumen per sekolah</p></div>
+      <input class="inp" type="search" aria-label="Cari sekolah atau NPSN" placeholder="Cari sekolah atau NPSN...">
+      <select class="inp" aria-label="Jenjang"><option>Semua Jenjang</option></select>
+      <select class="inp" aria-label="Kabupaten/Kota"><option>Semua Kabupaten</option></select>
+      <button class="btn btn-s" type="button"><i-kon n="unduh" s="16"></i-kon>Export</button>
+      <p class="sm mut">Geser tabel ke samping untuk melihat kolom lain.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Tabel sekolah">
+        <table class="tbl rapat" style="min-width: 700px">
+          <thead><tr><th scope="col"><span class="sr">Rincian</span></th><th scope="col">NPSN</th><th scope="col">Nama Sekolah</th><th scope="col">Jenjang</th><th scope="col" class="kanan">Jml Vol. Pemb.</th><th scope="col" class="kanan">Jml Vol. Rehab</th><th scope="col">Progress Berkas</th></tr></thead>
+          <tbody><tr><td><button class="icb" type="button" aria-expanded="false" aria-label="Rincian SDN 2 Wonosari"><i-kon n="chevron-kanan" s="20"></i-kon></button></td><td class="mono">20312345</td><td class="h3 sm">SDN 2 Wonosari</td><td><span class="cap">SD</span></td><td class="kanan">2</td><td class="kanan">3</td><td><div class="row g2"><div class="bar biru" style="width: 56px"><span style="width: 80%"></span></div><span class="sm">80%</span></div></td></tr><tr><td><button class="icb" type="button" aria-expanded="false" aria-label="Rincian SDN Karangrejek 1"><i-kon n="chevron-kanan" s="20"></i-kon></button></td><td class="mono">20312377</td><td class="h3 sm">SDN Karangrejek 1</td><td><span class="cap">SD</span></td><td class="kanan">1</td><td class="kanan">4</td><td><div class="row g2"><div class="bar biru" style="width: 56px"><span style="width: 60%"></span></div><span class="sm">60%</span></div></td></tr><tr><td><button class="icb" type="button" aria-expanded="false" aria-label="Rincian SDN Playen 3"><i-kon n="chevron-kanan" s="20"></i-kon></button></td><td class="mono">20312512</td><td class="h3 sm">SDN Playen 3</td><td><span class="cap">SD</span></td><td class="kanan">0</td><td class="kanan">5</td><td><div class="row g2"><div class="bar biru" style="width: 56px"><span style="width: 100%"></span></div><span class="sm">100%</span></div></td></tr><tr><td><button class="icb" type="button" aria-expanded="false" aria-label="Rincian SDN Siraman 2"><i-kon n="chevron-kanan" s="20"></i-kon></button></td><td class="mono">20312390</td><td class="h3 sm">SDN Siraman 2</td><td><span class="cap">SD</span></td><td class="kanan">1</td><td class="kanan">2</td><td><div class="row g2"><div class="bar biru" style="width: 56px"><span style="width: 40%"></span></div><span class="sm">40%</span></div></td></tr><tr><td><button class="icb" type="button" aria-expanded="false" aria-label="Rincian SMPN 1 Playen"><i-kon n="chevron-kanan" s="20"></i-kon></button></td><td class="mono">20215044</td><td class="h3 sm">SMPN 1 Playen</td><td><span class="cap">SMP</span></td><td class="kanan">2</td><td class="kanan">1</td><td><div class="row g2"><div class="bar biru" style="width: 56px"><span style="width: 50%"></span></div><span class="sm">50%</span></div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>

@@ -715,7 +715,7 @@ Usulan untuk fondasi (ditandai *usulan* sampai disetujui): batang persen (`Progr
 4. **Mode gelap.** Aplikasi punya tombol tema, fondasi belum punya nilai gelap (fondasi §16 butir 8). Tombol tetap ada; nilai gelap perlu ditetapkan sebelum tampilan baru dipasang, atau tombol disembunyikan sementara.
 5. **Istilah "Submit", "Upload", "Mapping", "Sign Out".** Dibiarkan sesuai lingkup. Bila ingin diseragamkan ke bahasa Indonesia (fondasi §11), itu keputusan terpisah.
 6. **Status `Tolak`** sekarang tampil sebagai "Menunggu". Desain menampilkannya sebagai cap "Ditolak". Setuju, atau tetap "Menunggu"?
-7. **Verifikasi dinas sesudah perangkingan dihapus (K1):** kolom dan data verifikasi dinas tetap ditampilkan seperti sekarang. Bila dinas tidak lagi memverifikasi, kolom itu perlu keputusan.
+7. **Verifikasi dinas sesudah perangkingan dihapus (K1):** kolom dan data verifikasi dinas tetap ditampilkan seperti sekarang. Bila dinas tidak lagi memverifikasi, kolom itu perlu keputusan. Pada 8 Des 2026 diputuskan dinas hanya memantau unggah berkas (K4, `fitur-03-pemantauan-pemda.md` §2.3); apakah itu juga menghapus verifikasi dinas belum dijawab.
 8. **Nama dan petunjuk enam sisi** (§7.1): sesuai juknis, atau direktorat punya daftar sendiri?
 9. **Komponen Auro atau token saja?** Sama dengan fondasi §16 butir 2. Fitur ini bisa dipasang dengan mengganti nilai tema shadcn/Tailwind ke token fondasi lebih dulu, lalu komponen menyusul.
 

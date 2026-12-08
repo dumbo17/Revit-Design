@@ -7,3 +7,4 @@
 | 2026-12-07 | Mockup fitur 01 dan 02 dalam satu kanvas yang bertambah per folder fitur | [2026-12-07-mockup-galeri.md](2026-12-07-mockup-galeri.md) |
 | 2026-12-08 | Desain dan mockup fitur 03: pengusulan oleh pemda (peran dinas) | [2026-12-08-fitur-03-pengusulan-pemda.md](2026-12-08-fitur-03-pengusulan-pemda.md) |
 | 2026-12-08 | Mockup: state, dialog, dan layar ponsel fitur 03; FAQ di kerangka fitur 02; tinggi semua bingkai diukur | [2026-12-08-mockup-rapikan-yang-belum.md](2026-12-08-mockup-rapikan-yang-belum.md) |
+| 2026-12-08 | Fitur 03 dipersempit: dinas hanya memantau unggah berkas (K4); desain dan mockup diganti ke Beranda + Monitoring Berkas | [2026-12-08-fitur-03-pantau-berkas.md](2026-12-08-fitur-03-pantau-berkas.md) |
