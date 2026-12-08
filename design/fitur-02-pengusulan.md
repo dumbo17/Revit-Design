@@ -70,7 +70,7 @@ Aturan yang menentukan apa yang tampil:
 | Tahap usulan | Config `tahap` dibandingkan dengan `SekolahData.tahap`. Bila berbeda: banner "Data Terkunci, Sekolah sudah pernah masuk dalam usulan sebelumnya" dan bagian Submit tidak tampil. | `use-tahap-match.ts` |
 | Sudah dikirim | Tahap cocok, `urutan > 0`, dan tidak ada revisi. | `Dokumen.tsx` |
 | Tanah | Status tanah (Milik, Hak Guna Pakai, Sewa, Hibah, Bukan Milik), luas lahan siap bangun, koordinat lewat peta, nomor sertifikat, atas nama, tanggal terbit, sertifikat PDF ≤ 5 MB, foto lahan maks. 6 (JPG/PNG ≤ 5 MB). | `Dokumen.tsx` |
-| Menu | Dikelompokkan per rincian. Tiap menu: `jenis`, `hasUpload`, `hasError`, `hasVervalDinas`, `hasVervalPusat`, `status` (`Siap`, `Proses`, `Belum`, `Tolak`), `canRevisi`. | `PerencanaanData` |
+| Menu | Dikelompokkan per rincian. Tiap menu: `jenis`, `hasUpload`, `hasError`, `hasVervalPusat`, `status` (`Siap`, `Proses`, `Belum`, `Tolak`), `canRevisi`. Data juga membawa `hasVervalDinas`; **tidak ditampilkan** (K7, `fitur-03-pemantauan-pemda.md` §2.3). | `PerencanaanData` |
 | Pembangunan | Jenis pembangunan (3 pilihan) → data tanah yang sudah bersertifikat → bangunan Dapodik untuk dua jenis "bangunan berlantai" → Simpan dengan konfirmasi. | `DokumenPembangunan.tsx` |
 | Rehabilitasi | Ruang dari Dapodik → Form Evaluasi Tingkat Kerusakan (PDF) → Foto/Dokumentasi 6 Sisi Ruang (JPG/PNG ≤ 5 MB, wajib ber-GPS, bernomor) → Simpan dengan konfirmasi. | `DokumenRehab.tsx` |
 | Kunci dan revisi | Per menu: `hasLocked`, `canRevisi`. Menyimpan revisi mengunci menu itu permanen. | banner "Data Terkunci", "Mode Revisi" |
@@ -715,7 +715,7 @@ Usulan untuk fondasi (ditandai *usulan* sampai disetujui): batang persen (`Progr
 4. **Mode gelap.** Aplikasi punya tombol tema, fondasi belum punya nilai gelap (fondasi §16 butir 8). Tombol tetap ada; nilai gelap perlu ditetapkan sebelum tampilan baru dipasang, atau tombol disembunyikan sementara.
 5. **Istilah "Submit", "Upload", "Mapping", "Sign Out".** Dibiarkan sesuai lingkup. Bila ingin diseragamkan ke bahasa Indonesia (fondasi §11), itu keputusan terpisah.
 6. **Status `Tolak`** sekarang tampil sebagai "Menunggu". Desain menampilkannya sebagai cap "Ditolak". Setuju, atau tetap "Menunggu"?
-7. **Verifikasi dinas sesudah perangkingan dihapus (K1):** kolom dan data verifikasi dinas tetap ditampilkan seperti sekarang. Bila dinas tidak lagi memverifikasi, kolom itu perlu keputusan. Pada 8 Des 2026 diputuskan dinas hanya memantau unggah berkas (K4, `fitur-03-pemantauan-pemda.md` §2.3); apakah itu juga menghapus verifikasi dinas belum dijawab.
+7. **Verifikasi dinas: terjawab 8 Des 2026 (K7, `fitur-03-pemantauan-pemda.md` §2.3).** Dinas tidak memverifikasi; yang memverifikasi hanya direktorat. Kolom "Verifikasi" dan angka "Verifikasi Berkas: n%" di USL-02 berarti verifikasi pusat (`hasVervalPusat`), dan kartu Capaian Verifikasi di USL-01 juga. Tidak ada layar yang berubah: halaman sekolah memang hanya menampilkan verifikasi pusat. Di kode, `percentDinas` dihitung di baris kelompok `Dokumen.tsx` tetapi tidak dipakai; bisa dibuang.
 8. **Nama dan petunjuk enam sisi** (§7.1): sesuai juknis, atau direktorat punya daftar sendiri?
 9. **Komponen Auro atau token saja?** Sama dengan fondasi §16 butir 2. Fitur ini bisa dipasang dengan mengganti nilai tema shadcn/Tailwind ke token fondasi lebih dulu, lalu komponen menyusul.
 
