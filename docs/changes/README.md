@@ -9,3 +9,4 @@
 | 2026-12-08 | Mockup: state, dialog, dan layar ponsel fitur 03; FAQ di kerangka fitur 02; tinggi semua bingkai diukur | [2026-12-08-mockup-rapikan-yang-belum.md](2026-12-08-mockup-rapikan-yang-belum.md) |
 | 2026-12-08 | Fitur 03 dipersempit: dinas hanya memantau unggah berkas (K4); desain dan mockup diganti ke Beranda + Monitoring Berkas | [2026-12-08-fitur-03-pantau-berkas.md](2026-12-08-fitur-03-pantau-berkas.md) |
 | 2026-12-08 | Fitur 03 v0.3: detail sekolah dan persen verifikasi direktorat di Monitoring Berkas (K5), beranda disesuaikan (K6), verifikasi dinas dihapus (K7) | [2026-12-08-fitur-03-detail-dan-beranda.md](2026-12-08-fitur-03-detail-dan-beranda.md) |
+| 2026-12-08 | Fitur 03 v0.4: istilah mengikuti aplikasi (K8), Tertinggal 7 hari (K9), satu istilah "Verval Pusat" (K10) | [2026-12-08-fitur-03-istilah-dan-ambang.md](2026-12-08-fitur-03-istilah-dan-ambang.md) |

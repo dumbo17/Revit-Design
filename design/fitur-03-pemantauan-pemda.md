@@ -1,6 +1,6 @@
 # Fitur 03: Pemantauan Berkas oleh Pemda (tampilan baru untuk halaman yang sudah ada)
 
-> **Status:** draf desain v0.3 (2026-12-08; K4: dinas hanya memantau; K5–K7: detail sekolah, persen verifikasi direktorat, beranda disesuaikan, tanpa verifikasi dinas) · **Fondasi:** `00-fondasi.md` v0.2 · **Rujukan PRD:** §8.1 fase A, §9 baris Dinas · **Dasar:** `revit-fe-react` commit `96cf4a7`, peran `dinas`
+> **Status:** draf desain v0.4 (2026-12-08; K8–K10: istilah mengikuti aplikasi, ambang Tertinggal 7 hari, satu istilah "Verval Pusat"; K4: dinas hanya memantau; K5–K7: detail sekolah, persen verifikasi direktorat, beranda disesuaikan, tanpa verifikasi dinas) · **Fondasi:** `00-fondasi.md` v0.2 · **Rujukan PRD:** §8.1 fase A, §9 baris Dinas · **Dasar:** `revit-fe-react` commit `96cf4a7`, peran `dinas`
 >
 > **Aturan file ini:** sama dengan fitur 02. Tata letak dan isi halaman mengikuti halaman yang sudah ada di `revit-fe-react`. Yang diubah hanya desain dan tampilan. Perubahan perilaku hanya yang diputuskan pemilik produk: K4–K7 (§2.3).
 >
@@ -68,9 +68,12 @@ Juknis tahun program 2027 belum ditemukan. `revit-be` tidak dibaca dan aplikasin
 |---|---|---|---|
 | K4 (8 Des 2026) | Tidak ada lagi pengusulan dan pemeringkatan oleh dinas pendidikan. Dinas hanya memantau proses unggah berkas sekolah. Halaman yang dipakai: **Monitoring Berkas**. | Menu dinas menjadi Beranda, Monitoring Berkas, Pengguna, Pengaturan, FAQ, Sign Out. Kelompok "Perencanaan Thp 1" dan "Perencanaan Thp 2" hilang. | Butir menu diganti di `use-role-navigation.ts`. Rute `/dinas/pengusulan`, `/dinas/perencanaan`, `/dinas/daftar-sekolah`, dan turunannya tidak lagi punya jalan masuk; dihapus atau dialihkan ke Monitoring Berkas (keputusan tim FE). `MonitoringBerkas.tsx` perlu disambung ke server (§9 butir 1). |
 
-| K5 (8 Des 2026) | Monitoring Berkas diberi jalan ke **detail sekolah** dan menampilkan **persen verifikasi direktorat** per sekolah. | PMD-02: kolom "Verifikasi Direktorat" (batang + persen), cap "N Revisi" di bawah nama sekolah, kolom "Aksi" berisi tombol "Detail". PMD-03, PMD-04, PMD-05 masuk lagi; "Kembali" di PMD-03 menuju Monitoring Berkas. | Data Monitoring Berkas perlu `persentaseVervalDirektorat`, `jumlahRevisiMenu`, dan id sekolah. Rute `/dinas/perencanaan/:id`, `/rehab/:id`, `/pembangunan/:id` dipertahankan; tombol kembali diarahkan ke `/dinas/monitoring-berkas`. |
+| K5 (8 Des 2026) | Monitoring Berkas diberi jalan ke **detail sekolah** dan menampilkan **persen verifikasi direktorat** per sekolah. | PMD-02: kolom "Verval Pusat" (batang + persen), cap "N Revisi" di bawah nama sekolah, kolom "Aksi" berisi tombol "Detail". PMD-03, PMD-04, PMD-05 masuk lagi; "Kembali" di PMD-03 menuju Monitoring Berkas. | Data Monitoring Berkas perlu `persentaseVervalDirektorat`, `jumlahRevisiMenu`, dan id sekolah. Rute `/dinas/perencanaan/:id`, `/rehab/:id`, `/pembangunan/:id` dipertahankan; tombol kembali diarahkan ke `/dinas/monitoring-berkas`. |
 | K6 (8 Des 2026) | Beranda disesuaikan dengan peran memantau. Kartu yang tidak lagi relevan diganti. | PMD-01 (§6.2): keterangan "Sekolah diusulkan" diganti; kartu "Kuota per Bentuk Pendidikan" diganti "Progres Unggah per Jenjang"; panel baru "Sekolah yang Perlu Ditindaklanjuti". | Data beranda perlu tambahan (§6.2, tabel "Data yang dibutuhkan"). |
 | K7 (8 Des 2026) | Verifikasi oleh dinas dihapus. Yang memverifikasi hanya direktorat. | Tidak ada kolom, angka, atau tombol verifikasi dinas di layar mana pun. Fitur 02 ikut disesuaikan (fitur 02 §9 butir 7). | `hasVervalDinas` dan `percentDinas` tidak lagi ditampilkan; penghapusan dari data diputuskan tim BE. |
+| K8 (8 Des 2026) | Istilah mengikuti yang sudah ada di aplikasi, supaya cocok dengan BE. | Keterangan kartu Total Sekolah kembali "Sekolah diusulkan" (teks dan arti `statistics.totalSekolah` sekarang). "Sekolah sasaran" tidak dipakai. | Tidak ada. |
+| K9 (8 Des 2026) | Sekolah disebut "Tertinggal" bila 7 hari tanpa unggahan. Sementara, sampai ada tenggat resmi. | Cap "Tertinggal" di panel Sekolah yang Perlu Ditindaklanjuti. | Ambang disimpan sebagai satu konstanta atau konfigurasi, supaya mudah diganti. |
+| K10 (8 Des 2026) | Istilah verifikasi diseragamkan. Dipakai **"Verval Pusat"**: istilah yang sudah tampil di Monitoring Berkas dan halaman sekolah, dan sama dengan nama data `hasVervalPusat`. | Kolom tingkat sekolah di PMD-02 bernama "Verval Pusat"; di beranda "Status persetujuan direktorat" menjadi "Status verval pusat"; keterangan revisi "Pusat meminta revisi {n} menu". | Teks beranda diganti. |
 
 K4 menegaskan K1 fitur 02 (sekolah tidak diperingkat dinas) dan melangkah lebih jauh: dinas juga tidak memilih sekolah.
 
@@ -78,7 +81,7 @@ K4 menegaskan K1 fitur 02 (sekolah tidak diperingkat dinas) dan melangkah lebih 
 
 Keputusan 1–4 dan 6–8 fitur 02 §3 berlaku sama (satu layar untuk satu rute, hanya lapisan tampilan yang diganti, kartu bergaris tepi tanpa bayangan, status selalu ikon + teks, warna di kode diganti token, hiasan gerak dihapus, teks tidak ditulis ulang). Tambahan untuk fitur ini:
 
-1. **Susunan Monitoring Berkas dipakai apa adanya, ditambah dua kolom dari K5.** Kartu angka, panel, filter sebaris, dan tabel yang bisa dibuka tetap di tempatnya. Kolom "Verifikasi Direktorat" dan "Aksi" diletakkan paling kanan, sesudah "Progress Berkas", supaya urutan kolom yang sudah ada tidak bergeser. Paginasi tidak ditambah.
+1. **Susunan Monitoring Berkas dipakai apa adanya, ditambah dua kolom dari K5.** Kartu angka, panel, filter sebaris, dan tabel yang bisa dibuka tetap di tempatnya. Kolom "Verval Pusat" dan "Aksi" diletakkan paling kanan, sesudah "Progress Berkas", supaya urutan kolom yang sudah ada tidak bergeser. Paginasi tidak ditambah.
 2. **Baris sekolah dibuka dengan tombol, bukan hanya dengan klik baris.** Sekarang seluruh baris bisa diklik tetapi tidak bisa dicapai dengan keyboard. Chevron menjadi `<button>` dengan `aria-expanded` dan nama "Rincian {nama sekolah}"; klik di mana pun pada baris tetap berfungsi.
 3. **Kartu angka tidak lagi diwarnai.** Sekarang tiap kartu punya ikon di kotak berlatar warna. Diganti garis kiri 4 px dan ikon 20 px `text/secondary`: `action/primary` untuk Total, `status/info` untuk Dokumen Lengkap, `border/strong` untuk Belum Lengkap, garis `border/strong` dengan ikon peringatan untuk Perlu Revisi. "Dokumen Lengkap" tidak hijau, karena lengkap diunggah belum berarti disetujui (fitur 02 §3 butir 5).
 4. **Hijau hanya untuk Verval Pusat.** Kolom "Kelengkapan Berkas" memakai ikon netral dan biru info; kolom "Verval Pusat" yang memakai hijau.
@@ -86,7 +89,7 @@ Keputusan 1–4 dan 6–8 fitur 02 §3 berlaku sama (satu layar untuk satu rute,
 6. **Batang Progress Berkas satu warna.** Isi `brand-primary-subtle`, angka `text/primary` di sampingnya. Angka 100% diberi bobot 700.
 7. **Menu samping kembali satu tingkat.** Dengan K4 tidak ada lagi kelompok bertingkat; semua butir sejajar.
 8. **Di beranda, titik berkedip di Log Aktivitas dihapus.** Cap status di kanan baris (yang sudah ada) diberi ikon; artinya sama dengan titik itu.
-9. **Dua batang, dua warna, dua arti.** Progress Berkas (yang diunggah sekolah) biru `brand-primary-subtle`; Verifikasi Direktorat (yang disetujui pusat) hijau `status/success`. Pembedanya bukan hanya warna: tiap batang punya kepala kolom dan angka persen sendiri.
+9. **Dua batang, dua warna, dua arti.** Progress Berkas (yang diunggah sekolah) biru `brand-primary-subtle`; Verval Pusat (yang disetujui pusat) hijau `status/success`. Pembedanya bukan hanya warna: tiap batang punya kepala kolom dan angka persen sendiri.
 10. **Jumlah revisi menempel di nama sekolah,** sebagai cap peringatan "N Revisi" dengan ikon, bukan kolom tersendiri. Hanya muncul bila ada revisi, jadi baris yang perlu perhatian terlihat saat tabel dipindai.
 11. **Beranda menjawab tiga pertanyaan pemantau, berurutan dari atas:** seberapa jauh unggahan (kartu angka, per jenjang), seberapa jauh verifikasi direktorat, dan sekolah mana yang harus dihubungi. Panel "Sekolah yang Perlu Ditindaklanjuti" adalah satu-satunya bagian beranda yang berujung tindakan, jadi tombol "Detail" ada di situ.
 12. **Halaman detail hanya baca.** Tidak ada tombol ubah, verifikasi, atau revisi bagi dinas (K7). Cap "Read Only" di Detail Rehabilitasi dan Detail Pembangunan dipertahankan.
@@ -168,12 +171,12 @@ Ringkasan progres unggah berkas dan verifikasi satuan pendidikan
 
 ┌ Total Sekolah ──┐ ┌ Sudah Upload ───┐ ┌ Belum Upload ───┐ ┌ Progress Berkas ┐
 │ 64              │ │ 41              │ │ 23              │ │ 58%             │
-│ Sekolah sasaran │ │ 64.1% dari      │ │ 35.9% dari      │ │ ▓▓▓▓▓▓░░░░      │
-│ di wilayah Anda │ │ total           │ │ total           │ │                 │
+│ Sekolah         │ │ 64.1% dari      │ │ 35.9% dari      │ │ ▓▓▓▓▓▓░░░░      │
+│ diusulkan       │ │ total           │ │ total           │ │                 │
 └─────────────────┘ └─────────────────┘ └─────────────────┘ └─────────────────┘
 
 ┌ Progres Unggah per Jenjang ───────────┐ ┌ Progres Verifikasi Dokumen ─────────┐
-│ Rata-rata kelengkapan berkas sekolah  │ │ Status persetujuan direktorat       │
+│ Rata-rata kelengkapan berkas sekolah  │ │ Status verval pusat                 │
 │ PAUD                              31% │ │ Sudah Disetujui                 38% │
 │ ▓▓▓░░░░░░░  8 sekolah · 1 lengkap     │ │ Belum Disetujui                 62% │
 │ SD                                62% │ │ [✓ 16 Disetujui] [◷ 25 Menunggu]    │
@@ -185,7 +188,7 @@ Ringkasan progres unggah berkas dan verifikasi satuan pendidikan
 ┌ Sekolah yang Perlu Ditindaklanjuti ─────────────────── [Lihat semua sekolah] ┐
 │ Ada permintaan revisi, belum mulai mengunggah, atau lama tidak mengunggah    │
 │ Nama Sekolah     │ NPSN     │ Keadaan        │ Keterangan            │ Progress │ Aksi
-│ SMPN 1 Playen    │ 20215044 │ [! 2 REVISI]   │ Direktorat meminta …  │ ▓▓░ 50%  │ ◉ Detail
+│ SMPN 1 Playen    │ 20215044 │ [! 2 REVISI]   │ Pusat meminta revisi… │ ▓▓░ 50%  │ ◉ Detail
 │ TK Negeri Pemb…  │ 69874120 │ [BELUM MULAI]  │ Belum ada berkas …    │ ░░░  0%  │ ◉ Detail
 │ SDN Siraman 2    │ 20312390 │ [◷ TERTINGGAL] │ Tidak ada unggahan …  │ ▓░░ 40%  │ ◉ Detail
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -203,10 +206,10 @@ Ringkasan progres unggah berkas dan verifikasi satuan pendidikan
 | Bagian | Sebelum | Sesudah | Alasan |
 |---|---|---|---|
 | Subjudul halaman | "Ringkasan progres dan kuota revitalisasi satuan pendidikan" | "Ringkasan progres unggah berkas dan verifikasi satuan pendidikan" | Dinas tidak lagi mengurus kuota |
-| Kartu Total Sekolah, keterangan | "Sekolah diusulkan" | "Sekolah sasaran di wilayah Anda" (≈ istilah; §9 butir 3) | Tidak ada lagi pengusulan oleh dinas |
+| Kartu Total Sekolah, keterangan | "Sekolah diusulkan" | Tetap (K8) | Teks aplikasi dan arti angka dari BE; sekolah tetap diusulkan, hanya bukan oleh dinas |
 | Kartu Sudah Upload, Belum Upload, Progress Berkas | — | Tetap | Inilah yang dipantau |
 | Kuota per Bentuk Pendidikan | daftar jenjang + jumlah kuota | **Diganti** "Progres Unggah per Jenjang": per jenjang, batang rata-rata kelengkapan berkas, jumlah sekolah, dan berapa yang sudah lengkap | Kuota dipakai untuk memilih sekolah; pemantau perlu tahu jenjang mana yang tertinggal |
-| Progres Verifikasi Dokumen | — | Tetap | Sudah menampilkan persetujuan direktorat; sejalan dengan K5 dan K7 |
+| Progres Verifikasi Dokumen | subjudul "Status persetujuan direktorat" | Isi tetap; subjudul "Status verval pusat" (K10) | Sudah menampilkan verifikasi pusat; sejalan dengan K5 dan K7 |
 | Sekolah yang Perlu Ditindaklanjuti | tidak ada | **Baru.** Paling banyak lima sekolah, diurutkan: ada revisi (terbanyak dulu) → belum mulai (0%) → tertinggal. Tiap baris punya "Detail" ke PMD-03; "Lihat semua sekolah" ke PMD-02 | Beranda sebelumnya hanya angka gabungan; pemantau tidak tahu sekolah mana yang harus dihubungi |
 | Log Aktivitas Sekolah | — | Tetap | Masih relevan |
 
@@ -219,7 +222,7 @@ Ringkasan progres unggah berkas dan verifikasi satuan pendidikan
 | Empat kartu | `statistics.totalSekolah`, `sudahUploadVerval`, `belumUpload`, `progressKeseluruhan` | — |
 | Progres Unggah per Jenjang | — | per jenjang: jumlah sekolah, jumlah yang 100%, rata-rata `persentaseBerkas` |
 | Progres Verifikasi Dokumen | `progress.uploadDokumen` | — |
-| Sekolah yang Perlu Ditindaklanjuti | per sekolah sudah ada di daftar sekolah: `persentaseBerkas`, `jumlahRevisiMenu` | tanggal unggahan terakhir per sekolah, untuk "Tertinggal" (≈ ambang 7 hari; §9 butir 9). Tanpa itu, panel tetap bisa tampil dengan dua keadaan pertama |
+| Sekolah yang Perlu Ditindaklanjuti | per sekolah sudah ada di daftar sekolah: `persentaseBerkas`, `jumlahRevisiMenu` | tanggal unggahan terakhir per sekolah, untuk "Tertinggal" (7 hari tanpa unggahan, K9). Tanpa itu, panel tetap bisa tampil dengan dua keadaan pertama |
 | Log Aktivitas | `recentActivities` | — |
 
 | Bagian | Sekarang | Tampilan baru |
@@ -280,7 +283,7 @@ Pantau progres kelengkapan dokumen sekolah
 | Jenjang | lencana garis tepi | Cap netral |
 | Jml Volume Pembangunan / Rehab | angka di tengah | Angka rata kanan, `tabular-nums` |
 | Progress Berkas | batang + persen | Batang 8 px lebar 64 px + angka (§3 butir 6) |
-| **Verifikasi Direktorat (K5)** | tidak ada di halaman ini; di Daftar Sekolah berupa cap "N%" hijau/abu | Kolom baru: batang 8 px lebar 48 px, isi `status/success`, + angka persen. Artinya: bagian menu sekolah itu yang sudah disetujui direktorat (`persentaseVervalDirektorat`) |
+| **Verval Pusat (K5)** | tidak ada di halaman ini; di Daftar Sekolah berupa cap "N%" hijau/abu | Kolom baru: batang 8 px lebar 48 px, isi `status/success`, + angka persen. Artinya: bagian menu sekolah itu yang sudah disetujui direktorat (`persentaseVervalDirektorat`) |
 | **Jumlah revisi (K5)** | tidak ada di halaman ini; di Daftar Sekolah cap "N Revisi" oranye | Cap `status/warning` + ikon peringatan "N Revisi" di bawah nama sekolah; hanya bila `jumlahRevisiMenu` > 0 |
 | **Aksi (K5)** | tidak ada | Kolom baru paling kanan: tombol ghost "Detail" ke PMD-03, `aria-label="Detail {nama sekolah}"`. Klik tombol tidak ikut membuka baris |
 | Kartu Perlu Revisi | selalu 0 | Jumlah sekolah yang `jumlahRevisiMenu` > 0 |
@@ -388,7 +391,7 @@ Detail Pembangunan memakai kepala yang sama, lalu: Informasi Sekolah (Nama Sekol
 | SD, SMP, … (jenjang) | lencana garis tepi | `status/neutral` |
 | Pembangunan, Rehabilitasi | lencana tema / abu | `status/neutral` |
 | N Revisi (PMD-01, PMD-02), Sekolah Perlu Revisi, Perlu revisi (PMD-03) | lencana oranye | `status/warning` + ikon peringatan |
-| Belum mulai / Tertinggal (PMD-01, ≈ teks baru) | — | `status/neutral` / `status/neutral` + ikon jam |
+| Belum mulai / Tertinggal (PMD-01, teks baru; Tertinggal = 7 hari tanpa unggahan, K9) | — | `status/neutral` / `status/neutral` + ikon jam |
 | Menunggu (PMD-03) | lencana abu | `status/neutral` |
 | Terpilih (PMD-03) | lencana hijau | `status/info` |
 | Galat (PMD-03, ≈ teks baru) | — | `status/danger` + ikon peringatan |
@@ -406,17 +409,17 @@ Detail Pembangunan memakai kepala yang sama, lalu: Informasi Sekolah (Nama Sekol
 | Tombol chevron | tanpa nama | `aria-label="Rincian {nama sekolah}"` | Nama tombol |
 | Cari dan dua filter | hanya placeholder | `aria-label` berisi kata yang sama | Nama isian |
 | Kelengkapan Berkas, Verval Pusat | ikon saja | ikon + "Sudah" / "Belum" | Status tidak hanya lewat warna |
-| PMD-02, kepala kolom | — | "Verifikasi Direktorat", "Aksi" | K5; istilah "Direktorat" mengikuti beranda ("Status persetujuan direktorat") |
+| PMD-02, kepala kolom | — | "Verval Pusat", "Aksi" | K5; istilah K10 |
+| PMD-01, subjudul Progres Verifikasi Dokumen | "Status persetujuan direktorat" | "Status verval pusat" | K10 |
 | PMD-02, tombol baris | — | "Detail" | K5; sama dengan tombol di Daftar Sekolah |
 | PMD-02, di bawah nama sekolah | — | "N Revisi" | K5; sama dengan cap di Daftar Sekolah |
 | PMD-01, subjudul | "Ringkasan progres dan kuota revitalisasi satuan pendidikan" | "Ringkasan progres unggah berkas dan verifikasi satuan pendidikan" | K6 |
-| PMD-01, kartu Total Sekolah | "Sekolah diusulkan" | "Sekolah sasaran di wilayah Anda" (≈) | K6 |
 | PMD-01, kartu kiri | "Kuota per Bentuk Pendidikan" / "Distribusi kuota berdasarkan jenjang" | "Progres Unggah per Jenjang" / "Rata-rata kelengkapan berkas sekolah di tiap jenjang"; baris: "{n} sekolah · {m} sudah lengkap" | K6 |
-| PMD-01, panel baru | — | "Sekolah yang Perlu Ditindaklanjuti" / "Ada permintaan revisi, belum mulai mengunggah, atau lama tidak mengunggah"; kolom Nama Sekolah, NPSN, Keadaan, Keterangan, Progress Berkas, Aksi; cap "N Revisi", "Belum mulai", "Tertinggal"; keterangan "Direktorat meminta revisi {n} menu", "Belum ada berkas yang diunggah", "Tidak ada unggahan sejak {n} hari lalu"; tombol "Lihat semua sekolah" | K6 |
+| PMD-01, panel baru | — | "Sekolah yang Perlu Ditindaklanjuti" / "Ada permintaan revisi, belum mulai mengunggah, atau lama tidak mengunggah"; kolom Nama Sekolah, NPSN, Keadaan, Keterangan, Progress Berkas, Aksi; cap "N Revisi", "Belum mulai", "Tertinggal"; keterangan "Pusat meminta revisi {n} menu", "Belum ada berkas yang diunggah", "Tidak ada unggahan sejak {n} hari lalu"; tombol "Lihat semua sekolah" | K6 |
 | PMD-03, baris galat | latar merah saja | cap "Galat" (≈) | Status tidak hanya lewat warna |
 | Di atas tabel, ponsel | — | "Geser tabel ke samping untuk melihat kolom lain." (≈) | Kolom di kanan tidak terlihat |
 
-Teks lain, termasuk "Export", "Progress Berkas", "Verval Pusat", "Tolak", "Read Only", tidak diubah. "Verval Pusat" (tingkat menu) dan "Verifikasi Direktorat" (tingkat sekolah) menunjuk pihak yang sama; penyeragaman istilah ada di §9 butir 7.
+Teks lain, termasuk "Export", "Progress Berkas", "Verval Pusat", "Tolak", "Read Only", tidak diubah. "Verval Pusat" dipakai di dua tingkat: per menu (Sudah/Belum) dan per sekolah (persen); K10.
 
 ### 7.3 Keadaan nonaktif
 
@@ -444,7 +447,7 @@ Token, tipografi, spasi, radius, gerak, dan pemetaan komponen sama dengan `fitur
 | `text/secondary` | `#676767` | Subjudul, label kartu, keterangan, pesan kosong |
 | `action/primary` | `#01426a` | Butir menu aktif, garis kiri kartu total, tombol |
 | `brand-primary-subtle` | `#2875b5` | Isi batang persen; ikon "Sudah" di Kelengkapan Berkas |
-| `status/success` / subtle | `#447a1f` / `#d6eac7` | Verval Pusat "Sudah", isi batang Verifikasi Direktorat, Sudah Disetujui, Berhasil |
+| `status/success` / subtle | `#447a1f` / `#d6eac7` | Verval Pusat "Sudah", isi batang Verval Pusat, Sudah Disetujui, Berhasil |
 | `status/warning` subtle | `#fff0b2` | Cap "N Revisi", "Sekolah Perlu Revisi"; banner revisi; latar baris perlu revisi |
 | `status/danger` / subtle | `#e31f26` / `#fbc6c6` | Tolak, Perlu Perhatian, banner galat |
 | `status/info` subtle | `#ebf3f9` | Cap Siap |
@@ -461,7 +464,7 @@ Kontras (dihitung dengan rumus WCAG 2.x):
 | `brand-primary-subtle` (isi batang) di `bg/hover` (lintasan) | 4,36 | 3,0 | Lolos |
 | `brand-primary-subtle` (ikon Sudah) di `bg/surface` | 4,88 | 3,0 | Lolos |
 | `status/success` (ikon Verval) di `bg/surface` | 5,19 | 3,0 | Lolos |
-| `status/success` (isi batang Verifikasi Direktorat) di `bg/hover` (lintasan) | 4,63 | 3,0 | Lolos |
+| `status/success` (isi batang Verval Pusat) di `bg/hover` (lintasan) | 4,63 | 3,0 | Lolos |
 | `text/primary` di `status/warning` subtle (cap Revisi, banner, baris perlu revisi) | 12,55 | 4,5 | Lolos |
 | `border/strong` (ikon Belum) di `bg/surface` | 6,54 | 3,0 | Lolos |
 
@@ -478,7 +481,7 @@ Kontras (dihitung dengan rumus WCAG 2.x):
 | Memuat (≈) | lima baris `auro-skeleton` |
 | Tombol "Detail" di baris | ghost 44 px; hover `bg/hover`; fokus `focus/ring`; kliknya tidak membuka baris |
 
-**Batang Verifikasi Direktorat**
+**Batang Verval Pusat**
 
 | State | Tampilan |
 |---|---|
@@ -516,17 +519,17 @@ Sama dengan fitur 02 §8.8, ditambah: titik berkedip, kotak berlatar warna di be
 
 ## 9. Pertanyaan terbuka
 
-Terjawab 8 Des 2026: halaman detail dan persen verifikasi (K5), sisa pengusulan di beranda (K6), verifikasi dinas (K7).
+Terjawab 8 Des 2026: halaman detail dan persen verifikasi (K5), sisa pengusulan di beranda (K6), verifikasi dinas (K7), istilah sekolah (K8), ambang Tertinggal (K9), istilah verifikasi (K10).
 
 1. **Monitoring Berkas belum tersambung ke server.** Halamannya menampilkan empat sekolah contoh dan Export belum punya aksi. Desain ini mengasumsikan datanya sama bentuknya dengan data contoh, ditambah `persentaseVervalDirektorat`, `jumlahRevisiMenu`, dan id sekolah (K5). Endpoint dan paginasi untuk kabupaten dengan ratusan sekolah perlu ditetapkan tim BE dan FE.
 2. **Halaman lama dinas** (Pengusulan Prioritas, Pemeringkatan Sekolah, Daftar Sekolah): dihapus dari kode, atau dibiarkan tanpa jalan masuk? Halaman detailnya tetap dipakai (K5).
-3. **Istilah "Sekolah sasaran"** di kartu Total Sekolah: apakah itu sebutan yang dipakai untuk sekolah yang dipantau dinas (bukan "sekolah terpilih" atau "sekolah penerima")? Cap status "Terpilih" di kepala PMD-03 berasal dari data yang sama.
+3. **Cap status "Terpilih"** di kepala PMD-03 berasal dari data pengusulan lama. Masih dikirim BE dan masih bermakna bagi pemantau?
 4. **Persen verifikasi direktorat di PMD-03.** Sekarang hanya di Monitoring Berkas. Perlu juga di kepala halaman detail?
 5. **Pengguna dan Pengaturan** untuk dinas: masuk fitur ini atau fitur tersendiri?
 6. **Dinas provinsi.** Filter Kabupaten/Kota hanya berguna bagi provinsi; untuk dinas kabupaten isinya satu. Apakah provinsi memakai halaman yang sama?
-7. **Istilah dan bahasa.** "Verval Pusat" dan "Verifikasi Direktorat" menunjuk pihak yang sama; diseragamkan? Teks berbahasa Inggris ("Export", "Progress Berkas", "Pending", "Read Only", "Sign Out") dibiarkan; sama dengan fitur 02 §9 butir 5.
+7. **Teks berbahasa Inggris** ("Export", "Progress Berkas", "Pending", "Read Only", "Sign Out"): dibiarkan; sama dengan fitur 02 §9 butir 5.
 8. **Mode gelap** dan **komponen Auro atau token saja:** sama dengan fitur 02 §9 butir 4 dan 9.
-9. **Data baru untuk beranda** (§6.2): rekap per jenjang dan tanggal unggahan terakhir per sekolah belum ada di `DashboardData`. Ambang "Tertinggal" diusulkan 7 hari tanpa unggahan (≈). Bila ada tenggat unggah resmi, tenggat itu lebih tepat dipakai daripada ambang hari.
+9. **Data baru untuk beranda** (§6.2): rekap per jenjang dan tanggal unggahan terakhir per sekolah belum ada di `DashboardData`. Ambang "Tertinggal" 7 hari tanpa unggahan (K9, sementara); diganti bila ada tenggat unggah resmi.
 10. **Arti "Perlu Revisi" di kartu Monitoring Berkas:** desain ini menghitung sekolah yang punya minimal satu menu diminta revisi oleh direktorat.
 
 ## 10. Tugas uji pengguna
@@ -542,7 +545,7 @@ Terjawab 8 Des 2026: halaman detail dan persen verifikasi (K5), sisa pengusulan 
 | 5 | "Apa arti Siap, Proses, Belum, Tolak?" | Empat cap | Penjelasan peserta; bahan untuk memperjelas istilah |
 | 6 | "Apakah Anda bisa mengubah berkas sekolah dari sini?" | Halaman tanpa tombol ubah | Menjawab tidak |
 | 7 | "Dari beranda, sekolah mana yang perlu Anda hubungi hari ini, dan kenapa?" | Panel Sekolah yang Perlu Ditindaklanjuti | Menyebut sekolah dan alasannya tanpa membuka halaman lain |
-| 8 | "Berapa persen berkas SMPN 2 Wonosari yang sudah disetujui direktorat?" | Beda batang Progress Berkas dan Verifikasi Direktorat | Jawaban benar (67%); salah baca ke kolom sebelah |
+| 8 | "Berapa persen berkas SMPN 2 Wonosari yang sudah diverval pusat?" | Beda batang Progress Berkas dan Verval Pusat | Jawaban benar (67%); salah baca ke kolom sebelah |
 | 9 | "Buka foto ruang perpustakaan SDN 2 Wonosari." | Detail → tabel menu → Detail Rehabilitasi | Sampai di PMD-04; jumlah salah klik |
 
 ## 11. Checklist
@@ -550,9 +553,10 @@ Terjawab 8 Des 2026: halaman detail dan persen verifikasi (K5), sisa pengusulan 
 | Item | Status |
 |---|---|
 | Keputusan K4 diterapkan: tanpa pengusulan dan pemeringkatan, hanya pemantauan | ✔ |
-| K5: kolom Verifikasi Direktorat, cap revisi, tombol Detail; PMD-03, 04, 05 | ✔ |
+| K5: kolom Verval Pusat, cap revisi, tombol Detail; PMD-03, 04, 05 | ✔ |
 | K6: beranda disesuaikan; kartu kuota diganti; panel tindak lanjut | ✔ desain; data tambahan belum ada (§9 butir 9) |
 | K7: tidak ada verifikasi dinas di layar mana pun | ✔ |
+| K8–K10: "Sekolah diusulkan", Tertinggal 7 hari, satu istilah "Verval Pusat" | ✔ |
 | Susunan halaman sama dengan `revit-fe-react`, kecuali yang diubah K5 dan K6 (§2.2, §6) | ✔ dari pembacaan kode; aplikasi tidak dijalankan |
 | Perubahan perilaku hanya K4–K7 | ✔ |
 | Tiap bagian punya tabel "sekarang → tampilan baru" (§6) | ✔ |
