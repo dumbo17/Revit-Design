@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Dipanggil oleh hook git: membangun ulang build/design.md dari design/*.md.
+# Tidak pernah menggagalkan perintah git; galat hanya dilaporkan.
+ROOT="$(git rev-parse --show-toplevel)"
+"$ROOT/scripts/gabung.sh" >/dev/null 2>&1 \
+  && echo "build/design.md diperbarui" \
+  || echo "Peringatan: gagal membangun build/design.md (jalankan ./scripts/gabung.sh)" >&2
+exit 0

@@ -61,7 +61,15 @@ Status · Fondasi · Rujukan PRD
 ./scripts/gabung.sh            # hasil: build/design.md
 ```
 
-Skrip menyambung `00-fondasi.md` lalu semua `fitur-*.md` sesuai urutan nomor, dan menurunkan tingkat judul file fitur satu level.
+Skrip menyambung `00-fondasi.md` lalu semua `fitur-*.md` sesuai urutan nomor, dan menurunkan tingkat judul file fitur satu level. Fitur baru ikut dengan sendirinya selama namanya `design/fitur-NN-nama.md` (nomor dua digit).
+
+`build/` tidak di-commit, jadi setiap clone membangunnya sendiri. Supaya selalu mutakhir, aktifkan hook git di [`.githooks/`](.githooks/) sekali per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Setelah itu `build/design.md` dibangun ulang setiap kali commit, merge/pull, checkout, dan rebase. Hook tidak pernah menggagalkan perintah git; bila penggabungan gagal, ia hanya mencetak peringatan.
 
 ## Mockup
 
